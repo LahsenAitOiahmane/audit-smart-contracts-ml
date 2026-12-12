@@ -4,8 +4,8 @@
 
 - **Objectif** : lire le document de répartition à 2 personnes, comprendre le périmètre de la
   Personne A et préparer un dépôt reproductible avant de commencer les données.
-- **Méthode / outils** : lecture du PDF `Repartition_2_Personnes_Audit_Smart_Contracts.pdf` et de
-  `prompt A.txt` ; création de l'arborescence `data/`, `static/`, `baselines/`, `predictions/`,
+- **Méthode / outils** : lecture du PDF de répartition à 2 personnes et de la consigne initiale du
+  projet ; création de l'arborescence `data/`, `static/`, `baselines/`, `predictions/`,
   `docs/A_donnees_statique_baselines/`, `scripts/` ; rédaction du `README.md`, de
   `requirements.txt` et de la trame de rapport.
 - **Commandes ou code clé** : création de l'arborescence et des fichiers de configuration
