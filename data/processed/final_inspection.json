@@ -1,0 +1,142 @@
+{
+  "source": "data/raw/demir/final.csv",
+  "seed": 42,
+  "n_rows_raw": 1251,
+  "n_rows_after_empty_removed": 1248,
+  "n_empty_removed": 3,
+  "columns": [
+    "index",
+    "vulnerability",
+    "contract_code"
+  ],
+  "nulls": {
+    "index": 0,
+    "vulnerability": 0,
+    "contract_code": 3
+  },
+  "label_column": "vulnerability",
+  "label_counts_rows": {
+    "clean": 1134,
+    "reentrancy": 114
+  },
+  "label_counts_unique_ids": {
+    "reentrancy": 114,
+    "clean": 8
+  },
+  "majority_class_ratio_rows": 0.9086538461538461,
+  "n_exact_duplicate_sequences": 1126,
+  "n_duplicate_hashes": 1126,
+  "n_unique_ids": 122,
+  "n_ids_with_duplicates": 9,
+  "copies_per_id_distribution": {
+    "1": 113,
+    "126": 8,
+    "127": 1
+  },
+  "max_copies_for_one_id": 127,
+  "n_ids_with_conflicting_labels": 1,
+  "conflict_ids_sample": [
+    "bd40775bd421f44cc0f443672120ccf0a2ddd35b7d509686ea573d42224d0421"
+  ],
+  "sequence_length_tokens": {
+    "min": 55,
+    "q1": 662.0,
+    "median": 1625.0,
+    "mean": 2901.159455128205,
+    "q3": 3278.0,
+    "p95": 10860.0,
+    "max": 18229,
+    "std": 3491.598864607722
+  },
+  "vocabulary_size": 15352,
+  "top_20_tokens": [
+    [
+      "PUSH1",
+      414653
+    ],
+    [
+      "SWAP1",
+      219684
+    ],
+    [
+      "DUP1",
+      165043
+    ],
+    [
+      "PUSH2",
+      164494
+    ],
+    [
+      "JUMPDEST",
+      159448
+    ],
+    [
+      "POP",
+      154182
+    ],
+    [
+      "0x0",
+      151006
+    ],
+    [
+      "DUP2",
+      138038
+    ],
+    [
+      "AND",
+      137349
+    ],
+    [
+      "ISZERO",
+      126400
+    ],
+    [
+      "ADD",
+      116727
+    ],
+    [
+      "PUSH20",
+      107800
+    ],
+    [
+      "0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF",
+      107527
+    ],
+    [
+      "0x20",
+      101454
+    ],
+    [
+      "MSTORE",
+      89298
+    ],
+    [
+      "SWAP2",
+      82988
+    ],
+    [
+      "JUMPI",
+      72156
+    ],
+    [
+      "MLOAD",
+      62494
+    ],
+    [
+      "0x40",
+      59625
+    ],
+    [
+      "JUMP",
+      59136
+    ]
+  ],
+  "alertes": [
+    "Fuite de données potentielle : le fichier contient 1251 lignes pour seulement 122 contrats uniques (1126 doublons par hash).",
+    "La classe 'clean' est quasi entièrement composée de quelques contrats répétés (max 127 copies pour un même id).",
+    "1 contrat(s) portent des labels contradictoires (même bytecode étiqueté à la fois clean et reentrancy).",
+    "Un split aléatoire par ligne placerait le même contrat dans train et test : il faut obligatoirement spliter par id unique.",
+    "La baseline naïve (classe majoritaire) atteint déjà 0.909 d'accuracy en lignes : toute accuracy proche de ce chiffre doit être interprétée avec prudence."
+  ],
+  "note": "final.csv contient des séquences d'opcodes déjà converties (colonne contract_code), pas du bytecode brut."
+}

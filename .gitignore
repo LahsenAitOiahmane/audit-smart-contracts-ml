@@ -1,0 +1,43 @@
+# Environnements
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+
+# Dossiers de travail / archives locales (non versionnés)
+.tools/
+handoff_personne_B/
+trash/
+
+# Données volumineuses / générées
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+# Conserver les petits fichiers de résultats (pas les 280 Mo d'opcodes)
+!data/processed/final_inspection.json
+!data/processed/dataset_v2.csv
+!data/processed/dataset_v2_stats.json
+static/json/*
+!static/json/.gitkeep
+*.zip
+*.tar.gz
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Sorties locales
+*.log
+.DS_Store
+Thumbs.db
+
+# Modèles lourds
+models/*.pt
+models/*.pkl
+models/*.joblib
+!models/.gitkeep

@@ -1,0 +1,39 @@
+# Dépendances Python — Personne A (données, analyse statique, baselines)
+# Python 3.10+ recommandé. Créer un environnement dédié :
+#   python -m venv .venv
+#   .venv\Scripts\activate        (Windows)
+#   pip install -r requirements.txt
+
+# Manipulation de données
+# pandas est épinglé : les versions 3.x ont un binaire bloqué par Smart App Control
+# sur cette machine (Windows). 2.2.3 fonctionne.
+pandas==2.2.3
+numpy>=1.26
+pyarrow==26.0.1
+duckdb>=2.0
+
+# Machine learning / baselines
+scikit-learn>=1.3
+xgboost>=2.0
+imbalanced-learn>=0.11
+joblib>=1.3
+
+# Visualisation
+matplotlib>=3.7
+seaborn>=0.12
+
+# Téléchargement / datasets
+requests>=2.31
+tqdm>=4.66
+python-dotenv>=1.0
+huggingface_hub>=0.20
+
+# Conversion bytecode -> opcodes
+pyevmasm>=0.2.3
+
+# Analyse statique (testée avec slither-analyzer 0.11.6 + solc 0.8.19)
+slither-analyzer==0.11.6
+solc-select==1.0.4
+
+# Tests
+pytest>=7.4

@@ -1,0 +1,53 @@
+{
+  "version": "v1",
+  "source": "data/raw/demir/final.csv",
+  "date": "2026-12-06",
+  "seed": 42,
+  "ratios": {
+    "train": 0.7,
+    "val": 0.1,
+    "test": 0.2
+  },
+  "n_rows_raw": 1248,
+  "n_unique_contracts_before_ambiguous_removal": 122,
+  "n_ambiguous_contracts_removed": 1,
+  "ambiguous_ids": [
+    "bd40775bd421f44cc0f443672120ccf0a2ddd35b7d509686ea573d42224d0421"
+  ],
+  "n_unique_contracts_final": 121,
+  "counts": {
+    "train": {
+      "clean (0)": 6,
+      "reentrancy (1)": 78,
+      "total": 84
+    },
+    "val": {
+      "clean (0)": 1,
+      "reentrancy (1)": 11,
+      "total": 12
+    },
+    "test": {
+      "clean (0)": 1,
+      "reentrancy (1)": 24,
+      "total": 25
+    }
+  },
+  "overlap_checks": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "resampling": "aucun (le rééquilibrage, si nécessaire, sera appliqué au train uniquement)",
+  "limitations": [
+    "final.csv ne contient que 8 contrats 'clean' uniques après nettoyage.",
+    "La classe clean est donc sous-représentée : métriques de test très instables.",
+    "Ces splits v1 servent à démarrer ; les splits v2 utiliseront un dataset élargi.",
+    "Le contrat au label contradictoire a été exclu."
+  ],
+  "files": {
+    "train": "data/splits/train.csv",
+    "val": "data/splits/val.csv",
+    "test": "data/splits/test.csv",
+    "opcodes_dir": "data/processed/opcodes/"
+  }
+}

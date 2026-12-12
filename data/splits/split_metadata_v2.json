@@ -1,0 +1,99 @@
+{
+  "version": "v2",
+  "source": "Hugging Face mwritescode/slither-audited-smart-contracts",
+  "source_files": [
+    ".tools/slither_contracts0.parquet",
+    ".tools/slither_contracts8.parquet"
+  ],
+  "date": "2026-12-06",
+  "seed": 42,
+  "ratios": {
+    "train": 0.7,
+    "val": 0.1,
+    "test": 0.2
+  },
+  "processing_stats": {
+    "rows": 15608,
+    "vulnerable": 7205,
+    "clean": 4860,
+    "excluded_other_only": 3479,
+    "empty_or_invalid_opcodes": 64,
+    "duplicate_bytecode": 369,
+    "duplicate_opcodes": 199
+  },
+  "n_unique_contracts": 11497,
+  "counts_total": {
+    "total": 11497,
+    "clean": 4429,
+    "vulnerable": 7068,
+    "reentrance": 4404,
+    "arithm": 2534,
+    "unchecked": 1945,
+    "access_control": 2471
+  },
+  "counts": {
+    "train": {
+      "total": 8047,
+      "clean": 3100,
+      "vulnerable": 4947,
+      "reentrance": 3082,
+      "arithm": 1791,
+      "unchecked": 1357,
+      "access_control": 1717
+    },
+    "val": {
+      "total": 1150,
+      "clean": 443,
+      "vulnerable": 707,
+      "reentrance": 441,
+      "arithm": 244,
+      "unchecked": 191,
+      "access_control": 247
+    },
+    "test": {
+      "total": 2300,
+      "clean": 886,
+      "vulnerable": 1414,
+      "reentrance": 881,
+      "arithm": 499,
+      "unchecked": 397,
+      "access_control": 507
+    }
+  },
+  "overlap_checks": {
+    "train_val": 0,
+    "train_test": 0,
+    "val_test": 0
+  },
+  "class_mapping": {
+    "reentrance": [
+      "reentrancy-benign",
+      "reentrancy-eth",
+      "reentrancy-no-eth",
+      "reentrancy-unlimited-gas"
+    ],
+    "arithm": [
+      "divide-before-multiply"
+    ],
+    "unchecked": [
+      "unchecked-lowlevel",
+      "unchecked-send",
+      "unchecked-transfer"
+    ],
+    "access_control": [
+      "arbitrary-send",
+      "controlled-array-length",
+      "controlled-delegatecall",
+      "suicidal",
+      "tx-origin",
+      "unprotected-upgrade"
+    ]
+  },
+  "notes": [
+    "Labels générés par Slither (labels circulaires, limite connue du projet).",
+    "Contrats avec uniquement des détecteurs hors classes cibles exclus.",
+    "Dédoublonnage par hash du bytecode puis par hash de la séquence d'opcodes.",
+    "Aucun rééquilibrage avant le split.",
+    "temps_slither_s sera rempli par scripts/05_slither_benchmark.py."
+  ]
+}

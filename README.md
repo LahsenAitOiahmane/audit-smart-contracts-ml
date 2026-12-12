@@ -1,0 +1,259 @@
+# Audit intelligent des Smart Contracts par ML et analyse statique
+
+Projet universitaire (équipe de 2 personnes).
+
+- **Personne A** : données, analyse statique (Slither), baselines classiques (Random Forest, XGBoost, SVM).
+- **Personne B** : deep learning (Op2Vec + Bi-LSTM), fusion hybride, démo.
+
+Article de base : Demir, Parlat, Gumus, « Ethereum Blockchain Smart Contract Vulnerability Detection
+Using Deep Learning », ISAS 2023.
+Dépôt de référence : https://github.com/miralab-ai/blockchain-vulnerability-detection
+(`lstm_model.ipynb`, `vectors_v2.kv`, `final.csv`).
+
+## Objectif
+
+Construire un outil d'audit hybride qui combine :
+
+1. un modèle ML entraîné sur les opcodes d'un smart contract ;
+2. les résultats d'un analyseur statique (Slither) ;
+
+puis évaluer rigoureusement son apport (precision, recall, F1, temps d'analyse), avec des splits
+propres, dédoublonnés et sans fuite de données.
+
+## Structure du dépôt
+
+```
+repo/
+  data/
+    raw/demir/                        # final.csv, lstm_model.ipynb, vectors_v2.kv
+    raw/slither_sources/              # sources .sol de l'échantillon de benchmark
+    processed/
+      dataset_v2.csv                  # 11 497 contrats uniques (labels + features)
+      dataset_v2_stats.json           # statistiques reproductibles
+      opcodes_v2/<id>.txt             # séquences d'opcodes (11497 fichiers, ~280 Mo)
+      opcodes/<id>.txt                # séquences v1 (historique)
+    splits/                           # v2 courante : train/val/test + split_metadata_v2.json
+    splits_v1/                        # v1 historique (final.csv, 121 contrats)
+  static/
+    static_features.csv               # A -> B : features Slither par contrat
+    time_benchmark.csv                # A -> B : temps mesurés
+    slither_agreement.csv             # accord Slither frais vs labels du dataset
+    slither_sample.csv                # échantillon utilisé pour le benchmark
+    json/<id>.json                    # sorties Slither brutes (59 contrats)
+  baselines/
+    metrics.csv                       # toutes les métriques (val + test)
+    summary.json                      # résumé par modèle / cible
+    times.csv                         # temps d'entraînement / inférence
+    confusion_*.csv                   # matrices de confusion
+    external_metrics.csv              # évaluations de prédictions externes (Personne B)
+  predictions/                        # <modele>_<cible>_{val,test}.csv
+  docs/
+    A_donnees_statique_baselines/     # journal, plan, rapport, figures
+    B_deeplearning_hybride_demo/      # (côté B)
+  scripts/
+    01_inspect_final.py               # inspection de final.csv (v1)
+    02_make_splits_v1.py              # splits v1 (historique)
+    03_build_dataset_slither.py       # dataset v2 + splits
+    04_slither_benchmark.py           # benchmark Slither
+    05_baselines.py                   # RF / XGBoost / SVM
+    06_evaluate_predictions.py        # protocole d'évaluation (prédictions de B)
+    07_dataset_stats.py               # statistiques + figure des longueurs
+  README.md
+```
+
+## Contrats d'échange (à respecter strictement)
+
+### `data/splits/*.csv`
+
+Colonnes : `id`, `label_binaire`, `label_reentrance`, `label_arithm`, `label_unchecked`,
+`label_access_control`, `n_tokens`, `opcodes_path`.
+
+- `id` = hash SHA-256 du bytecode normalisé ; un contrat n'apparaît que dans **un seul** split.
+- `opcodes_path` est relatif à la racine du dépôt.
+- Les lignes sont triées par `id`.
+- Seed 42, split 70/10/20 stratifié par classe primaire, **par contrat unique**.
+- Aucun rééquilibrage avant le split.
+
+### `static/static_features.csv`
+
+`id, n_detecteurs_total, n_reentrance, n_arithm, n_unchecked, n_access_control, severite_max,
+temps_slither_s` — une ligne par contrat, mêmes ids que les splits. `temps_slither_s` n'est
+renseigné que pour les 59 contrats effectivement analysés localement.
+
+### `predictions/<modele>_<cible>_{val,test}.csv`
+
+`id, p_<cible>, temps_inference_s` — mêmes ids et même ordre que le split correspondant.
+Le script `06_evaluate_predictions.py` vérifie le format et calcule les métriques.
+
+## Dataset v2 (courant)
+
+Source : Hugging Face `mwritescode/slither-audited-smart-contracts`
+(fichiers `contracts0.parquet` + `contracts8.parquet`), labels générés par Slither.
+Conversion bytecode → opcodes avec `pyevmasm`, dédoublonnage par hash du bytecode puis par hash de
+la séquence d'opcodes.
+
+| Split | Contrats | clean | vulnerable | reentrance | arithm | unchecked | access_control |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| train | 8 047 | 3 100 | 4 947 | 3 082 | 1 791 | 1 357 | 1 717 |
+| val | 1 150 | 443 | 707 | 441 | 244 | 191 | 247 |
+| test | 2 300 | 886 | 1 414 | 881 | 499 | 397 | 507 |
+| **total** | **11 497** | **4 429** | **7 068** | **4 404** | **2 534** | **1 945** | **2 471** |
+
+- Multi-label : 4 429 contrats sans vulnérabilité cible, 3 873 avec 1 classe, 2 207 avec 2,
+  885 avec 3, 103 avec 4.
+- Longueur des séquences : médiane 3 651 tokens, moyenne 4 421, p95 10 379, max 18 673.
+- Vocabulaire : 142 opcodes distincts (sans immédiats PUSH).
+- Chevauchement train/val/test : **0** (assertions dans le script 03).
+- Métadonnées complètes : `data/splits/split_metadata_v2.json`.
+- Statistiques : `data/processed/dataset_v2_stats.json`.
+
+### Mapping détecteurs Slither → classes
+
+| Classe | Détecteurs Slither |
+|---|---|
+| `reentrance` | `reentrancy-eth`, `reentrancy-no-eth`, `reentrancy-benign`, `reentrancy-unlimited-gas` |
+| `arithm` | `divide-before-multiply` |
+| `unchecked` | `unchecked-transfer`, `unchecked-lowlevel`, `unchecked-send` |
+| `access_control` | `tx-origin`, `arbitrary-send`, `suicidal`, `controlled-delegatecall`, `controlled-array-length`, `unprotected-upgrade` |
+
+Les contrats qui n'ont **que** des détecteurs hors classes cibles (ex. `locked-ether`,
+`weak-prng`, `incorrect-equality`) sont exclus du binaire « vulnérable vs clean » (label ambigu) ;
+ils restent comptés dans les statistiques de construction (3 479 exclus).
+
+## Analyse statique Slither
+
+- Slither 0.11.6 exécuté localement avec `solc 0.8.19`.
+- Échantillon : 250 sources, dont **59 analysées avec succès** ; 187 non mesurées car leur pragma
+  exige un `solc` ancien (0.4 à 0.7), binaire bloqué par Smart App Control sous Windows.
+- Temps mesurés (59 contrats) : moyenne 0,67 s, médiane 0,58 s, écart-type 0,30 s, max 1,91 s.
+- Accord entre notre exécution et les labels du dataset HF :
+  `reentrance` 88,1 %, `arithm` 100 %, `unchecked` 100 %, `access_control` 76,3 %.
+  Cet accord élevé confirme que les labels sont **circulaires** (produits par le même outil) —
+  limite méthodologique majeure à discuter dans le rapport.
+
+## Baselines classiques (test v2, seed 42)
+
+Features : n-grammes d'opcodes (1–2), 6 000 features max, `min_df=3`, vectorisation ajustée sur le
+train uniquement. Seuil choisi sur la validation (max F1).
+
+| Cible | Modèle | Accuracy | Precision | Recall | F1 | ROC-AUC |
+|---|---|---:|---:|---:|---:|---:|
+| vulnerable | Random Forest | 0,918 | 0,922 | 0,947 | 0,934 | 0,976 |
+| vulnerable | XGBoost | 0,921 | 0,923 | 0,952 | **0,937** | 0,978 |
+| vulnerable | SVM linéaire | 0,907 | 0,911 | 0,939 | 0,925 | 0,969 |
+| vulnerable | Naïf (majoritaire) | 0,615 | 0,615 | 1,000 | 0,761 | 0,500 |
+| reentrance | Random Forest | 0,925 | 0,910 | 0,892 | 0,901 | 0,977 |
+| reentrance | XGBoost | 0,927 | 0,899 | 0,913 | **0,906** | 0,979 |
+| reentrance | SVM linéaire | 0,912 | 0,886 | 0,884 | 0,885 | 0,968 |
+| reentrance | Naïf (majoritaire) | 0,617 | 0,000 | 0,000 | 0,000 | 0,500 |
+
+- Métriques complètes (val + test) : `baselines/metrics.csv`.
+- Résumé : `baselines/summary.json` ; temps : `baselines/times.csv`.
+- Importance des n-grammes : `baselines/feature_importance_<modele>_<cible>.csv`.
+- Prédictions : `predictions/{random_forest,xgboost,svm_lineaire}_{vulnerable,reentrance}_{val,test}.csv`
+  et alias binaires `predictions/{rf,xgb,svm}_test.csv` (strictement identiques aux fichiers
+  `*_reentrance_test.csv`, mêmes ids et même ordre que `test.csv`).
+- Figures : `fig06_baselines_f1.png`, `fig07_baselines_roc.png`, `fig08_baselines_time.png`,
+  `fig11_baselines_features.png`.
+
+### Compléments : n-grammes, validation croisée, multi-label
+
+**Effet de la taille des n-grammes** (XGBoost, cible `reentrance`, test) :
+
+| n-grammes | Features | F1 | ROC-AUC |
+|---|---:|---:|---:|
+| 1 | 142 | 0,898 | 0,972 |
+| 1–2 | 6 000 | 0,906 | 0,979 |
+| 1–3 | 12 000 | **0,909** | 0,980 |
+
+**Validation croisée 3 folds sur le train** (cible `reentrance`, seuil 0,5) :
+
+| Modèle | F1 moyen | Écart-type | ROC-AUC moyen |
+|---|---:|---:|---:|
+| Random Forest | 0,883 | 0,005 | 0,971 |
+| XGBoost | 0,891 | 0,003 | 0,973 |
+| SVM linéaire | 0,830 | 0,006 | 0,931 |
+
+**One-vs-rest multi-label** (F1 test) :
+
+| Modèle | reentrance | arithm | unchecked | access_control |
+|---|---:|---:|---:|---:|
+| Random Forest | 0,901 | 0,755 | 0,754 | 0,801 |
+| XGBoost | **0,906** | **0,769** | **0,773** | **0,808** |
+| SVM linéaire | 0,861 | 0,713 | 0,720 | 0,700 |
+
+- Fichiers : `baselines/ngram_metrics.csv`, `baselines/cv_metrics.csv`,
+  `baselines/multilabel_metrics.csv`, `baselines/extended_summary.json`.
+- Prédictions multi-label : `predictions/{random_forest,xgboost,svm_lineaire}_multilabel_test.csv`.
+- Figures : `fig12_ngram_comparison.png`, `fig13_multilabel_f1.png`, `fig14_cv_f1.png`.
+
+### Baseline historique sur `final.csv` (splits v1)
+
+Pour répondre à la consigne « commencer sur `final.csv` », `scripts/09_baseline_final_csv.py`
+rejoue RF / XGBoost / SVM sur les splits v1 (84/12/25 contrats, cible `reentrance`). Résultat :
+F1 = 1,000 (RF et XGBoost) et 0,980 (SVM), avec un test de **25 contrats dont 24 positifs**.
+Ce résultat n'est **pas** une performance réelle : il illustre l'instabilité et le biais de
+`final.csv`. Les chiffres de référence restent ceux des splits v2 ci-dessus.
+Fichiers : `baselines/final_csv_baseline_metrics.csv`,
+`baselines/final_csv_baseline_summary.json`, `fig15_final_csv_baseline.png`.
+
+## Reproductibilité
+
+Chaque expérience note : seed, hyperparamètres, version du dataset, commit Git.
+Aucun chiffre du rapport sans fichier de résultats versionné.
+
+Ordre d'exécution :
+
+```powershell
+.venv\Scripts\python.exe scripts\01_inspect_final.py          # v1, historique
+.venv\Scripts\python.exe scripts\02_make_splits_v1.py         # v1, historique
+.venv\Scripts\python.exe scripts\03_build_dataset_slither.py  # dataset + splits v2
+.venv\Scripts\python.exe scripts\04_slither_benchmark.py      # analyse statique
+.venv\Scripts\python.exe scripts\05_baselines.py              # RF / XGBoost / SVM
+.venv\Scripts\python.exe scripts\06_evaluate_predictions.py predictions\bilstm_test.csv
+.venv\Scripts\python.exe scripts\07_dataset_stats.py          # statistiques
+.venv\Scripts\python.exe scripts\08_baselines_extended.py     # n-grammes 1-3, CV, multi-label
+.venv\Scripts\python.exe scripts\09_baseline_final_csv.py     # baseline historique final.csv (v1)
+```
+
+## État d'avancement
+
+- [x] Structure du dépôt et documentation initiale
+- [x] Environnement Python (`.venv`, voir `requirements.txt`)
+- [x] Inspection de `final.csv` (dépôt Demir) — biais majeur documenté
+- [x] Splits v1 sans fuite de données (par contrat unique) — historique dans `data/splits_v1/`
+- [x] Dataset v2 élargi + splits définitifs (11 497 contrats uniques)
+- [x] Analyse statique Slither + `static_features.csv` + benchmark de temps
+- [x] Baselines RF / XGBoost / SVM + prédictions au format d'échange
+- [x] Compléments baselines : n-grammes 1–3, validation croisée, multi-label one-vs-rest
+- [x] Baseline historique sur `final.csv` (v1) documentée comme biaisée
+- [x] Protocole d'évaluation des prédictions de la Personne B
+- [x] Chapitres Données / Analyse statique / Baselines (`rapport_final_A.md`) + diapositives
+- [ ] Fusion hybride et démo (Personne B)
+
+## Données et versions
+
+| Élément | Version / date | Source |
+|---|---|---|
+| `final.csv` | récupéré le 2026-12-06 | dépôt Demir |
+| Dataset v2 | généré le 2026-12-06 | Hugging Face `mwritescode/slither-audited-smart-contracts` |
+| Splits v1 | seed 42 | `data/splits_v1/split_metadata.json` |
+| Splits v2 | seed 42 | `data/splits/split_metadata_v2.json` |
+| Slither | 0.11.6 + solc 0.8.19 | environnement local |
+| Python | 3.12.10 | `.venv` |
+
+## Limites connues
+
+1. `final.csv` (article de base) n'est pas exploitable tel quel : 1 248 lignes pour 122 contrats
+   uniques, dont 8 clean uniques répétés ~126 fois. D'où le dataset v2.
+2. Les labels v2 sont générés par Slither : **labels circulaires**, l'accord outil/dataset est
+   mécaniquement élevé (voir `static/slither_agreement.csv`).
+3. Une seule version de `solc` (0.8.19) est disponible localement : les contrats 0.4–0.7 ne sont pas
+   mesurés par le benchmark de temps.
+4. Les baselines utilisent des n-grammes d'opcodes : elles capturent la forme du bytecode, pas la
+   sémantique ; les scores élevés doivent être interprétés avec la limite des labels.
+5. Aucun rééquilibrage n'a été appliqué ; la classe positive reste minoritaire pour `reentrance`.
+
+## Licence / usage
+
+Projet académique. Les datasets et outils tiers conservent leurs licences respectives.
