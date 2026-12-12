@@ -11,6 +11,7 @@ __pycache__/
 .tools/
 handoff_personne_B/
 trash/
+articles/
 
 # Données volumineuses / générées
 data/raw/*
