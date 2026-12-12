@@ -48,8 +48,9 @@ repo/
     external_metrics.csv              # évaluations de prédictions externes (Personne B)
   predictions/                        # <modele>_<cible>_{val,test}.csv
   docs/
-    A_donnees_statique_baselines/     # journal, plan, rapport, figures
-    B_deeplearning_hybride_demo/      # (côté B)
+    rapport_final_complet.md          # rapport final assemblé (A + B)
+    A_donnees_statique_baselines/     # journal, plan, rapport, slides, figures
+    B_deeplearning_hybride_demo/      # rapport B, journal, slides, passation
   scripts/
     01_inspect_final.py               # inspection de final.csv (v1)
     02_make_splits_v1.py              # splits v1 (historique)
@@ -58,6 +59,7 @@ repo/
     05_baselines.py                   # RF / XGBoost / SVM
     06_evaluate_predictions.py        # protocole d'évaluation (prédictions de B)
     07_dataset_stats.py               # statistiques + figure des longueurs
+    10_assemble_final_report.py       # assemble le rapport final A + B
   scripts_b/
     model.py                          # vocabulaire, encodage, Bi-LSTM
     train_bilstm.py                   # entraînement binaire / multi-label
@@ -275,6 +277,7 @@ Ordre d'exécution :
   --init-from models\bilstm_reentrance.pt
 .venv\Scripts\python.exe scripts_b\hybrid_fusion.py
 .venv\Scripts\streamlit.exe run app.py
+.venv\Scripts\python.exe scripts\10_assemble_final_report.py   # rapport final A + B
 ```
 
 ## État d'avancement
