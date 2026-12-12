@@ -35,5 +35,10 @@ pyevmasm>=0.2.3
 slither-analyzer==0.11.6
 solc-select==1.0.4
 
+# Deep learning / démo (Personne B)
+# Sur cette machine : pip install torch --index-url https://download.pytorch.org/whl/cpu
+torch>=2.2
+streamlit>=1.40
+
 # Tests
 pytest>=7.4

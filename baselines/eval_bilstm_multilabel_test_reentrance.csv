@@ -1,0 +1,2 @@
+fichier,modele,cible,n,positifs,seuil,accuracy,precision,recall,f1,roc_auc,average_precision,tn,fp,fn,tp,temps_inference_moyen_s
+predictions/bilstm_multilabel_test.csv,bilstm_multilabel,reentrance,2300,881,0.59,0.792608695652174,0.6961165048543689,0.8138479001135074,0.750392464678179,0.8691293528159667,0.7903442221746809,1106,313,164,717,0.00065676

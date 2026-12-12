@@ -3,7 +3,7 @@
 Projet universitaire (équipe de 2 personnes).
 
 - **Personne A** : données, analyse statique (Slither), baselines classiques (Random Forest, XGBoost, SVM).
-- **Personne B** : deep learning (Op2Vec + Bi-LSTM), fusion hybride, démo.
+- **Personne B** : deep learning (Bi-LSTM, embeddings appris), fusion hybride, démo.
 
 Article de base : Demir, Parlat, Gumus, « Ethereum Blockchain Smart Contract Vulnerability Detection
 Using Deep Learning », ISAS 2023.
@@ -58,6 +58,13 @@ repo/
     05_baselines.py                   # RF / XGBoost / SVM
     06_evaluate_predictions.py        # protocole d'évaluation (prédictions de B)
     07_dataset_stats.py               # statistiques + figure des longueurs
+  scripts_b/
+    model.py                          # vocabulaire, encodage, Bi-LSTM
+    train_bilstm.py                   # entraînement binaire / multi-label
+    hybrid_fusion.py                  # ablation statique / Bi-LSTM / hybride
+    README.md
+  app.py                              # démo Streamlit
+  models/                             # checkpoints légers versionnés
   README.md
 ```
 
@@ -197,6 +204,52 @@ Ce résultat n'est **pas** une performance réelle : il illustre l'instabilité 
 Fichiers : `baselines/final_csv_baseline_metrics.csv`,
 `baselines/final_csv_baseline_summary.json`, `fig15_final_csv_baseline.png`.
 
+## Bloc B — Bi-LSTM, fusion hybride et démo
+
+Modèle volontairement compact (CPU, 4 threads, seed 42, `max_len=256`, 1 couche, hidden 96,
+3 epochs). Vocabulaire appris sur le train uniquement (144 tokens) ; seuils choisis sur la
+validation ; test utilisé une seule fois. Détail : `scripts_b/README.md` et
+`docs/B_deeplearning_hybride_demo/rapport_section.md`.
+
+### Bi-LSTM `reentrance` (test v2)
+
+| Modèle | Précision | Rappel | F1 | ROC-AUC | ms/contrat |
+|---|---:|---:|---:|---:|---:|
+| **Bi-LSTM (256 opcodes)** | 0,671 | 0,855 | 0,752 | 0,875 | 1,87 |
+| XGBoost (n-grammes, rappel) | 0,899 | 0,913 | **0,906** | 0,979 | — |
+
+Le Bi-LSTM est **en dessous** de la baseline XGBoost : troncature à 256 opcodes alors que 98 % des
+contrats sont plus longs, budget CPU réduit, pas d'Op2Vec pré-entraîné. Résultat assumé.
+
+### Multi-label (test v2, F1)
+
+| `vulnerable` | `reentrance` | `arithm` | `unchecked` | `access_control` | macro-F1 |
+|---:|---:|---:|---:|---:|---:|
+| 0,848 | 0,750 | 0,440 | 0,397 | 0,443 | **0,576** |
+
+### Fusion hybride et fuite de label
+
+`n_reentrance` (feature statique Slither) est exactement `label_reentrance` : un modèle qui
+l'utilise atteint F1 = 1,000 **par construction**. C'est une fuite, pas une performance. Ablation
+sans `n_reentrance` ni `n_detecteurs_total` (test) :
+
+| Variante | Précision | Rappel | F1 | ROC-AUC |
+|---|---:|---:|---:|---:|
+| Bi-LSTM seul | 0,671 | 0,855 | 0,752 | 0,875 |
+| statique hors réentrance | 0,799 | 0,823 | 0,811 | 0,939 |
+| **hybride hors réentrance** | 0,771 | 0,919 | **0,839** | 0,955 |
+
+La fusion apporte +0,087 au Bi-LSTM, mais les features restantes viennent du même outil que les
+labels : le gain reste structurellement favorisé.
+
+- Métriques : `baselines/bilstm_reentrance_metrics.json`, `baselines/bilstm_multilabel_metrics.json`,
+  `baselines/hybrid_ablation.csv`, `baselines/hybrid_summary.json`, `baselines/external_metrics.csv`.
+- Prédictions : `predictions/bilstm_test.csv`, `predictions/bilstm_multilabel_test.csv`,
+  `predictions/hybrid_test.csv` (variante hors réentrance, seuil 0,31).
+- Modèles : `models/bilstm_reentrance.pt` (2,4 Mo), `models/bilstm_multilabel.pt`,
+  `models/hybrid_fusion.joblib`.
+- Démo : `app.py` (Streamlit), testée headless (HTTP 200) et via `AppTest`.
+
 ## Reproductibilité
 
 Chaque expérience note : seed, hyperparamètres, version du dataset, commit Git.
@@ -214,6 +267,14 @@ Ordre d'exécution :
 .venv\Scripts\python.exe scripts\07_dataset_stats.py          # statistiques
 .venv\Scripts\python.exe scripts\08_baselines_extended.py     # n-grammes 1-3, CV, multi-label
 .venv\Scripts\python.exe scripts\09_baseline_final_csv.py     # baseline historique final.csv (v1)
+# Bloc B
+.venv\Scripts\python.exe scripts_b\train_bilstm.py --task reentrance --epochs 3 --max-len 256 `
+  --hidden 96 --layers 1 --threads 4 --batch-size 64 --patience 2 --max-minutes 30
+.venv\Scripts\python.exe scripts_b\train_bilstm.py --task multilabel --epochs 3 --max-len 256 `
+  --hidden 96 --layers 1 --threads 4 --batch-size 64 --patience 2 --max-minutes 35 `
+  --init-from models\bilstm_reentrance.pt
+.venv\Scripts\python.exe scripts_b\hybrid_fusion.py
+.venv\Scripts\streamlit.exe run app.py
 ```
 
 ## État d'avancement
@@ -229,7 +290,9 @@ Ordre d'exécution :
 - [x] Baseline historique sur `final.csv` (v1) documentée comme biaisée
 - [x] Protocole d'évaluation des prédictions de la Personne B
 - [x] Chapitres Données / Analyse statique / Baselines (`rapport_final_A.md`) + diapositives
-- [ ] Fusion hybride et démo (Personne B)
+- [x] Bi-LSTM `reentrance` + multi-label, évalués au format d'échange
+- [x] Fusion hybride + ablation « hors réentrance » (fuite de label documentée)
+- [x] Démo Streamlit (`app.py`) + chapitre B (`rapport_section.md`)
 
 ## Données et versions
 
@@ -253,6 +316,11 @@ Ordre d'exécution :
 4. Les baselines utilisent des n-grammes d'opcodes : elles capturent la forme du bytecode, pas la
    sémantique ; les scores élevés doivent être interprétés avec la limite des labels.
 5. Aucun rééquilibrage n'a été appliqué ; la classe positive reste minoritaire pour `reentrance`.
+6. Le Bi-LSTM ne voit que 256 opcodes par contrat, alors que 98 % des contrats sont plus longs :
+   la performance du bloc B est plafonnée par cette troncature.
+7. `n_reentrance` (feature statique) est identique à `label_reentrance` : toute fusion qui
+   l'inclut obtient F1 = 1,000 par construction. Seule l'ablation « hors réentrance » est
+   interprétable, et elle reste favorisée par la source commune (Slither).
 
 ## Licence / usage
 

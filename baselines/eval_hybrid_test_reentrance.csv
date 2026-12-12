@@ -1,0 +1,2 @@
+fichier,modele,cible,n,positifs,seuil,accuracy,precision,recall,f1,roc_auc,average_precision,tn,fp,fn,tp,temps_inference_moyen_s
+predictions/hybrid_test.csv,hybrid,reentrance,2300,881,0.31,0.8647826086956522,0.7714285714285715,0.9194097616345063,0.8389435525634387,0.9551665854756951,0.9297344040949602,1179,240,71,810,0.018510040000000002
