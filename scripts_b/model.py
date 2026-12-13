@@ -89,7 +89,9 @@ class BiLSTMClassifier(nn.Module):
         )
         out, _ = self.lstm(packed)
         out, _ = pad_packed_sequence(out, batch_first=True)
-        mask = (x != PAD_ID).unsqueeze(-1)
+        # pad_packed_sequence s'arrête à la longueur réellement présente dans
+        # le batch ; le tenseur d'entrée peut avoir davantage de padding.
+        mask = (x[:, : out.size(1)] != PAD_ID).unsqueeze(-1)
         return self.dropout(self._pool(out, mask))
 
     def forward(self, x, lengths=None):

@@ -46,3 +46,12 @@ models/*.joblib
 !models/bilstm_reentrance.pt
 !models/bilstm_multilabel.pt
 !models/hybrid_fusion.joblib
+
+# Artefacts expérimentaux régénérables (les résultats CSV/JSON restent versionnés)
+experiments/**/*.pt
+experiments/**/*.joblib
+experiments/**/*.keras
+# Checkpoints expérimentaux légers pour rejouer les nouvelles évaluations
+!experiments/hybrid_holdout_v3/bilstm.pt
+!experiments/hybrid_holdout_v3/fusion.joblib
+!experiments/cgt_extended_v3/xgboost.joblib
