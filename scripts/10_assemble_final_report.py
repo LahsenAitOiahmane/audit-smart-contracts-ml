@@ -86,6 +86,9 @@ def main() -> None:
     review = ROOT / "docs" / "revue_et_plan_2026-12-13.md"
     if review.exists():
         merged += "\n\n---\n\n" + review.read_text(encoding="utf-8-sig")
+    research = ROOT / "docs" / "recherche_2026-12-13.md"
+    if research.exists():
+        merged += "\n\n---\n\n" + research.read_text(encoding="utf-8-sig")
     OUT_PATH.write_text(merged, encoding="utf-8", newline="\n")
     print(f"Rapport assemblé : {OUT_PATH.relative_to(ROOT)} ({len(merged)} caractères)")
 

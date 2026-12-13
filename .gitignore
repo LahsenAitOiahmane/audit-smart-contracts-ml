@@ -55,3 +55,4 @@ experiments/**/*.keras
 !experiments/hybrid_holdout_v3/bilstm.pt
 !experiments/hybrid_holdout_v3/fusion.joblib
 !experiments/cgt_extended_v3/xgboost.joblib
+.venv-tf/

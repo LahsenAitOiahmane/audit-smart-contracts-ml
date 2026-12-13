@@ -392,3 +392,55 @@ manuelles consolidées de ses auteurs. Les 128 candidats sont tirés avant les e
 123 restent après contrôle des correspondances exactes. Les résultats ne sont pas
 comparables directement à ceux du test interne : population, bytecode et définition de
 la réentrance diffèrent. Le lecteur historique est basé sur le fork EVM Istanbul.
+
+## Travaux de recherche démarrés après la publication initiale
+
+Le bilan est généré dans [docs/recherche_2026-12-13.md](docs/recherche_2026-12-13.md)
+à partir des résultats de `experiments/`. Ces expériences conservent les résultats historiques.
+
+```powershell
+python -m pip install -r requirements-research.txt
+python scripts/15_hybrid_holdout.py                 # réentraînement + fusion sur partitions disjointes
+python scripts/16_demir_reference.py --profile audit # audit du notebook auteur et des vecteurs fournis
+python scripts/16_demir_reference.py --profile smoke # test de démarrage seulement, backend torch
+python scripts/17_external_comparison.py             # CGT élargi + comparaison Bi-LSTM / XGBoost
+python scripts/21_research_report.py                  # bilan factuel à jour
+```
+
+La fusion v3 réentraîne le modèle de base : sélection, méta-entraînement et calibration
+utilisent trois sous-ensembles distincts de la validation. Les checkpoints et résultats
+légers se trouvent dans `experiments/hybrid_holdout_v3/`. Le corpus d'opcodes peut être
+chargé depuis un cache gzip local, dérivé des Parquet épinglés, pour éviter les milliers
++d'accès à de petits fichiers. La démo conserve la variante historique tant que la nouvelle
+approche n'a pas été intégrée explicitement.
+
+### Profil complet du notebook auteur
+
+Un environnement TensorFlow séparé évite les conflits des backends et de leurs dépendances :
+
+```powershell
+python -m venv .venv-tf
+.venv-tf\Scripts\python -m pip install -r requirements-demir-tensorflow.txt
+.venv-tf\Scripts\python scripts/16_demir_reference.py --profile notebook --backend tensorflow
+```
+
+Le test `smoke` tronque les séquences et émet des avertissements de masquage sous Keras/torch :
+il ne valide pas une reproduction de l'article. Le runner du notebook utilise les embeddings
+fournis par les auteurs ; leur corpus d'entraînement Skip-Gram de 15 000 contrats est absent.
+Il documente également les doublons du split original et l'index zéro correspondant à PUSH.
+
+### Diagnostic comparatif des outils statiques, sous Windows
+
+```powershell
+python scripts/20_prepare_static_tools.py
+npm install --prefix .tools/smartcheck @smartdec/smartcheck@2.0.1 --ignore-scripts
+python scripts/18_static_prerequisites.py
+python scripts/19_static_paired.py
+```
+
+Les archives officielles de Solidity 0.8.19, 0.4.26 et du JRE 8 sont vérifiées par SHA-256
+et extraites sous `.tools/`. Le Java système et le PATH restent inchangés. La comparaison
+appariée concerne SWC-104 (appels non vérifiés), pas la réentrance : SmartCheck ne comporte
+pas de règle explicite de réentrance dans cette version. Les cas de compilation ou d'analyse
+en échec ne sont jamais assimilés à des contrats sains. Les sources téléchargées ne sont
+pas republiées ; seuls leurs identifiants, labels et résultats sont versionnés.
