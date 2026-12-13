@@ -1,0 +1,34 @@
+{
+  "profile": "smoke",
+  "backend": "torch",
+  "keras_version": "3.16.0",
+  "seed": 42,
+  "epochs": 1,
+  "max_len": 128,
+  "counts": {
+    "train": 32,
+    "val": 16,
+    "test": 16
+  },
+  "history": {
+    "accuracy": [
+      0.65625
+    ],
+    "loss": [
+      0.6367263197898865
+    ],
+    "val_accuracy": [
+      0.4375
+    ],
+    "val_loss": [
+      0.9126664400100708
+    ]
+  },
+  "evaluation": {
+    "accuracy": 0.75,
+    "loss": 0.6087228059768677
+  },
+  "comparison_to_paper_allowed": false,
+  "reason": "Smoke tronqué ; backend torch avec avertissements de masquage, équivalence non validée",
+  "masking_equivalence_validated": false
+}

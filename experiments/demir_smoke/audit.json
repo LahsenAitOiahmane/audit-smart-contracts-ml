@@ -1,0 +1,46 @@
+{
+  "reference_revision": "7a2f33943a65ef95852e7faf37c6a9d43b1a5eed",
+  "file_sha256": {
+    "final.csv": "e7ad58cbe22bf44593bc50909da142c5da5e13815af79c9e0e35059c8f9a1acf",
+    "lstm_model.ipynb": "d7a346dc7894bdce62d7929a13ef1eef89cd0303ffdb01a8aa0a94cffe0d09ca",
+    "vectors_v2.kv": "efc8770161fc92ab1552eafe47b7e4909eba5bd3e0b124633c497710cbd18c3d"
+  },
+  "selected_rows": 247,
+  "label_counts": {
+    "clean": 133,
+    "reentrancy": 114
+  },
+  "unique_normalized_contracts": 122,
+  "opcode_overlap_counts": {
+    "train_val": 8,
+    "train_test": 9,
+    "val_test": 8
+  },
+  "embedding_dimension": 100,
+  "vocabulary_size": 75,
+  "masked_opcode_at_index_zero": "PUSH",
+  "split_counts": {
+    "train": 174,
+    "val": 23,
+    "test": 50
+  },
+  "notebook_parameters": {
+    "max_len": 14638,
+    "lstm_units": 100,
+    "batch_size": 16,
+    "epochs": 10,
+    "embedding_frozen": true,
+    "mask_zero": true,
+    "test_random_state": 45
+  },
+  "corrections_for_execution": [
+    "Itération positionnelle après filtrage, sans modifier la sélection.",
+    "Suppression de input_length, remplacé par Input de Keras 3."
+  ],
+  "limitations": [
+    "Le corpus séparé de 15 000 contrats pour entraîner Skip-Gram est absent du dépôt auteur.",
+    "Réutiliser les vecteurs fournis ne reproduit pas leur entraînement.",
+    "Les doublons du split original et le masquage de PUSH sont conservés pour ce diagnostic.",
+    "Le texte intégral IEEE reste inaccessible ; seul le notebook est directement reproductible."
+  ]
+}

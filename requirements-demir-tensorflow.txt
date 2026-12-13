@@ -1,0 +1,8 @@
+# Environnement séparé pour le profil notebook, sans backend torch
+# python -m venv .venv-tf
+# .venv-tf\Scripts\python -m pip install -r requirements-demir-tensorflow.txt
+tensorflow==2.22.0
+gensim==4.4.0
+pandas>=2.2,<3
+scikit-learn==1.9.1
+requests>=2.31
