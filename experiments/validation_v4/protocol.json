@@ -68,5 +68,11 @@
   "test_policy": "all predeclared seeds reported; no best seed selection",
   "historical_test_is_blind": false,
   "reference_policy": "replay author notebook with supplied embeddings; missing original Skip-Gram corpus prevents end-to-end reproduction",
-  "success_policy": "publish positive or negative findings; no minimum score invented"
+  "success_policy": "publish positive or negative findings; no minimum score invented",
+  "execution": {
+    "implementation": "equal_length_dense",
+    "sampler": "two buckets: max length vs shorter; each sample exactly once per epoch",
+    "threads": 4,
+    "parity_check": "forward and gradient parity on homogeneous and mixed-length fixtures"
+  }
 }
