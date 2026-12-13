@@ -78,6 +78,8 @@ def main() -> None:
     parser.add_argument("--cible", choices=sorted(TARGET_COLUMNS), default=None)
     parser.add_argument("--seuil", type=float, default=0.5)
     args = parser.parse_args()
+    if not np.isfinite(args.seuil) or not 0 <= args.seuil <= 1:
+        raise ValueError("Le seuil doit être fini et compris entre 0 et 1")
 
     pred_path = Path(args.predictions)
     if not pred_path.is_absolute():
@@ -111,6 +113,8 @@ def main() -> None:
 
     if len(pred) != len(test):
         erreurs.append(f"{len(pred)} lignes de prédiction pour {len(test)} contrats de test")
+    if pred["id"].duplicated().any() or pred["id"].isna().any():
+        erreurs.append("identifiants dupliqués ou absents")
     if list(pred["id"]) != list(test["id"]):
         same_set = set(pred["id"]) == set(test["id"])
         erreurs.append(
@@ -122,6 +126,9 @@ def main() -> None:
         erreurs.append("valeurs non numériques dans la colonne de probabilité")
     elif ((proba < 0) | (proba > 1)).any():
         erreurs.append("probabilités hors de [0, 1]")
+    times = pd.to_numeric(pred["temps_inference_s"], errors="coerce").to_numpy()
+    if not np.isfinite(times).all() or (times < 0).any():
+        erreurs.append("temps d'inférence non numériques, non finis ou négatifs")
     if erreurs:
         raise ValueError("Prédictions invalides :\n - " + "\n - ".join(erreurs))
 
@@ -155,6 +162,7 @@ def main() -> None:
     }
 
     BASE_DIR.mkdir(parents=True, exist_ok=True)
+    FIG_DIR.mkdir(parents=True, exist_ok=True)
     out_name = f"eval_{pred_path.stem}_{cible}.csv"
     pd.DataFrame([metrics]).to_csv(BASE_DIR / out_name, index=False)
 

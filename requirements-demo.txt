@@ -1,0 +1,13 @@
+# Installation légère pour démo, vérification et CI (sans outils de compilation Solidity)
+numpy>=1.26,<3
+pandas>=2.2,<3
+scikit-learn==1.9.1
+joblib>=1.3
+matplotlib>=3.7
+torch>=2.2
+streamlit>=1.40
+pyevmasm==0.2.3
+requests>=2.31
+pyarrow==26.0.1
+pytest>=7.4
+

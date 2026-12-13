@@ -212,6 +212,8 @@ def train(args):
         if not init_path.is_absolute():
             init_path = ROOT / init_path
         init_ckpt = torch.load(init_path, map_location="cpu", weights_only=False)
+        if init_ckpt["vocab"] != vocab:
+            raise ValueError("Vocabulaire incompatible : les indices des embeddings doivent être identiques")
         init_state = {
             k: v for k, v in init_ckpt["state_dict"].items() if not k.startswith("fc.")
         }
