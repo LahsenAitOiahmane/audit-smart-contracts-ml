@@ -42,3 +42,17 @@ def test_bilstm_accepts_extra_padding_beyond_batch_lengths():
         short=model(torch.tensor([[2,3,0],[4,0,0]]),torch.tensor([2,1]))
         padded=model(torch.tensor([[2,3,0,0,0],[4,0,0,0,0]]),torch.tensor([2,1]))
     torch.testing.assert_close(short,padded)
+
+
+def test_research_checkpoint_and_fusion_load_and_predict():
+    import joblib
+    from scripts_b.inference import load_checkpoint, predict_single
+    root=Path(__file__).resolve().parents[1]
+    ckpt,model=load_checkpoint(root/'experiments/hybrid_holdout_v3/bilstm.pt')
+    result=predict_single(ckpt,model,['PUSH1','MSTORE','STOP'])
+    bundle=joblib.load(root/'experiments/hybrid_holdout_v3/fusion.joblib')
+    assert bundle['static_columns']==SAFE_STATIC
+    features=np.array([[result['scores']['reentrance'],0,0,0]])
+    p=bundle['model'].predict_proba(features)[0,1]
+    assert 0<=p<=1
+    assert 0<=bundle['threshold']<=1

@@ -41,3 +41,14 @@ def save_json(path, value):
 def fingerprint(path):
     with Path(path).open('rb') as stream:
         return hashlib.file_digest(stream, 'sha256').hexdigest()
+
+
+def paired_f1_gain(y, baseline_decisions, hybrid_decisions, seed=42, replications=1000):
+    y=np.asarray(y); baseline_decisions=np.asarray(baseline_decisions); hybrid_decisions=np.asarray(hybrid_decisions)
+    rng=np.random.default_rng(seed); deltas=[]
+    for _ in range(replications):
+        indices=rng.integers(0,len(y),len(y))
+        deltas.append(f1_score(y[indices],hybrid_decisions[indices],zero_division=0)-f1_score(y[indices],baseline_decisions[indices],zero_division=0))
+    return {'delta_f1':float(f1_score(y,hybrid_decisions,zero_division=0)-f1_score(y,baseline_decisions,zero_division=0)),
+            'bootstrap_95':np.quantile(deltas,[.025,.975]).tolist(),'replications':replications,'seed':seed,
+            'scope':'Bootstrap apparié par contrat ; ne corrige ni clones proches ni sélection antérieure sur test.'}

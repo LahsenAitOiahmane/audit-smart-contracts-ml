@@ -21,7 +21,7 @@ from torch.nn.utils.rnn import pad_sequence
 from torch.utils.data import DataLoader, TensorDataset
 from scripts_b.model import BiLSTMClassifier, build_vocab, encode_tokens
 from scripts_b.corpus import documents
-from scripts_b.protocols import SAFE_STATIC, binary_metrics, validation_roles, threshold_on_calibration, save_json, fingerprint
+from scripts_b.protocols import SAFE_STATIC, binary_metrics, validation_roles, threshold_on_calibration, save_json, fingerprint, paired_f1_gain
 
 
 def prepare(frame, vocab, max_len):
@@ -71,7 +71,7 @@ def main():
     fusion=make_pipeline(StandardScaler(),LogisticRegression(max_iter=1000,random_state=args.seed))
     static_only=make_pipeline(StandardScaler(),LogisticRegression(max_iter=1000,random_state=args.seed))
     fusion.fit(np.column_stack([probs['meta_fit'],xs['meta_fit']]),ys['meta_fit']);static_only.fit(xs['meta_fit'],ys['meta_fit'])
-    results={}; thresholds={}
+    results={}; thresholds={}; decisions={}
     for name in ['bilstm','static_only','hybrid']:
         def p_for(role):
             if name=='bilstm': return probs[role]
@@ -79,6 +79,7 @@ def main():
             return fusion.predict_proba(np.column_stack([probs[role],xs[role]]))[:,1]
         threshold=threshold_on_calibration(ys['calibration'],p_for('calibration'));thresholds[name]=threshold
         results[name]={r:binary_metrics(ys[r],p_for(r),threshold) for r in ['calibration','test']}
+        decisions[name]=p_for('test')>=threshold
         pd.DataFrame({'id':frames['test'].id,'p_reentrance':p_for('test')}).to_csv(out/f'{name}_test.csv',index=False)
     ckpt={'config':config,'state_dict':state,'vocab':vocab,'thresholds':{'reentrance':thresholds['bilstm']}}
     torch.save(ckpt,out/'bilstm.pt');joblib.dump({'model':fusion,'static_columns':SAFE_STATIC,'threshold':thresholds['hybrid']},out/'fusion.joblib')
@@ -86,7 +87,9 @@ def main():
              'static_columns':SAFE_STATIC,'results':results,'elapsed_s':time.perf_counter()-start,
              'split_hashes':{n:fingerprint(ROOT/f'data/splits/{n}.csv') for n in ['train','val','test']},
              'limitations':['Labels et compteurs hors cible restent issus de Slither.', 'Test historique déjà consulté : expérience exploratoire, pas nouveau test aveugle.', 'Trois sous-ensembles de validation modestes ; une seed ne mesure pas la variance.']}
-    save_json(out/'summary.json',summary);print(json.dumps(results,indent=2),flush=True)
+    save_json(out/'summary.json',summary)
+    save_json(out/'paired_gain.json',paired_f1_gain(ys['test'],decisions['bilstm'],decisions['hybrid'],seed=args.seed))
+    print(json.dumps(results,indent=2),flush=True)
 
 
 if __name__=='__main__':main()

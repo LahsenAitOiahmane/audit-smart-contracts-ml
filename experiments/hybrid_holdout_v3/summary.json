@@ -1,0 +1,118 @@
+{
+  "seed": 42,
+  "epochs": 3,
+  "history": [
+    {
+      "epoch": 1,
+      "loss": 0.724361935742704,
+      "selection_f1": 0.6453900709219859
+    },
+    {
+      "epoch": 2,
+      "loss": 0.6094078830018227,
+      "selection_f1": 0.6962457337883959
+    },
+    {
+      "epoch": 3,
+      "loss": 0.5645338412070106,
+      "selection_f1": 0.6644067796610169
+    }
+  ],
+  "role_counts": {
+    "train": 8047,
+    "test": 2300,
+    "base_selection": 383,
+    "meta_fit": 383,
+    "calibration": 384
+  },
+  "static_columns": [
+    "n_arithm",
+    "n_unchecked",
+    "n_access_control"
+  ],
+  "results": {
+    "bilstm": {
+      "calibration": {
+        "threshold": 0.43999999999999995,
+        "n": 384,
+        "positives": 147,
+        "accuracy": 0.78125,
+        "precision": 0.6863905325443787,
+        "recall": 0.7891156462585034,
+        "f1": 0.7341772151898734,
+        "roc_auc": 0.8648640890955539,
+        "average_precision": 0.8224670085253498
+      },
+      "test": {
+        "threshold": 0.43999999999999995,
+        "n": 2300,
+        "positives": 881,
+        "accuracy": 0.7804347826086957,
+        "precision": 0.6891348088531187,
+        "recall": 0.7775255391600454,
+        "f1": 0.7306666666666667,
+        "roc_auc": 0.8561343978549585,
+        "average_precision": 0.7857078822187922
+      }
+    },
+    "static_only": {
+      "calibration": {
+        "threshold": 0.30999999999999994,
+        "n": 384,
+        "positives": 147,
+        "accuracy": 0.6692708333333334,
+        "precision": 0.5714285714285714,
+        "recall": 0.54421768707483,
+        "f1": 0.5574912891986062,
+        "roc_auc": 0.6564625850340137,
+        "average_precision": 0.5518976304658175
+      },
+      "test": {
+        "threshold": 0.30999999999999994,
+        "n": 2300,
+        "positives": 881,
+        "accuracy": 0.6352173913043478,
+        "precision": 0.5244755244755245,
+        "recall": 0.5107832009080591,
+        "f1": 0.5175388154111559,
+        "roc_auc": 0.6213385071580041,
+        "average_precision": 0.531235677735649
+      }
+    },
+    "hybrid": {
+      "calibration": {
+        "threshold": 0.4099999999999999,
+        "n": 384,
+        "positives": 147,
+        "accuracy": 0.7994791666666666,
+        "precision": 0.71875,
+        "recall": 0.782312925170068,
+        "f1": 0.749185667752443,
+        "roc_auc": 0.8731019834093975,
+        "average_precision": 0.8240327051784051
+      },
+      "test": {
+        "threshold": 0.4099999999999999,
+        "n": 2300,
+        "positives": 881,
+        "accuracy": 0.7917391304347826,
+        "precision": 0.7147435897435898,
+        "recall": 0.7593643586833144,
+        "f1": 0.7363786461199779,
+        "roc_auc": 0.8632560059321402,
+        "average_precision": 0.7835772767829765
+      }
+    }
+  },
+  "elapsed_s": 1785.6418950000007,
+  "split_hashes": {
+    "train": "57ae78375a725e6b1013cd803be0a25f56cda8f0ba8ffe409a0e1955a757516a",
+    "val": "4f4cdc2d9410543c974673504e49e139e7570dea302960fed6e0f8e68c26e1f9",
+    "test": "26c0acf8fc31c559d0a29c9858f85751e0e22378f793ff3a87ecb43f73ee54ee"
+  },
+  "limitations": [
+    "Labels et compteurs hors cible restent issus de Slither.",
+    "Test historique déjà consulté : expérience exploratoire, pas nouveau test aveugle.",
+    "Trois sous-ensembles de validation modestes ; une seed ne mesure pas la variance."
+  ]
+}
