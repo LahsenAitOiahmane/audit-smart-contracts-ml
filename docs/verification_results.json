@@ -1,0 +1,84 @@
+{
+  "baseline_commit": "252466a",
+  "python": "3.13.5",
+  "split_counts": {
+    "train": 8047,
+    "val": 1150,
+    "test": 2300
+  },
+  "prediction_files_checked": [
+    "bilstm_multilabel_test.csv",
+    "bilstm_multilabel_val.csv",
+    "bilstm_test.csv",
+    "bilstm_val.csv",
+    "hybrid_test.csv",
+    "random_forest_multilabel_test.csv",
+    "random_forest_reentrance_test.csv",
+    "random_forest_reentrance_val.csv",
+    "random_forest_vulnerable_test.csv",
+    "random_forest_vulnerable_val.csv",
+    "rf_test.csv",
+    "svm_lineaire_multilabel_test.csv",
+    "svm_lineaire_reentrance_test.csv",
+    "svm_lineaire_reentrance_val.csv",
+    "svm_lineaire_vulnerable_test.csv",
+    "svm_lineaire_vulnerable_val.csv",
+    "svm_test.csv",
+    "xgb_test.csv",
+    "xgboost_multilabel_test.csv",
+    "xgboost_reentrance_test.csv",
+    "xgboost_reentrance_val.csv",
+    "xgboost_vulnerable_test.csv",
+    "xgboost_vulnerable_val.csv"
+  ],
+  "missing_opcode_files": 0,
+  "results": [
+    {
+      "model": "bilstm",
+      "threshold": 0.37999999999999995,
+      "f1": 0.7518721917124314,
+      "f1_bootstrap_95": [
+        0.7314807107250433,
+        0.7728636137294813
+      ],
+      "precision": 0.6711229946524064,
+      "recall": 0.8547105561861521,
+      "accuracy": 0.7839130434782609,
+      "roc_auc": 0.8751614820431968,
+      "average_precision": 0.8095316324073539
+    },
+    {
+      "model": "xgboost",
+      "threshold": 0.49999999999999994,
+      "f1": 0.9059154929577464,
+      "f1_bootstrap_95": [
+        0.8910314201196817,
+        0.9197530326871785
+      ],
+      "precision": 0.8993288590604027,
+      "recall": 0.9125993189557321,
+      "accuracy": 0.9273913043478261,
+      "roc_auc": 0.9792547068765953,
+      "average_precision": 0.9709343471941825
+    },
+    {
+      "model": "hybrid",
+      "threshold": 0.30999999999999994,
+      "f1": 0.8389435525634387,
+      "f1_bootstrap_95": [
+        0.820510095642933,
+        0.8559672671611916
+      ],
+      "precision": 0.7714285714285715,
+      "recall": 0.9194097616345063,
+      "accuracy": 0.8647826086956522,
+      "roc_auc": 0.9551665854756951,
+      "average_precision": 0.9297344040949602
+    }
+  ],
+  "limitations": [
+    "Bootstrap par contrat : ne corrige ni les clones proches ni les labels Slither.",
+    "Métriques recalculées sur CSV existants ; ne constituent pas un nouvel entraînement.",
+    "Ces scores internes ne remplacent pas une validation indépendante ni une reproduction fidèle Op2Vec."
+  ]
+}

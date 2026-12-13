@@ -1,0 +1,15 @@
+{
+  "reentrance": {
+    "n": 2300,
+    "max_absolute_difference": 5.542831420513039e-07
+  },
+  "multilabel": {
+    "n": 2300,
+    "max_absolute_difference": 8.470458984222162e-07
+  },
+  "hybrid": {
+    "n": 2300,
+    "max_absolute_difference": 4.985873780505301e-07,
+    "rows_different_over_1e-4": 0
+  }
+}

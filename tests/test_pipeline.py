@@ -80,3 +80,13 @@ def test_prediction_contract_rejects_reordered_or_duplicate_ids():
         with pytest.raises(ValueError):
             verify.validate_predictions(pred, split, ['p_reentrance'])
 
+
+
+def test_fast_opcode_names_match_original_decoder():
+    import pyevmasm
+    from scripts_b.opcodes import opcode_names
+    rng = np.random.default_rng(42)
+    cases = [bytes([i]) for i in range(256)]
+    cases += [rng.bytes(n) for n in range(1, 2000, 7)]
+    for raw in cases:
+        assert opcode_names(raw) == [ins.name for ins in pyevmasm.disassemble_all(raw)]

@@ -1,0 +1,27 @@
+{
+  "cgt_revision": "f8cd72cf7fbbfebc809c454667eee271706a4b2b",
+  "source": "https://github.com/gsalzer/cgt",
+  "sampling": "Au plus 64 bytecodes par label avant exclusions, seed 42",
+  "sampled": 128,
+  "excluded_overlap_or_duplicate": 5,
+  "evaluated": 123,
+  "positives": 59,
+  "threshold": 0.37999999999999995,
+  "precision": 0.4,
+  "recall": 0.3050847457627119,
+  "f1": 0.34615384615384615,
+  "roc_auc": 0.4790783898305085,
+  "confusion_tn_fp_fn_tp": [
+    37,
+    27,
+    41,
+    18
+  ],
+  "limitations": [
+    "Diagnostic sur échantillon équilibré ; ne mesure pas la prévalence réelle.",
+    "SWC-107 et le groupe Slither incluant reentrancy-benign ne sont pas strictement équivalents.",
+    "Bytecode de création CGT ; changement de distribution possible.",
+    "Correspondances exactes exclues ; familles de clones proches non contrôlées.",
+    "Fusion non évaluée faute de features statiques indépendantes."
+  ]
+}
