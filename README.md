@@ -328,3 +328,67 @@ Ordre d'exécution :
 ## Licence / usage
 
 Projet académique. Les datasets et outils tiers conservent leurs licences respectives.
+
+## Revue et vérification du 13 décembre 2026
+
+La comparaison détaillée avec le plan initial, l'historique des contributions et le plan
+ordonné sont dans [docs/revue_et_plan_2026-12-13.md](docs/revue_et_plan_2026-12-13.md).
+Les résultats précédents sont conservés. La démo utilise désormais le score binaire pour
+la fusion et les seuils propres à chaque modèle, accepte le bytecode et exporte un JSON.
+La saisie des résultats statiques reste manuelle et doit être activée explicitement.
+
+### Démarrer depuis un clone neuf
+
+```powershell
+python -m venv .venv
+.venv\Scripts\python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+.venv\Scripts\python -m pip install -r requirements-demo.txt
+.venv\Scripts\python -m pytest -q
+.venv\Scripts\python -m streamlit run app.py
+```
+
+`requirements-demo.txt` fixe scikit-learn à 1.9.1, version inscrite dans le modèle hybride
+livré. `requirements.txt` reste l'environnement étendu pour les scripts historiques et Slither.
+L'absence de données brutes n'empêche pas d'utiliser les checkpoints ni de vérifier les CSV.
+
+Pour restaurer les 11 497 séquences nécessaires à l'entraînement ou au rejeu des modèles :
+
+```powershell
+.venv\Scripts\python scripts\11_restore_opcodes.py
+.venv\Scripts\python scripts\12_verify_repository.py
+.venv\Scripts\python scripts\13_replay_inference.py
+```
+
+La restauration télécharge environ 207 Mo de Parquet depuis la révision HF
+`13594107c7afa216cb0c126f38b8ff6548112dcf`, conserve les splits, vérifie les longueurs
+et produit un manifeste local dans `.tools/`. Les données téléchargées ne sont pas commitées.
+Le script 12 recalcule les métriques publiées et les intervalles bootstrap ; le script 13
+rejoue les checkpoints sur tout le test pour comparer aux prédictions versionnées.
+
+### Portée scientifique à respecter
+
+- `arithm` désigne ici `divide-before-multiply`, pas une détection d'overflow/underflow.
+- `reentrance` inclut des alertes bénignes selon le mapping historique.
+- L'échantillonnage uniforme conserve 256 positions réparties sur le contrat : ce n'est pas
+  une coupe des 256 premiers opcodes et il ne conserve pas toutes les relations locales.
+- Zéro chevauchement d'identifiants ne garantit pas l'absence de familles de clones proches.
+- `severite_max` reste dérivée de toutes les alertes, y compris celles de réentrance ;
+  l'ablation historique n'élimine donc pas toute information dérivée du label cible.
+- Les scores de base utilisés pour entraîner la fusion ne sont pas hors pli. Le stacking
+  doit être refait avec un protocole dédié avant toute nouvelle conclusion scientifique.
+- Un diagnostic indépendant CGT est maintenant disponible : 123 contrats, F1 du Bi-LSTM
+  0,346 au seuil figé 0,38. Il montre une faible généralisation sur cet échantillon.
+  Le benchmark indépendant élargi, Op2Vec fidèle et Mythril/SmartCheck restent à réaliser.
+
+
+Pour reproduire le diagnostic externe (après restauration) :
+
+```powershell
+.venv\Scripts\python scripts\14_external_cgt.py
+```
+
+Le corpus CGT est fixé à une révision Git et les labels proviennent des évaluations
+manuelles consolidées de ses auteurs. Les 128 candidats sont tirés avant les exclusions ;
+123 restent après contrôle des correspondances exactes. Les résultats ne sont pas
+comparables directement à ceux du test interne : population, bytecode et définition de
+la réentrance diffèrent. Le lecteur historique est basé sur le fork EVM Istanbul.
