@@ -3,7 +3,7 @@
 gensim==4.4.0
 keras==3.16.0
 h5py==3.16.0
-xgboost>=2.0
+xgboost==3.1.2
 # Pour le profil notebook de Demir : installer TensorFlow dans un environnement dédié.
 # Le backend torch ne constitue qu'un smoke test de l'architecture.
 slither-analyzer==0.11.6

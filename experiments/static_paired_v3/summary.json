@@ -1,0 +1,54 @@
+{
+  "cgt_revision": "f8cd72cf7fbbfebc809c454667eee271706a4b2b",
+  "target": "SWC-104",
+  "compiler": "0.4.26",
+  "source_selection": "^0.4.x sans imports ; au plus 8 paires par label",
+  "version_or_import_excluded": 14,
+  "tool_artifact_sha256": {
+    "solc": "c2218bfc4ad4dfde9b56cff0a2d53b4c5a540d131394a9c7535390b364afe933",
+    "smartcheck": "ba057c3c522bc36414782623cf90ea8ab900ee0b4459efb82319646e768af8da"
+  },
+  "metrics": {
+    "slither": {
+      "success": 16,
+      "attempts": 16,
+      "paired": {
+        "threshold": 0.5,
+        "n": 16,
+        "positives": 8,
+        "accuracy": 0.6875,
+        "precision": 0.7142857142857143,
+        "recall": 0.625,
+        "f1": 0.6666666666666666,
+        "roc_auc": 0.6875,
+        "average_precision": 0.6339285714285714
+      },
+      "mean_end_to_end_time_s_on_paired": 5.983007031250054
+    },
+    "smartcheck": {
+      "success": 16,
+      "attempts": 16,
+      "paired": {
+        "threshold": 0.5,
+        "n": 16,
+        "positives": 8,
+        "accuracy": 0.75,
+        "precision": 1.0,
+        "recall": 0.5,
+        "f1": 0.6666666666666666,
+        "roc_auc": 0.75,
+        "average_precision": 0.75
+      },
+      "mean_end_to_end_time_s_on_paired": 5.275519524999481
+    }
+  },
+  "limitations": [
+    "Petit Ã©chantillon de compatibilitÃ©, non reprÃ©sentatif.",
+    "Labels CGT au niveau contrat, analyse au niveau fichier : agrÃ©gation imparfaite.",
+    "DÃ©finitions des rÃ¨gles unchecked non identiques.",
+    "Temps bout en bout, incluant lancement de Python/Java et compilation Slither.",
+    "Corpus de benchmarks historiques potentiellement connu des outils ; pas une Ã©valuation aveugle.",
+    "Isolation CPU non vérifiée ; mesures durant un entraînement concurrent, pas un benchmark de performance isolé."
+  ],
+  "cpu_isolation_verified": false
+}

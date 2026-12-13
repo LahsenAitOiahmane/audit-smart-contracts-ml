@@ -1,0 +1,79 @@
+{
+  "python": "3.13.5",
+  "slither": {
+    "status": "ok",
+    "exit_code": 0,
+    "elapsed_s": 5.236513800002285,
+    "stdout": "0.11.6\n",
+    "stderr": ""
+  },
+  "mythril": {
+    "status": "unavailable",
+    "reason": "Executable absent"
+  },
+  "java": {
+    "status": "ok",
+    "exit_code": 0,
+    "elapsed_s": 0.24666269999943324,
+    "stdout": "",
+    "stderr": "java version \"25.0.1\" 2025-10-21 LTS\nJava(TM) SE Runtime Environment (build 25.0.1+8-LTS-27)\nJava HotSpot(TM) 64-Bit Server VM (build 25.0.1+8-LTS-27, mixed mode, sharing)\n"
+  },
+  "smartcheck": {
+    "package_version": "2.0.1",
+    "jar_sha256": "ba057c3c522bc36414782623cf90ea8ab900ee0b4459efb82319646e768af8da",
+    "rule_ids": [
+      "SOLIDITY_ADDRESS_HARDCODED",
+      "SOLIDITY_ARRAY_LENGTH_MANIPULATION",
+      "SOLIDITY_BALANCE_EQUALITY",
+      "SOLIDITY_BYTE_ARRAY_INSTEAD_BYTES",
+      "SOLIDITY_CALL_WITHOUT_DATA",
+      "SOLIDITY_CONSTRUCTOR_RETURN",
+      "SOLIDITY_DEPRECATED_CONSTRUCTIONS",
+      "SOLIDITY_DIV_MUL",
+      "SOLIDITY_DOS_WITH_THROW",
+      "SOLIDITY_DO_WHILE_CONTINUE",
+      "SOLIDITY_ERC",
+      "SOLIDITY_EXACT_TIME",
+      "SOLIDITY_EXTRA_GAS_IN_LOOPS",
+      "SOLIDITY_FUNCTIONS_RETURNS_TYPE_AND_NO_RETURN",
+      "SOLIDITY_GAS_LIMIT_IN_LOOPS",
+      "SOLIDITY_INCORRECT_BLOCKHASH",
+      "SOLIDITY_LOCKED_MONEY",
+      "SOLIDITY_MSGVALUE_EQUALS_ZERO",
+      "SOLIDITY_OVERPOWERED_ROLE",
+      "SOLIDITY_PRAGMAS_VERSION",
+      "SOLIDITY_PRIVATE_MODIFIER_DONT_HIDE_DATA",
+      "SOLIDITY_REDUNDANT_FALLBACK_REJECT",
+      "SOLIDITY_REVERT_REQUIRE",
+      "SOLIDITY_SAFEMATH",
+      "SOLIDITY_SEND",
+      "SOLIDITY_SHOULD_NOT_BE_PURE",
+      "SOLIDITY_SHOULD_NOT_BE_VIEW",
+      "SOLIDITY_SHOULD_RETURN_STRUCT",
+      "SOLIDITY_TRANSFER_IN_LOOP",
+      "SOLIDITY_TX_ORIGIN",
+      "SOLIDITY_UINT_CANT_BE_NEGATIVE",
+      "SOLIDITY_UNCHECKED_CALL",
+      "SOLIDITY_UPGRADE_TO_",
+      "SOLIDITY_USING_INLINE_ASSEMBLY",
+      "SOLIDITY_VAR",
+      "SOLIDITY_VAR_IN_LOOP_FOR",
+      "SOLIDITY_VISIBILITY",
+      "SOLIDITY_WRONG_SIGNATURE"
+    ],
+    "explicit_reentrancy_rule": false,
+    "java_runtime": "isolated JRE 8",
+    "execution": {
+      "status": "ok",
+      "exit_code": 0,
+      "elapsed_s": 4.878401300000405,
+      "stderr": "",
+      "stdout_sha256": "da34871393242172c1ee9f388129bdc8f38e8804bae8817b008924928e15054a",
+      "reported_rule_ids": [
+        "SOLIDITY_PRAGMAS_VERSION",
+        "SOLIDITY_VISIBILITY"
+      ]
+    }
+  },
+  "interpretation": "Aucune précision/rappel entre outils ne peut être déduite de ce diagnostic. Un outil indisponible ne fournit pas un label sain."
+}
