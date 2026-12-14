@@ -1,5 +1,29 @@
 # Audit intelligent des Smart Contracts par ML et analyse statique
 
+## Modèle expérimental entraîné sur fonctions réelles
+
+Une seconde expérience SCRUBD/CD sépare les fonctions par fichier source et par
+clones proches avant l'entraînement : **445** fonctions pour apprendre, **147**
+pour choisir modèle et seuil, **147** pour le test. Le modèle à n-grammes de
+caractères choisi sur la calibration obtient au test **38 vrais positifs, 27
+fausses alertes, 7 faux négatifs et 75 vrais négatifs** : précision **0,585**,
+rappel **0,844**, F1 **0,691**, balanced accuracy **0,790**. La règle lexicale
+obtient F1 0,246 et balanced accuracy 0,553 sur ces mêmes fonctions. Le seuil de
+précision 0,60 fixé dans `experiments/scrubd_real_v2/protocol.json` n'est pas
+atteint ; ce modèle reste **expérimental**. Ce test interne est exploratoire car
+des résultats agrégés sur SCRUBD/CD avaient déjà été vus dans l'expérience v1.
+
+Le modèle sauvegardé peut produire des scores par fonction pour une source
+Solidity avec les dépendances de recherche installées :
+
+```powershell
+python scripts/42_screen_scrubd_model.py chemin/contrat.sol
+```
+
+L'absence de signal ne certifie pas la sûreté du contrat. Une validation sur un
+nouveau corpus indépendant reste nécessaire avant toute revendication de
+généralisation.
+
 ## Vérification sur fonctions réelles SCRUBD
 
 Le [corpus SCRUBD](https://github.com/sujeetc/SCRUBD) est figé à la révision

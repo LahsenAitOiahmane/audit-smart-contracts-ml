@@ -1,0 +1,77 @@
+{
+  "source_revision": "9dba1928d4aea9a5d27014e5f31a8ed0b703f711",
+  "protocol_sha256": "2983e76a59315ce8efb89de548a838ab696a065bcace457668c87aba27801ec4",
+  "roles_sha256": "975ae6f44d980531fe3e4353052a98008cde46749f33c7ded9b975116969543c",
+  "predictions_sha256": "c913ead5860d6804b621e11a8a3b9bcac1855eaf63890ff4446f35db58f6b66a",
+  "train_n": 445,
+  "calibration_n": 147,
+  "test_n": 147,
+  "candidates": [
+    {
+      "name": "structural",
+      "threshold": 0.4,
+      "calibration_balanced_accuracy": 0.6745098039215687,
+      "calibration_f1": 0.5669291338582677
+    },
+    {
+      "name": "character_tfidf",
+      "threshold": 0.4,
+      "calibration_balanced_accuracy": 0.7382352941176471,
+      "calibration_f1": 0.631578947368421
+    }
+  ],
+  "selected": {
+    "name": "character_tfidf",
+    "threshold": 0.4,
+    "calibration_balanced_accuracy": 0.7382352941176471,
+    "calibration_f1": 0.631578947368421
+  },
+  "results": {
+    "selected_model": {
+      "n": 147,
+      "positives": 45,
+      "true_negative": 75,
+      "false_positive": 27,
+      "false_negative": 7,
+      "true_positive": 38,
+      "precision": 0.5846153846153846,
+      "recall": 0.8444444444444444,
+      "f1": 0.6909090909090909,
+      "balanced_accuracy": 0.7898692810457517,
+      "matthews_corrcoef": 0.5379908969506645,
+      "file_bootstrap_balanced_accuracy_95": [
+        0.700258833013911,
+        0.8625744047619048
+      ]
+    },
+    "lexical_mapping_rule": {
+      "n": 147,
+      "positives": 45,
+      "true_negative": 97,
+      "false_positive": 5,
+      "false_negative": 38,
+      "true_positive": 7,
+      "precision": 0.5833333333333334,
+      "recall": 0.15555555555555556,
+      "f1": 0.24561403508771928,
+      "balanced_accuracy": 0.5532679738562092,
+      "matthews_corrcoef": 0.17932672167244212
+    },
+    "all_positive": {
+      "n": 147,
+      "positives": 45,
+      "true_negative": 0,
+      "false_positive": 102,
+      "false_negative": 0,
+      "true_positive": 45,
+      "precision": 0.30612244897959184,
+      "recall": 1.0,
+      "f1": 0.46875,
+      "balanced_accuracy": 0.5,
+      "matthews_corrcoef": 0.0
+    }
+  },
+  "numeric_gate_passed": false,
+  "external_confirmation": false,
+  "limitations": "The v1 experiment already exposed aggregate SCRUBD-CD metrics before this split was made. Thus this is an exploratory within-corpus test, not a fresh independent external benchmark. CD functions were preselected by static-tool alerts."
+}

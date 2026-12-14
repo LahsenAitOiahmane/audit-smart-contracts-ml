@@ -314,3 +314,42 @@ def test_scrubd_function_benchmark_replays():
         assert balanced_accuracy_score(pred.label_reentrance,pred[name])==pytest.approx(observed['balanced_accuracy'])
         assert matthews_corrcoef(pred.label_reentrance,pred[name])==pytest.approx(observed['matthews_corrcoef'])
     assert not report['promotion_gate_passed']
+
+
+def test_scrubd_real_clone_disjoint_benchmark_replays():
+    import json
+    from pathlib import Path
+    from sklearn.metrics import f1_score, balanced_accuracy_score, matthews_corrcoef
+    from scripts_b.protocols import fingerprint
+    folder=Path(__file__).resolve().parents[1]/'experiments/scrubd_real_v2'
+    protocol=json.loads((folder/'protocol.json').read_text(encoding='utf-8'))
+    report=json.loads((folder/'results.json').read_text(encoding='utf-8'))
+    roles=read_contract_csv(folder/'roles.csv')
+    pred=read_contract_csv(folder/'test_predictions.csv')
+    assert protocol['roles_sha256']==report['roles_sha256']==fingerprint(folder/'roles.csv')
+    assert report['protocol_sha256']==fingerprint(folder/'protocol.json')
+    assert report['predictions_sha256']==fingerprint(folder/'test_predictions.csv')
+    assert roles.groupby('clone_component').role.nunique().max()==1
+    assert roles.role.value_counts().to_dict()=={'train':445,'calibration':147,'test':147}
+    assert set(pred.id)==set(roles[roles.role=='test'].id)
+    for name in ['selected_model','lexical_mapping_rule']:
+        expected=report['results'][name]
+        assert f1_score(pred.label_reentrance,pred[name])==pytest.approx(expected['f1'])
+        assert balanced_accuracy_score(pred.label_reentrance,pred[name])==pytest.approx(expected['balanced_accuracy'])
+        assert matthews_corrcoef(pred.label_reentrance,pred[name])==pytest.approx(expected['matthews_corrcoef'])
+    assert not report['numeric_gate_passed']
+    assert not report['external_confirmation']
+
+
+def test_scrubd_research_model_scores_named_functions(tmp_path):
+    import importlib
+    screen_file=importlib.import_module('scripts.42_screen_scrubd_model').screen_file
+    path=tmp_path/'sample.sol'
+    path.write_text('contract Example { mapping(address => uint) balances; '
+                    'function withdraw() public { balances[msg.sender] = 0; } }', encoding='utf-8')
+    result=screen_file(path)
+    assert len(result['functions'])==1
+    assert result['functions'][0]['contract']=='Example'
+    assert result['functions'][0]['function']=='withdraw'
+    assert 0 <= result['functions'][0]['score'] <= 1
+    assert 'no confirmed external generalization' in result['warning']
