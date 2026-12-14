@@ -1,0 +1,17 @@
+{
+  "version": "runtime_source_v1",
+  "cgt_revision": "f8cd72cf7fbbfebc809c454667eee271706a4b2b",
+  "weakness": "SWC-107",
+  "positive_label": "property_holds=t for a property mapped to SWC-107",
+  "input": "CGT deployed runtime bytecode, metadata stripped only when recognized",
+  "held_out_source": "eThor",
+  "training_sources": "all other CGT sources with SWC-107 runtime bytecode",
+  "conflict_policy": "exclude runtime hashes with conflicting binary labels",
+  "duplicate_policy": "one row per runtime hash; exclude test hashes from fitting and calibration",
+  "near_clone_policy": "8-gram opcode shingles, MinHash128 LSH candidate threshold 0.8, verified Jaccard at least 0.9; exclude test matches from development",
+  "calibration": "first fold of 5-fold StratifiedGroupKFold over non-eThor near-clone groups, seed 42",
+  "model": "TF-IDF opcode unigrams and bigrams over full runtime, max 6000 features, min_df 2, sublinear_tf; balanced logistic regression C=1",
+  "threshold": "maximize F1 on calibration only over 0.05 to 0.95 in 0.01 steps",
+  "test_policy": "report all held-out predictions and metrics, no threshold or model selection on test",
+  "status": "frozen before runtime data download"
+}

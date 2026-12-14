@@ -63,3 +63,16 @@ if st.button('Analyser le contrat', type='primary'):
         st.error(str(exc))
 st.info("Un signal peut être erroné. L'absence de signal ne prouve pas l'absence de vulnérabilité. "
         'Les séquences longues sont échantillonnées uniformément à 256 opcodes par les modèles livrés.')
+
+st.divider()
+st.subheader("Modèle expérimental sur le code d'exécution")
+st.caption("Coller le bytecode runtime déployé (hex), puis lancer une analyse distincte. "
+           "Benchmark CGT sur la source eThor tenue à l'écart : précision 0,267, rappel 0,387, F1 0,316.")
+runtime_text = st.text_area('Bytecode runtime', height=120)
+if st.button('Analyser le bytecode runtime'):
+    try:
+        from scripts_b.runtime_inference import predict_runtime_hex
+        result = predict_runtime_hex(runtime_text, ROOT / 'experiments/runtime_source_v1/model.joblib')
+        st.json(result)
+    except (ValueError, FileNotFoundError) as exc:
+        st.error(str(exc))

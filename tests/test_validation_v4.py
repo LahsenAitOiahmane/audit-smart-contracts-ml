@@ -125,3 +125,39 @@ def test_external_shift_candidate_is_evaluated_without_changing_cohort():
     measured=binary_metrics(reference.label_reentrance,predictions.p_tfidf_logistic,report['threshold'])
     assert measured['f1']==pytest.approx(report['external']['f1'])
     assert measured['roc_auc']==pytest.approx(report['external']['roc_auc'])
+
+
+def test_runtime_source_benchmark_has_separate_source_and_replayable_metrics():
+    import json
+    from pathlib import Path
+    from scripts_b.protocols import binary_metrics, fingerprint
+    root=Path(__file__).resolve().parents[1]/'experiments/runtime_source_v1'
+    report=json.loads((root/'results.json').read_text(encoding='utf-8'))
+    protocol=json.loads((root/'protocol.json').read_text(encoding='utf-8'))
+    assert report['protocol_sha256']==fingerprint(root/'protocol.json')
+    assert report['cohort_sha256']==fingerprint(root/'cohort.csv')
+    assert report['test_predictions_sha256']==fingerprint(root/'test_predictions.csv')
+    cohort=read_contract_csv(root/'cohort.csv')
+    predictions=read_contract_csv(root/'test_predictions.csv')
+    assert not cohort.fp_runtime.duplicated().any()
+    assert cohort.groupby('group').role.nunique().max()==1
+    assert set(cohort.loc[cohort.role=='test','dataset'])=={protocol['held_out_source']}
+    assert protocol['held_out_source'] not in set(cohort.loc[cohort.role!='test','dataset'])
+    test=cohort.loc[cohort.role=='test'].sort_values('fp_runtime')
+    assert predictions.fp_runtime.tolist()==test.fp_runtime.tolist()
+    measured=binary_metrics(predictions.label_reentrance,predictions.p_reentrance,report['threshold_from_calibration'])
+    assert measured['f1']==pytest.approx(report['held_out_test']['f1'])
+    assert measured['roc_auc']==pytest.approx(report['held_out_test']['roc_auc'])
+
+
+def test_runtime_inference_accepts_hex_and_rejects_invalid_input():
+    from pathlib import Path
+    from scripts_b.runtime_inference import predict_runtime_hex
+    bundle=Path(__file__).resolve().parents[1]/'experiments/runtime_source_v1/model.joblib'
+    result=predict_runtime_hex('0x6001600055',bundle)
+    assert result['input']=='deployed_runtime_bytecode'
+    assert result['n_opcodes']==3
+    assert 0 <= result['score'] <= 1
+    assert result['signal']==(result['score']>=result['threshold'])
+    with pytest.raises(ValueError):
+        predict_runtime_hex('0xxyz',bundle)

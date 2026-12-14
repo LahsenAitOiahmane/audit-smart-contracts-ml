@@ -1,0 +1,57 @@
+{
+  "protocol_sha256": "a4d29b414b0ec1e6ea1b6d9eafbb8006c02727419e9e3d7c86f3b07c2ecf3788",
+  "cohort_sha256": "90a1f5a73ff73196561895979568a119826aa0f7696e4082ec5e1baec279f098",
+  "test_predictions_sha256": "ef84027016ec1eb7fc5dafdf6d225c09a6813a3271f06bddc9e3adf2d5491003",
+  "source_revision": "f8cd72cf7fbbfebc809c454667eee271706a4b2b",
+  "conflicting_runtime_hashes_removed": 160,
+  "conflicting_normalized_opcode_sequences_removed": 0,
+  "near_test_clones_removed_from_development": 6,
+  "roles": {
+    "train": {
+      "n": 512,
+      "positives": 44
+    },
+    "calibration": {
+      "n": 127,
+      "positives": 11
+    },
+    "test": {
+      "n": 506,
+      "positives": 31
+    }
+  },
+  "threshold_from_calibration": 0.4799999999999999,
+  "calibration": {
+    "threshold": 0.4799999999999999,
+    "n": 127,
+    "positives": 11,
+    "accuracy": 0.9606299212598425,
+    "precision": 0.8,
+    "recall": 0.7272727272727273,
+    "f1": 0.7619047619047619,
+    "roc_auc": 0.9451410658307211,
+    "average_precision": 0.7767239261920114
+  },
+  "held_out_test": {
+    "threshold": 0.4799999999999999,
+    "n": 506,
+    "positives": 31,
+    "accuracy": 0.8972332015810277,
+    "precision": 0.26666666666666666,
+    "recall": 0.3870967741935484,
+    "f1": 0.3157894736842105,
+    "roc_auc": 0.706553480475382,
+    "average_precision": 0.25934473416473364,
+    "clone_group_bootstrap_f1_95": [
+      0.17636916835699798,
+      0.459814323607427
+    ],
+    "groups": 456
+  },
+  "limitations": [
+    "eThor was named as a source in prior exploratory CGT work; this is source-held-out, not historically blind.",
+    "Different CGT contributing datasets may still operationalize SWC-107 differently.",
+    "Source-specific class balance limits transport to arbitrary on-chain contracts.",
+    "Opcode n-grams cannot prove a reentrant execution path."
+  ]
+}

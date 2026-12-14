@@ -1,5 +1,15 @@
 # Audit intelligent des Smart Contracts par ML et analyse statique
 
+Le benchmark sur le **bytecode runtime** utilise les annotations CGT SWC-107,
+garde la source eThor hors entraînement et calibration, et contrôle les clones.
+Sur 506 contrats de test, le modèle obtient précision **0,267**, rappel **0,387**,
+F1 **0,316** et AUC **0,707** ; l'intervalle F1 par groupes est **[0,176 ; 0,460]**.
+Les artefacts vérifiables sont dans `experiments/runtime_source_v1/`. Le modèle est
+accessible dans la démo et par `python scripts/30_predict_runtime.py chemin/runtime.hex`.
+Il faut fournir le **code d'exécution déployé**. Ce benchmark ne valide pas un usage
+comme auditeur automatique : 160 hashes runtime aux labels contradictoires ont été
+exclus, et eThor avait été consulté dans les diagnostics exploratoires antérieurs.
+
 Le [diagnostic de généralisation externe](docs/diagnostic_generalisation_externe.md)
 explique la faiblesse des résultats CGT et documente une alternative sur le code
 complet. Cette alternative ne dépasse pas le XGBoost existant sur CGT et n'est pas
