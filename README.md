@@ -1,5 +1,32 @@
 # Audit intelligent des Smart Contracts par ML et analyse statique
 
+## Nouveau benchmark de données — scénarios Ca’ Foscari
+
+Le jeu de scénarios [Ca’ Foscari](https://github.com/ca-foscari-reentrancy-research-group/reentrancy-detection-llms)
+est figé à la révision `d7c9496`. Sur 154 scénarios, 22 ont plusieurs contrats
+compilés sans cible identifiable et 13 ont une séquence d'opcodes déjà présente ;
+119 restent évaluables, dont 62 annotés réentrants. Le XGBoost de création déjà
+entraîné obtient **0 vrai positif, 0 faux positif, 62 faux négatifs et 57 vrais négatifs**
+avec son seuil interne figé (F1 = 0, AUC = 0,581). Les prédictions et exclusions sont
+dans `experiments/foscari_rsd_v1/`. Ce résultat est une mesure du modèle existant,
+pas un nouveau réglage sur les scénarios.
+
+L'inventaire du jeu agrégé de la même source est dans
+`experiments/foscari_aggregated_inventory_v1/` : la révision téléchargée contient
+432 sources (120 réentrantes, 312 sûres), dont 410 avec un artefact compilé.
+Le README amont annonce 436 contrats ; cet écart est consigné avant tout usage
+de ces données pour entraîner un modèle.
+
+Pour rejouer l'inventaire et le benchmark (les caches de corpus internes v4 doivent
+avoir été restaurés avec les scripts 11 et 22) :
+
+```powershell
+git clone https://github.com/ca-foscari-reentrancy-research-group/reentrancy-detection-llms.git .tools/foscari
+git -C .tools/foscari checkout d7c9496121931cff7c55b2047d18fb048fefe2cb
+python scripts/32_audit_foscari_aggregated.py
+python scripts/31_benchmark_foscari_rsd.py
+```
+
 Le benchmark sur le **bytecode runtime** utilise les annotations CGT SWC-107,
 garde la source eThor hors entraînement et calibration, et contrôle les clones.
 Sur 506 contrats de test, le modèle obtient précision **0,267**, rappel **0,387**,

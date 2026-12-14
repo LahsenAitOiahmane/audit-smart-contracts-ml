@@ -161,3 +161,39 @@ def test_runtime_inference_accepts_hex_and_rejects_invalid_input():
     assert result['signal']==(result['score']>=result['threshold'])
     with pytest.raises(ValueError):
         predict_runtime_hex('0xxyz',bundle)
+
+
+def test_foscari_benchmark_integrity_and_metrics():
+    import json
+    from pathlib import Path
+    from scripts_b.protocols import fingerprint, binary_metrics
+    root=Path(__file__).resolve().parents[1]
+    folder=root/'experiments/foscari_rsd_v1'
+    result=json.loads((folder/'results.json').read_text(encoding='utf-8'))
+    assert result['protocol_sha256']==fingerprint(folder/'protocol.json')
+    assert result['predictions_sha256']==fingerprint(folder/'predictions.csv')
+    assert result['exclusions_sha256']==fingerprint(folder/'exclusions.csv')
+    assert result['model_sha256']==fingerprint(root/'experiments/validation_v4/external/xgboost.joblib')
+    pred=read_contract_csv(folder/'predictions.csv')
+    excluded=read_contract_csv(folder/'exclusions.csv')
+    assert len(pred)+len(excluded)==result['total_scenarios']==154
+    assert not pred.scenario.duplicated().any()
+    assert set(pred.scenario).isdisjoint(set(excluded.scenario))
+    m=binary_metrics(pred.label_reentrance,pred.p_reentrance,result['metrics']['threshold'])
+    assert m['f1']==pytest.approx(result['metrics']['f1'])
+    assert m['roc_auc']==pytest.approx(result['metrics']['roc_auc'])
+    assert m['precision']==pytest.approx(result['metrics']['precision'])
+
+
+def test_foscari_aggregated_inventory_counts_and_hash():
+    import json
+    from pathlib import Path
+    from scripts_b.protocols import fingerprint
+    folder=Path(__file__).resolve().parents[1]/'experiments/foscari_aggregated_inventory_v1'
+    summary=json.loads((folder/'summary.json').read_text(encoding='utf-8'))
+    frame=read_contract_csv(folder/'manifest.csv')
+    assert summary['manifest_sha256']==fingerprint(folder/'manifest.csv')
+    assert len(frame)==summary['checked_out_source_files']
+    assert frame.label_reentrance.sum()==summary['source_labels']['reentrant']
+    assert frame.has_compiled_artifact.sum()==summary['with_compiled_artifact']
+    assert frame.single_artifact.sum()==summary['with_single_compiled_artifact']

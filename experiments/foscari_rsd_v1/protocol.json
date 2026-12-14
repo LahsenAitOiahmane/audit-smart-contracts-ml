@@ -1,0 +1,15 @@
+{
+  "version": "foscari_rsd_v1",
+  "source_repository": "ca-foscari-reentrancy-research-group/reentrancy-detection-llms",
+  "source_revision": "d7c9496121931cff7c55b2047d18fb048fefe2cb",
+  "cohort": "benchmarks/RSD/bins",
+  "labels": "_ree means reentrant, _safe means safe; manually verified by dataset authors",
+  "input": "compiled creation bytecode from a scenario folder",
+  "target_selection": "C.hex if present; otherwise the only .hex file; exclude folders with multiple .hex files and no C.hex",
+  "normalization": "strip only complete recognized Solidity CBOR metadata, then decode opcode names with pyevmasm 0.2.3",
+  "overlap_control": "exclude verified opcode 8-gram Jaccard >=0.9 matches to full 11497-contract Slither index using frozen MinHash/LSH candidate generator; exclude contradictory identical normalized sequences",
+  "model": "frozen experiments/validation_v4/external/xgboost.joblib trained on Slither v4 train",
+  "threshold": "frozen internal calibration threshold in model bundle; no RSD fit or selection",
+  "reporting": "all eligible, non-overlapping predictions; precision, recall, F1, ROC-AUC, balanced accuracy, confusion counts and per-scenario-family metrics",
+  "status": "frozen before scoring RSD bytecode"
+}

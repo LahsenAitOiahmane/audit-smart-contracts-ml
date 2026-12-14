@@ -1,0 +1,184 @@
+{
+  "protocol_sha256": "a7340477d6440aa7f4b71fed1cddf9c2bab2972e1aeacc66834d99d0e4d64a06",
+  "model_sha256": "d1057c392fc4a597a0cefa46858aafc17224c53cac0d7b046097a84ae9072c42",
+  "predictions_sha256": "d437d46e199b534d690779e3475b781a9848e6699cdfeb2cf1488fb310f47997",
+  "exclusions_sha256": "f4c7568123d23ce3e2c150ad94b5a5899192d88635c98ffcc0d6dc62298e160b",
+  "source_revision": "d7c9496121931cff7c55b2047d18fb048fefe2cb",
+  "total_scenarios": 154,
+  "retained": 119,
+  "excluded": 35,
+  "exclusion_counts": {
+    "ambiguous_target_contract": 22,
+    "duplicate_identical_opcodes": 13
+  },
+  "train_input_profile": {
+    "n": 7797,
+    "median_opcodes": 3404.0,
+    "fraction_longer_than_256": 0.976401179941003,
+    "fraction_with_push0": 0.0,
+    "fraction_call_in_first_256": 0.04386302424009234
+  },
+  "benchmark_input_profile": {
+    "n": 119,
+    "median_opcodes": 897.0,
+    "fraction_longer_than_256": 1.0,
+    "fraction_with_push0": 0.0,
+    "fraction_call_in_first_256": 0.42016806722689076
+  },
+  "metrics": {
+    "threshold": 0.43999999999999995,
+    "n": 119,
+    "positives": 62,
+    "accuracy": 0.4789915966386555,
+    "precision": 0.0,
+    "recall": 0.0,
+    "f1": 0.0,
+    "roc_auc": 0.5806451612903226,
+    "average_precision": 0.5608083492899356,
+    "true_negative": 57,
+    "false_positive": 0,
+    "false_negative": 62,
+    "true_positive": 0,
+    "balanced_accuracy": 0.5,
+    "family_bootstrap_f1_95": [
+      0.0,
+      0.0
+    ]
+  },
+  "by_family": [
+    {
+      "family": "00",
+      "n": 21,
+      "positives": 10,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 10
+    },
+    {
+      "family": "01",
+      "n": 10,
+      "positives": 6,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 6
+    },
+    {
+      "family": "02",
+      "n": 8,
+      "positives": 4,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 4
+    },
+    {
+      "family": "03",
+      "n": 12,
+      "positives": 8,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 8
+    },
+    {
+      "family": "04",
+      "n": 12,
+      "positives": 8,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 8
+    },
+    {
+      "family": "05",
+      "n": 4,
+      "positives": 0,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "family": "06",
+      "n": 2,
+      "positives": 0,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "family": "07",
+      "n": 6,
+      "positives": 3,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 3
+    },
+    {
+      "family": "08",
+      "n": 4,
+      "positives": 2,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 2
+    },
+    {
+      "family": "09",
+      "n": 10,
+      "positives": 5,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 5
+    },
+    {
+      "family": "10",
+      "n": 2,
+      "positives": 0,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "family": "11",
+      "n": 3,
+      "positives": 0,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "family": "12",
+      "n": 2,
+      "positives": 1,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 1
+    },
+    {
+      "family": "13",
+      "n": 8,
+      "positives": 4,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 4
+    },
+    {
+      "family": "14",
+      "n": 4,
+      "positives": 4,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 4
+    },
+    {
+      "family": "16",
+      "n": 11,
+      "positives": 7,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 7
+    }
+  ],
+  "limitations": [
+    "Creation-bytecode model is evaluated; RSD bins are creation bytecode.",
+    "Ambiguous multi-contract scenarios are excluded before scoring.",
+    "RSD is an authored scenario set, not the prevalence of deployed contracts.",
+    "Prior browsing identified this benchmark source; no claim of historical blindness."
+  ]
+}

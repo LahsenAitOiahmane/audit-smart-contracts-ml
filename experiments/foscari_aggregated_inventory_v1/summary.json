@@ -1,0 +1,24 @@
+{
+  "source_revision": "d7c9496121931cff7c55b2047d18fb048fefe2cb",
+  "readme_claim": {
+    "n": 436,
+    "reentrant": 122,
+    "safe": 314
+  },
+  "checked_out_source_files": 432,
+  "source_labels": {
+    "reentrant": 120,
+    "safe": 312
+  },
+  "with_compiled_artifact": 410,
+  "with_single_compiled_artifact": 173,
+  "without_compiled_artifact": 22,
+  "origin_counts": {
+    "other": 292,
+    "_cgt": 88,
+    "_rs": 31,
+    "_hg": 21
+  },
+  "manifest_sha256": "20db8a4ed0ec44a3f4fc5bedd4c66da021ffca70e3e466ebafac70fcb59a129b",
+  "interpretation": "Repository checkout counts differ from README; do not silently assume 436 compiled targets or treat every helper .hex as a labeled contract."
+}
