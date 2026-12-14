@@ -12,6 +12,18 @@ obtient F1 **0,800** sur ce jeu déséquilibré. Les catégories create-based et
 delegated sont entièrement manquées. L’expérience, ses exclusions et les
 prédictions sont dans `experiments/fuerst_external_v1/`.
 
+Après avoir récupéré Ca’ Foscari dans `.tools/foscari` comme indiqué plus bas,
+le benchmark se rejoue depuis les sources originales avec :
+
+```powershell
+git clone https://github.com/lmfuerst/DA_Testdaten.git .tools/fuerst
+git -C .tools/fuerst checkout 8986c168c2d79060a8bd1bb095d4e302543fbf61
+python scripts/37_benchmark_fuerst_source.py
+```
+
+Le script vérifie la révision et publie les empreintes des prédictions et des
+exclusions. Les 39 tests locaux rejouent les métriques à partir des CSV versionnés.
+
 Ce test montre que le score RSD 0,689 de la règle ne se transfère pas à tous les
 types de réentrance. La démo présente donc le motif comme une aide à la revue,
 et jamais comme une décision de sécurité.
