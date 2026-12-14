@@ -37,7 +37,11 @@ def parse_input(text, input_format='opcodes'):
 def load_checkpoint(path):
     ckpt = torch.load(path, map_location='cpu', weights_only=True)
     cfg = ckpt['config']
-    model = BiLSTMClassifier(vocab_size=len(ckpt['vocab']), **{
+    cls = BiLSTMClassifier
+    if cfg.get('implementation') == 'equal_length_dense':
+        from scripts_b.efficient_training import HomogeneousBiLSTM
+        cls = HomogeneousBiLSTM
+    model = cls(vocab_size=len(ckpt['vocab']), **{
         k: cfg[k] for k in ('emb_dim', 'hidden_size', 'num_layers', 'num_classes', 'dropout')})
     model.load_state_dict(ckpt['state_dict'])
     model.eval()

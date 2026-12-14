@@ -1,8 +1,9 @@
-# Environnement séparé pour le profil notebook, sans backend torch
-# python -m venv .venv-tf
-# .venv-tf\Scripts\python -m pip install -r requirements-demir-tensorflow.txt
+# Tested isolated environment for the author-notebook replay (Python 3.12).
 tensorflow==2.22.0
+keras==3.16.0
+numpy==2.5.5
+scipy==1.18.1
 gensim==4.4.0
-pandas>=2.2,<3
+pandas==2.3.3
 scikit-learn==1.9.1
 requests>=2.31

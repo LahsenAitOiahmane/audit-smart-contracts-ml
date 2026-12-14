@@ -56,3 +56,8 @@ experiments/**/*.keras
 !experiments/hybrid_holdout_v3/fusion.joblib
 !experiments/cgt_extended_v3/xgboost.joblib
 .venv-tf/
+# Lightweight validation checkpoints used for repeatable inference
+!experiments/validation_v4/seeds/*/bilstm.pt
+!experiments/validation_v4/seeds/*/fusion.joblib
+!experiments/validation_v4/reference/last.keras
+!experiments/validation_v4/external/xgboost.joblib

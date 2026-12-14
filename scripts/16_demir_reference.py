@@ -55,6 +55,8 @@ def prepare(root):
 def main():
     ap=argparse.ArgumentParser();ap.add_argument('--profile',choices=['audit','smoke','notebook'],default='audit')
     ap.add_argument('--backend',choices=['torch','tensorflow'],default='torch');ap.add_argument('--seed',type=int,default=42)
+    ap.add_argument('--compact-masked',action='store_true')
+    ap.add_argument('--output')
     args=ap.parse_args()
     if args.profile=='notebook' and args.backend!='tensorflow':
         ap.error('Le profil notebook exige TensorFlow ; torch est réservé au test de démarrage, sans équivalence de masquage.')
@@ -79,7 +81,8 @@ def main():
                           'Réutiliser les vecteurs fournis ne reproduit pas leur entraînement.',
                           'Les doublons du split original et le masquage de PUSH sont conservés pour ce diagnostic.',
                           'Le texte intégral IEEE reste inaccessible ; seul le notebook est directement reproductible.']}
-    out=ROOT/f'experiments/demir_{args.profile}';out.mkdir(parents=True,exist_ok=True)
+    out=ROOT/args.output if args.output else ROOT/f'experiments/demir_{args.profile}'
+    out.mkdir(parents=True,exist_ok=True)
     save_json(out/'audit.json',audit);print(json.dumps(audit,ensure_ascii=False,indent=2),flush=True)
     if args.profile=='audit':return
     os.environ['KERAS_BACKEND']=args.backend
@@ -91,23 +94,40 @@ def main():
         os.environ.setdefault('TF_NUM_INTEROP_THREADS','2')
     import keras
     keras.utils.set_random_seed(args.seed)
+    mask_check=None
+    if args.backend=='tensorflow':
+        from scripts_b.keras_reference import check_mask_invariance
+        mask_check=check_mask_invariance(keras)
+        save_json(out/'mask_check.json',mask_check)
+        if not mask_check['passed']:
+            raise RuntimeError('TensorFlow mask forward/gradient check failed')
+        keras.utils.set_random_seed(args.seed)
     smoke=args.profile=='smoke';max_len=128 if smoke else 14638;epochs=1 if smoke else 10
     indices=[]
     for doc in docs:
         indices.append([vectors.key_to_index[word] for word in doc if word!='EXTCODEHASH'])
     x=keras.utils.pad_sequences(indices,maxlen=max_len,padding='post')
     selected={n:ids[:(32 if n=='train' else 16)] if smoke else ids for n,ids in splits.items()}
-    model=keras.Sequential([keras.layers.Input((max_len,),dtype='int32'),
+    model=keras.Sequential([keras.layers.Input((None if args.compact_masked else max_len,),dtype='int32'),
         keras.layers.Embedding(len(vectors),vectors.vector_size,weights=[vectors.vectors],mask_zero=True,trainable=False),
         keras.layers.Bidirectional(keras.layers.LSTM(100)),keras.layers.Dense(len(np.unique(y)),activation='softmax')])
     model.compile(optimizer='adam',loss='sparse_categorical_crossentropy',metrics=['accuracy'])
-    history=model.fit(x[selected['train']],y[selected['train']],batch_size=16,epochs=epochs,
-                      validation_data=(x[selected['val']],y[selected['val']]),verbose=2)
+    if args.compact_masked:
+        if args.backend!='tensorflow' or not mask_check or not mask_check['passed']:
+            raise ValueError('Compaction requires a verified TensorFlow mask')
+        from scripts_b.keras_reference import compact_indices, train_compact
+        history,evaluation=train_compact(keras,model,compact_indices(indices,max_len),y,selected,epochs,args.seed,out)
+    else:
+        fitted=model.fit(x[selected['train']],y[selected['train']],batch_size=16,epochs=epochs,
+                         validation_data=(x[selected['val']],y[selected['val']]),verbose=2)
+        history=fitted.history
+        evaluation=model.evaluate(x[selected['test']],y[selected['test']],verbose=0,return_dict=True)
     result={'profile':args.profile,'backend':args.backend,'keras_version':keras.__version__,'seed':args.seed,
             'epochs':epochs,'max_len':max_len,'counts':{n:len(v) for n,v in selected.items()},
-            'history':history.history,'evaluation':model.evaluate(x[selected['test']],y[selected['test']],verbose=0,return_dict=True),
+            'history':history,'evaluation':evaluation,'compact_masked':args.compact_masked,
+            'mask_check':mask_check,
             'comparison_to_paper_allowed':False,
-            'masking_equivalence_validated':False,
+            'masking_equivalence_validated':bool(mask_check and mask_check['passed']),
             'reason':'Smoke tronqué ; backend torch sans équivalence de masquage validée' if smoke else 'Rejeu du notebook dans un environnement moderne ; corpus Op2Vec original absent et split contaminé.'}
     save_json(out/'execution.json',result)
     print(json.dumps(result,indent=2),flush=True)

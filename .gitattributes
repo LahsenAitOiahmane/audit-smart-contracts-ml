@@ -1,0 +1,8 @@
+# Keep validation manifests and canonical CSV hashes stable across checkouts.
+experiments/validation_v4/*.json text eol=lf
+experiments/validation_v4/**/*.json text eol=lf
+experiments/validation_v4/*.csv text eol=lf
+experiments/validation_v4/**/*.csv text eol=lf
+*.pt binary
+*.joblib binary
+*.keras binary
