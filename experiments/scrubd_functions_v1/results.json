@@ -1,0 +1,76 @@
+{
+  "protocol_sha256": "91b1fab976680da534f1eb4b749a7df6bc8940d8e604a3db1e99cbfcfca83c8d",
+  "inventory_sha256": "4a9d766741cfde56807473c9995f6e1e9f2a31b0f1b7a52ffc850a6012196ef3",
+  "predictions_sha256": "7d9236c326dd5a84936ec9e3b1f8e5afe9ea1519fbfe59ed5958a969df33243d",
+  "source_revision": "9dba1928d4aea9a5d27014e5f31a8ed0b703f711",
+  "development_n": 234,
+  "heldout_n": 739,
+  "selected": {
+    "name": "character_tfidf",
+    "threshold": 0.5,
+    "sd_oof_balanced_accuracy": 0.7324795725958517,
+    "sd_oof_f1": 0.7986348122866894
+  },
+  "development_candidates": [
+    {
+      "name": "structural",
+      "threshold": 0.45,
+      "sd_oof_balanced_accuracy": 0.6352922690131992,
+      "sd_oof_f1": 0.7132867132867133
+    },
+    {
+      "name": "character_tfidf",
+      "threshold": 0.5,
+      "sd_oof_balanced_accuracy": 0.7324795725958517,
+      "sd_oof_f1": 0.7986348122866894
+    }
+  ],
+  "exact_function_overlap": 0,
+  "results": {
+    "selected_model": {
+      "n": 739,
+      "positives": 226,
+      "true_negative": 0,
+      "false_positive": 513,
+      "false_negative": 0,
+      "true_positive": 226,
+      "precision": 0.30581867388362655,
+      "recall": 1.0,
+      "f1": 0.46839378238341967,
+      "balanced_accuracy": 0.5,
+      "matthews_corrcoef": 0.0,
+      "contract_bootstrap_balanced_accuracy_95": [
+        0.5,
+        0.5
+      ]
+    },
+    "lexical_mapping_rule": {
+      "n": 739,
+      "positives": 226,
+      "true_negative": 464,
+      "false_positive": 49,
+      "false_negative": 168,
+      "true_positive": 58,
+      "precision": 0.5420560747663551,
+      "recall": 0.25663716814159293,
+      "f1": 0.3483483483483483,
+      "balanced_accuracy": 0.5805602994704065,
+      "matthews_corrcoef": 0.21096652133724644
+    },
+    "all_positive": {
+      "n": 739,
+      "positives": 226,
+      "true_negative": 0,
+      "false_positive": 513,
+      "false_negative": 0,
+      "true_positive": 226,
+      "precision": 0.30581867388362655,
+      "recall": 1.0,
+      "f1": 0.46839378238341967,
+      "balanced_accuracy": 0.5,
+      "matthews_corrcoef": 0.0
+    }
+  },
+  "promotion_gate_passed": false,
+  "limitations": "CD was preselected for inspection because at least one static tool flagged a function. Synthetic and real-world domains differ. Labels are human-reviewed but may still contain errors."
+}

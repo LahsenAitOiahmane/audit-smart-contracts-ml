@@ -289,3 +289,28 @@ def test_independent_fuerst_source_benchmark_replays():
         assert balanced_accuracy_score(pred.label_reentrance,pred[name])==pytest.approx(expected['balanced_accuracy'])
         assert matthews_corrcoef(pred.label_reentrance,pred[name])==pytest.approx(expected['matthews_corrcoef'])
     assert f1_score(pred.label_reentrance,[1]*len(pred))==pytest.approx(result['results']['all_positive']['f1'])
+
+
+def test_scrubd_function_benchmark_replays():
+    import json
+    from pathlib import Path
+    from sklearn.metrics import f1_score, balanced_accuracy_score, matthews_corrcoef
+    from scripts_b.protocols import fingerprint
+    folder=Path(__file__).resolve().parents[1]/'experiments/scrubd_functions_v1'
+    report=json.loads((folder/'results.json').read_text(encoding='utf-8'))
+    inventory=json.loads((folder/'inventory.json').read_text(encoding='utf-8'))
+    assert report['protocol_sha256']==fingerprint(folder/'protocol.json')
+    assert report['inventory_sha256']==fingerprint(folder/'inventory.json')
+    assert report['predictions_sha256']==fingerprint(folder/'cd_predictions.csv')
+    for kind in ['SD','CD']:
+        for key,suffix in [('cohort_sha256','cohort'),('exclusions_sha256','exclusions')]:
+            assert inventory[kind][key]==fingerprint(folder/f'{kind.lower()}_{suffix}.csv')
+    pred=read_contract_csv(folder/'cd_predictions.csv')
+    assert len(pred)==739
+    assert pred.label_reentrance.sum()==226
+    for name in ['selected_model','lexical_mapping_rule']:
+        observed=report['results'][name]
+        assert f1_score(pred.label_reentrance,pred[name])==pytest.approx(observed['f1'])
+        assert balanced_accuracy_score(pred.label_reentrance,pred[name])==pytest.approx(observed['balanced_accuracy'])
+        assert matthews_corrcoef(pred.label_reentrance,pred[name])==pytest.approx(observed['matthews_corrcoef'])
+    assert not report['promotion_gate_passed']

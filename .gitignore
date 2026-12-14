@@ -64,3 +64,4 @@ experiments/**/*.keras
 !experiments/runtime_source_v1/model.joblib
 !experiments/foscari_train_v1/model.joblib
 !experiments/foscari_source_v1/model.joblib
+!experiments/scrubd_functions_v1/model.joblib

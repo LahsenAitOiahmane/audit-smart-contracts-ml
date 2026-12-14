@@ -1,5 +1,31 @@
 # Audit intelligent des Smart Contracts par ML et analyse statique
 
+## Vérification sur fonctions réelles SCRUBD
+
+Le [corpus SCRUBD](https://github.com/sujeetc/SCRUBD) est figé à la révision
+`9dba192`. L'analyseur syntaxique retrouve 234 fonctions synthétiques (SD) et
+739 fonctions réelles (CD) sans ambiguïté ; les 15 autres labels sont exclus avec
+une raison enregistrée. Un classifieur à n-grammes de caractères est choisi par
+validation croisée entre fichiers SD, puis évalué une fois sur CD. Il classe les
+**739 fonctions comme vulnérables** : précision 0,306, rappel 1, F1 0,468 et balanced
+accuracy 0,500. Il ne passe pas le critère de promotion et n'est pas dans la démo.
+La règle lexicale antérieure atteint balanced accuracy 0,581 sur CD, mais seulement
+58 vrais positifs sur 226. Le protocole, le modèle expérimental, toutes les
+prédictions et les exclusions se trouvent dans `experiments/scrubd_functions_v1/`.
+Pour rejouer l'expérience avec `requirements-research.txt` installé :
+
+```powershell
+git clone https://github.com/sujeetc/SCRUBD.git .tools/scrubd
+git -C .tools/scrubd checkout 9dba1928d4aea9a5d27014e5f31a8ed0b703f711
+python scripts/38_inventory_scrubd.py
+python scripts/39_train_scrubd_functions.py
+```
+
+Le décalage est net : 63,2 % des fonctions SD retenues sont positives, contre
+30,6 % dans CD ; le modèle produit des scores entre 0,562 et 0,782 sur CD. CD a
+été constitué à partir de fonctions signalées par au moins un outil d'analyse,
+ce qui limite l'extrapolation à tous les contrats réels.
+
 ## Contrôle indépendant de la règle source
 
 La règle lexicale a été évaluée sans modification sur le jeu académique de
