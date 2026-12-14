@@ -1,5 +1,10 @@
 # Audit intelligent des Smart Contracts par ML et analyse statique
 
+Le [diagnostic de généralisation externe](docs/diagnostic_generalisation_externe.md)
+explique la faiblesse des résultats CGT et documente une alternative sur le code
+complet. Cette alternative ne dépasse pas le XGBoost existant sur CGT et n'est pas
+utilisée par la démo. Les signaux de la démo sont exploratoires.
+
 ## Validation v4 — 14 décembre 2026
 
 Les trois procédures de validation exécutables sont terminées. Le [bilan final](docs/validation_finale_2026-12-14.md)

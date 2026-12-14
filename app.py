@@ -13,6 +13,8 @@ load_cached = st.cache_resource(load_checkpoint)
 st.set_page_config(page_title='Détection de vulnérabilités', page_icon='🛡️', layout='wide')
 st.title('Détection de vulnérabilités dans les smart contracts')
 st.caption('Prototype académique. Scores appris sur des labels Slither, sans garantie de sécurité.')
+st.warning("Validation externe CGT (1 162 contrats) : F1 de 0,076 à 0,136 selon le modèle. "
+           "Le signal est exploratoire ; une analyse de sécurité exige une vérification indépendante.")
 input_format = st.radio("Format d'entrée", ['opcodes', 'bytecode'], horizontal=True)
 uploaded = st.file_uploader('Fichier texte', type=['txt', 'asm', 'evm', 'hex'])
 text = st.text_area('Séquence du contrat', value=uploaded.getvalue().decode('utf-8') if uploaded else '', height=200)
@@ -26,7 +28,8 @@ if has_static:
 if st.button('Analyser le contrat', type='primary'):
     try:
         tokens = parse_input(text, input_format)
-        report = {'format': input_format, 'models': {}, 'label_source': 'Slither'}
+        report = {'format': input_format, 'models': {}, 'label_source': 'Slither',
+                  'usage_limit': 'Signal exploratoire ; faible généralisation sur CGT SWC-107.'}
         for task in ('reentrance', 'multilabel'):
             path = MODELS / f'bilstm_{task}.pt'
             if not path.exists():

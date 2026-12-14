@@ -1,0 +1,208 @@
+{
+  "base_protocol_sha256": "f4404111ac8414e9448323ebe9450293bb7ac94c2baf6b81ee99096d5258a5e7",
+  "external_cohort_sha256": "66a1328db45f2265468e92b3a30b82640fde8c1f3a4d95fa5d7c1d90139bdcf0",
+  "candidate": "fixed full-code TF-IDF opcode 1-2 grams + balanced logistic regression",
+  "selection": "single prespecified candidate; no external fit or threshold tuning",
+  "threshold": 0.57,
+  "train_profile": {
+    "n": 7797,
+    "positives": 2835,
+    "prevalence": 0.3636013851481339,
+    "median_opcodes": 3404.0,
+    "fraction_longer_than_256": 0.976401179941003,
+    "fraction_call_in_first_256": 0.04386302424009234
+  },
+  "external_profile": {
+    "n": 1162,
+    "positives": 93,
+    "prevalence": 0.08003442340791739,
+    "median_opcodes": 1683.0,
+    "fraction_longer_than_256": 0.9130808950086059,
+    "fraction_call_in_first_256": 0.19104991394148021
+  },
+  "internal_test": {
+    "threshold": 0.57,
+    "n": 2585,
+    "positives": 1165,
+    "accuracy": 0.9342359767891683,
+    "precision": 0.9087921117502055,
+    "recall": 0.9493562231759657,
+    "f1": 0.9286314021830394,
+    "roc_auc": 0.9819712265006346,
+    "average_precision": 0.9832976676660792
+  },
+  "external": {
+    "threshold": 0.57,
+    "n": 1162,
+    "positives": 93,
+    "accuracy": 0.7857142857142857,
+    "precision": 0.0851063829787234,
+    "recall": 0.17204301075268819,
+    "f1": 0.11387900355871886,
+    "roc_auc": 0.6116458955711799,
+    "average_precision": 0.10447922318199981
+  },
+  "existing_xgboost_external": {
+    "threshold": 0.43999999999999995,
+    "n": 1162,
+    "positives": 93,
+    "accuracy": 0.7805507745266781,
+    "precision": 0.09900990099009901,
+    "recall": 0.21505376344086022,
+    "f1": 0.13559322033898305,
+    "roc_auc": 0.6431646499089692,
+    "average_precision": 0.10890134185077212,
+    "clone_cluster_bootstrap_f1_95": [
+      0.08271668219944082,
+      0.19682539682539682
+    ]
+  },
+  "external_by_length": [
+    {
+      "opcode_length_range": "(18.999, 723.25]",
+      "n": 291,
+      "positives": 29,
+      "xgboost": {
+        "threshold": 0.43999999999999995,
+        "n": 291,
+        "positives": 29,
+        "accuracy": 0.9106529209621993,
+        "precision": 0.8,
+        "recall": 0.13793103448275862,
+        "f1": 0.23529411764705882,
+        "roc_auc": 0.6924190576467492,
+        "average_precision": 0.35191465760439594
+      },
+      "tfidf_logistic": {
+        "threshold": 0.57,
+        "n": 291,
+        "positives": 29,
+        "accuracy": 0.9140893470790378,
+        "precision": 1.0,
+        "recall": 0.13793103448275862,
+        "f1": 0.24242424242424243,
+        "roc_auc": 0.6322716504343249,
+        "average_precision": 0.3520224407625553
+      }
+    },
+    {
+      "opcode_length_range": "(723.25, 1683.0]",
+      "n": 290,
+      "positives": 24,
+      "xgboost": {
+        "threshold": 0.43999999999999995,
+        "n": 290,
+        "positives": 24,
+        "accuracy": 0.9172413793103448,
+        "precision": 0.5,
+        "recall": 0.2916666666666667,
+        "f1": 0.3684210526315789,
+        "roc_auc": 0.7901002506265664,
+        "average_precision": 0.3066458365485289
+      },
+      "tfidf_logistic": {
+        "threshold": 0.57,
+        "n": 290,
+        "positives": 24,
+        "accuracy": 0.906896551724138,
+        "precision": 0.36363636363636365,
+        "recall": 0.16666666666666666,
+        "f1": 0.22857142857142856,
+        "roc_auc": 0.8261278195488723,
+        "average_precision": 0.41093059259204484
+      }
+    },
+    {
+      "opcode_length_range": "(1683.0, 3225.5]",
+      "n": 290,
+      "positives": 15,
+      "xgboost": {
+        "threshold": 0.43999999999999995,
+        "n": 290,
+        "positives": 15,
+        "accuracy": 0.7965517241379311,
+        "precision": 0.021739130434782608,
+        "recall": 0.06666666666666667,
+        "f1": 0.03278688524590164,
+        "roc_auc": 0.5896969696969696,
+        "average_precision": 0.06822249836800058
+      },
+      "tfidf_logistic": {
+        "threshold": 0.57,
+        "n": 290,
+        "positives": 15,
+        "accuracy": 0.8206896551724138,
+        "precision": 0.02564102564102564,
+        "recall": 0.06666666666666667,
+        "f1": 0.037037037037037035,
+        "roc_auc": 0.5718787878787879,
+        "average_precision": 0.07416727052851574
+      }
+    },
+    {
+      "opcode_length_range": "(3225.5, 17039.0]",
+      "n": 291,
+      "positives": 25,
+      "xgboost": {
+        "threshold": 0.43999999999999995,
+        "n": 291,
+        "positives": 25,
+        "accuracy": 0.49828178694158076,
+        "precision": 0.058394160583941604,
+        "recall": 0.32,
+        "f1": 0.09876543209876543,
+        "roc_auc": 0.4598496240601504,
+        "average_precision": 0.07548899302243323
+      },
+      "tfidf_logistic": {
+        "threshold": 0.57,
+        "n": 291,
+        "positives": 25,
+        "accuracy": 0.5017182130584192,
+        "precision": 0.05223880597014925,
+        "recall": 0.28,
+        "f1": 0.0880503144654088,
+        "roc_auc": 0.4097744360902255,
+        "average_precision": 0.07100958196401434
+      }
+    }
+  ],
+  "external_by_source": [
+    {
+      "source": "CodeSmells",
+      "n": 462,
+      "positives": 11,
+      "xgboost_auc": 0.5148155613787543
+    },
+    {
+      "source": "Doublade",
+      "n": 38,
+      "positives": 8,
+      "xgboost_auc": 0.2
+    },
+    {
+      "source": "NPChecker",
+      "n": 33,
+      "positives": 1,
+      "xgboost_auc": 1.0
+    },
+    {
+      "source": "Zeus",
+      "n": 566,
+      "positives": 28,
+      "xgboost_auc": 0.6292485395645248
+    },
+    {
+      "source": "eThor",
+      "n": 28,
+      "positives": 17,
+      "xgboost_auc": 0.8181818181818181
+    }
+  ],
+  "limitations": [
+    "External cohort was inspected in prior work, so this is exploratory.",
+    "Internal Slither labels and CGT weakness assessments are not identical.",
+    "Deployment bytecode does not isolate runtime code or vulnerable function.",
+    "No production reliability claim follows from this benchmark."
+  ]
+}

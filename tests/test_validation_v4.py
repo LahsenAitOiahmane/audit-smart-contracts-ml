@@ -107,3 +107,21 @@ def test_committed_clone_roles_are_group_disjoint():
     for role in frame.role.unique():
         split=read_contract_csv(root/f'experiments/validation_v4/splits/{role}.csv')
         assert set(split.id)==set(frame.loc[frame.role==role,'id'])
+
+
+def test_external_shift_candidate_is_evaluated_without_changing_cohort():
+    import json
+    from pathlib import Path
+    from scripts_b.protocols import binary_metrics, fingerprint
+    root=Path(__file__).resolve().parents[1]
+    folder=root/'experiments/external_shift_v5'
+    cohort=root/'experiments/validation_v4/external/cohort.csv'
+    report=json.loads((folder/'diagnosis.json').read_text(encoding='utf-8'))
+    assert report['external_cohort_sha256']==fingerprint(cohort)
+    reference=read_contract_csv(cohort)
+    predictions=read_contract_csv(folder/'predictions.csv')
+    assert reference.id.tolist()==predictions.id.tolist()
+    assert reference.label_reentrance.tolist()==predictions.label_reentrance.tolist()
+    measured=binary_metrics(reference.label_reentrance,predictions.p_tfidf_logistic,report['threshold'])
+    assert measured['f1']==pytest.approx(report['external']['f1'])
+    assert measured['roc_auc']==pytest.approx(report['external']['roc_auc'])
