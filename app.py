@@ -80,8 +80,9 @@ if st.button('Analyser le bytecode runtime'):
 st.divider()
 st.subheader('Repérage structurel dans le code Solidity')
 st.caption('Recherche un appel externe suivi, dans la même fonction, d’une écriture dans une mapping. '
-           'Sur 143 sources RSD : précision 0,662, rappel 0,718, F1 0,689. '
-           'Cette lecture lexicale ne vérifie ni tous les chemins d’exécution ni les protections.')
+           'F1 0,689 sur RSD, puis 0,444 sur le jeu indépendant de Fürst '
+           '(balanced accuracy 0,50). Cette lecture lexicale ne vérifie ni tous '
+           'les chemins d’exécution ni les protections : un signal demande un audit.')
 source_text = st.text_area('Code source Solidity', height=180)
 if st.button('Repérer le motif dans la source'):
     try:

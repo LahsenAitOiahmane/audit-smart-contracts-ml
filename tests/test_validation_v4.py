@@ -262,3 +262,30 @@ def test_source_feature_experiment_and_rule_counts_replay():
             assert f1_score(subset.label_reentrance,subset[name])==pytest.approx(expected['f1'])
             assert precision_score(subset.label_reentrance,subset[name])==pytest.approx(expected['precision'])
             assert recall_score(subset.label_reentrance,subset[name])==pytest.approx(expected['recall'])
+
+
+def test_independent_fuerst_source_benchmark_replays():
+    import json
+    from pathlib import Path
+    from sklearn.metrics import f1_score, balanced_accuracy_score, matthews_corrcoef
+    from scripts_b.protocols import fingerprint
+    folder=Path(__file__).resolve().parents[1]/'experiments/fuerst_external_v1'
+    result=json.loads((folder/'results.json').read_text(encoding='utf-8'))
+    assert result['protocol_sha256']==fingerprint(folder/'protocol.json')
+    assert result['predictions_sha256']==fingerprint(folder/'predictions.csv')
+    assert result['exclusions_sha256']==fingerprint(folder/'exclusions.csv')
+    pred=read_contract_csv(folder/'predictions.csv')
+    excluded=read_contract_csv(folder/'exclusions.csv')
+    assert len(pred)+len(excluded)==result['total_source_files']==260
+    assert len(pred)==result['retained']==180
+    assert len(excluded)==result['excluded']==80
+    assert set(excluded.reason)=={'ambiguous_possibly_label'}
+    assert set(pred.id).isdisjoint(set(excluded.id))
+    assert pred.label_reentrance.nunique()==2
+    assert int(pred.label_reentrance.sum())==120
+    for name in ['call_then_any_write','call_then_mapping_write']:
+        expected=result['results'][name]
+        assert f1_score(pred.label_reentrance,pred[name])==pytest.approx(expected['f1'])
+        assert balanced_accuracy_score(pred.label_reentrance,pred[name])==pytest.approx(expected['balanced_accuracy'])
+        assert matthews_corrcoef(pred.label_reentrance,pred[name])==pytest.approx(expected['matthews_corrcoef'])
+    assert f1_score(pred.label_reentrance,[1]*len(pred))==pytest.approx(result['results']['all_positive']['f1'])

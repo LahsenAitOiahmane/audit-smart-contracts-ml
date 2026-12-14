@@ -1,5 +1,21 @@
 # Audit intelligent des Smart Contracts par ML et analyse statique
 
+## Contrôle indépendant de la règle source
+
+La règle lexicale a été évaluée sans modification sur le jeu académique de
+[Lisa Fürst](https://github.com/lmfuerst/DA_Testdaten), distinct de Ca’ Foscari.
+Parmi 260 sources, 80 sont classées « Possibly » et exclues du benchmark binaire.
+Sur les **180 labels certains**, la règle trouve **40 des 120** cas réentrants et
+produit **20 fausses alertes** : précision **0,667**, rappel **0,333**, F1 **0,444**,
+balanced accuracy **0,500** et MCC **0,000**. Une prédiction toujours positive
+obtient F1 **0,800** sur ce jeu déséquilibré. Les catégories create-based et
+delegated sont entièrement manquées. L’expérience, ses exclusions et les
+prédictions sont dans `experiments/fuerst_external_v1/`.
+
+Ce test montre que le score RSD 0,689 de la règle ne se transfère pas à tous les
+types de réentrance. La démo présente donc le motif comme une aide à la revue,
+et jamais comme une décision de sécurité.
+
 ## Contrôle expérimental du code source
 
 Le modèle sur onze caractéristiques lexicales des fonctions Solidity obtient

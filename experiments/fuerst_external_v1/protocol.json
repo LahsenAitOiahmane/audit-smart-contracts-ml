@@ -1,0 +1,13 @@
+{
+  "version": "fuerst_external_v1",
+  "source_repository": "lmfuerst/DA_Testdaten",
+  "source_revision": "8986c168c2d79060a8bd1bb095d4e302543fbf61",
+  "source_reference": "Lisa Fuerst, Reentrancy in Ethereum Smart Contracts: Methods and Tools for Detection, 2025",
+  "population": "all 260 Solidity files across four categories and five compiler-version folders",
+  "binary_label": "path component Reentrant=1, No=0; exclude Possibly as ambiguous for a binary benchmark",
+  "rule": "unchanged scripts_b.source_structure features: external call followed by mapping write within one lexical function",
+  "overlap": "exclude exact normalized Solidity duplicates and opcode-free source-token 8-gram near-clones (MinHash LSH .8, verified Jaccard >=.9) against Ca Foscari aggregated and RSD source files",
+  "uncertainty": "bootstrap by version-independent scenario template rather than by file",
+  "reporting": "all eligible predictions, precision, recall, F1, balanced accuracy, Matthews correlation, confusion counts, per reentrancy category, and all-positive baseline",
+  "status": "frozen before scoring this external corpus"
+}

@@ -18,3 +18,5 @@ experiments/foscari_source_v1/*.json text eol=lf
 experiments/foscari_source_v1/*.csv text eol=lf
 experiments/source_rule_v1/*.json text eol=lf
 experiments/source_rule_v1/*.csv text eol=lf
+experiments/fuerst_external_v1/*.json text eol=lf
+experiments/fuerst_external_v1/*.csv text eol=lf

@@ -70,5 +70,5 @@ def screen_source(source):
             'mapping_writes_before_external_call': int(vector[9]),
             'external_calls': int(vector[1]),
             'method': 'lexical source screening',
-            'validation': 'Exploratory RSD source benchmark: precision 0.662, recall 0.718, F1 0.689',
+            'validation': 'RSD: F1 0.689; independent Fuerst definite-label benchmark: F1 0.444, balanced accuracy 0.500',
             'interpretation': 'Potential pattern for review, not a proof of reentrancy or safety.'}

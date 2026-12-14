@@ -1,0 +1,134 @@
+{
+  "source_revision": "8986c168c2d79060a8bd1bb095d4e302543fbf61",
+  "protocol_sha256": "f4a45cf767be7d273aa28a00dbefbce53fe9941c7e3fa597a735c4335e6452d0",
+  "predictions_sha256": "c9dcca244a1828e3c42cd7985cc1215e887df4416407ced30fa41dd7bcea819b",
+  "exclusions_sha256": "8fd31ff763d853cee3c4c9f5eb75d43836eeb412b10a12ed4e90dff2ec3a37de",
+  "total_source_files": 260,
+  "retained": 180,
+  "excluded": 80,
+  "exclusions_by_reason": {
+    "ambiguous_possibly_label": 80
+  },
+  "template_groups": 36,
+  "results": {
+    "call_then_any_write": {
+      "n": 180,
+      "positives": 120,
+      "true_negative": 40,
+      "false_positive": 20,
+      "false_negative": 80,
+      "true_positive": 40,
+      "precision": 0.6666666666666666,
+      "recall": 0.3333333333333333,
+      "f1": 0.4444444444444444,
+      "balanced_accuracy": 0.5,
+      "matthews_corrcoef": 0.0,
+      "template_bootstrap_f1_95": [
+        0.23529411764705882,
+        0.6286466165413533
+      ]
+    },
+    "call_then_mapping_write": {
+      "n": 180,
+      "positives": 120,
+      "true_negative": 40,
+      "false_positive": 20,
+      "false_negative": 80,
+      "true_positive": 40,
+      "precision": 0.6666666666666666,
+      "recall": 0.3333333333333333,
+      "f1": 0.4444444444444444,
+      "balanced_accuracy": 0.5,
+      "matthews_corrcoef": 0.0,
+      "template_bootstrap_f1_95": [
+        0.20689655172413793,
+        0.631578947368421
+      ]
+    },
+    "all_positive": {
+      "n": 180,
+      "positives": 120,
+      "true_negative": 0,
+      "false_positive": 60,
+      "false_negative": 0,
+      "true_positive": 120,
+      "precision": 0.6666666666666666,
+      "recall": 1.0,
+      "f1": 0.8,
+      "balanced_accuracy": 0.5,
+      "matthews_corrcoef": 0.0
+    }
+  },
+  "by_category": [
+    {
+      "category": "CreateBasedReentrancy",
+      "mapping_rule": {
+        "n": 45,
+        "positives": 30,
+        "true_negative": 15,
+        "false_positive": 0,
+        "false_negative": 30,
+        "true_positive": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "balanced_accuracy": 0.5,
+        "matthews_corrcoef": 0.0
+      }
+    },
+    {
+      "category": "CrossFunctionReentrancy",
+      "mapping_rule": {
+        "n": 45,
+        "positives": 30,
+        "true_negative": 5,
+        "false_positive": 10,
+        "false_negative": 10,
+        "true_positive": 20,
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1": 0.6666666666666666,
+        "balanced_accuracy": 0.5,
+        "matthews_corrcoef": 0.0
+      }
+    },
+    {
+      "category": "DelegatedReentrancy",
+      "mapping_rule": {
+        "n": 45,
+        "positives": 30,
+        "true_negative": 15,
+        "false_positive": 0,
+        "false_negative": 30,
+        "true_positive": 0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1": 0.0,
+        "balanced_accuracy": 0.5,
+        "matthews_corrcoef": 0.0
+      }
+    },
+    {
+      "category": "SameFunctionReentrancy",
+      "mapping_rule": {
+        "n": 45,
+        "positives": 30,
+        "true_negative": 5,
+        "false_positive": 10,
+        "false_negative": 10,
+        "true_positive": 20,
+        "precision": 0.6666666666666666,
+        "recall": 0.6666666666666666,
+        "f1": 0.6666666666666666,
+        "balanced_accuracy": 0.5,
+        "matthews_corrcoef": 0.0
+      }
+    }
+  ],
+  "limitations": [
+    "Possibly is an ambiguous category and excluded from binary scoring.",
+    "Template variants across Solidity versions are correlated; uncertainty is grouped.",
+    "Source rules are lexical and do not establish exploitability or reachability.",
+    "The rule was inspected on another benchmark before this evaluation."
+  ]
+}
