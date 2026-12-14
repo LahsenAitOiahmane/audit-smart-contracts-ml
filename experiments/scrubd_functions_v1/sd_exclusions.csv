@@ -1,0 +1,9 @@
+id,reason
+SD/bug_cases.sol/non_buggy_call_within_if,function_not_found
+SD/dot-pdf.sol/non_buggy_multi_call_if_2.sol,function_not_found
+SD/dot-pdf.sol/non_buggy_multi_call_if_3.sol,function_not_found
+SD/dot-pdf.sol/non_buggy_multi_call_if,function_not_found
+SD/require_manual_cases.sol/bug_require_2,function_not_found
+SD/require_manual_cases.sol/withdraw_cd,ambiguous_function
+SD/tool_fail.sol/buggy1,ambiguous_function
+SD/tool_fail.sol/buggy21,ambiguous_function

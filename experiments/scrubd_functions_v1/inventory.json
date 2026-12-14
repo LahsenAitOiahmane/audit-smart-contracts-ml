@@ -1,0 +1,29 @@
+{
+  "source_repository": "sujeetc/SCRUBD",
+  "source_revision": "9dba1928d4aea9a5d27014e5f31a8ed0b703f711",
+  "note": "Inventory only; no model or rule predictions are read or scored.",
+  "SD": {
+    "matched": 234,
+    "excluded": 8,
+    "labels": 242,
+    "matched_positive": 148,
+    "exclusions_by_reason": {
+      "function_not_found": 5,
+      "ambiguous_function": 3
+    },
+    "cohort_sha256": "fc9430a8c890e616f185d886017ad5521b6ee4092dc9839ca8a19442665fce3f",
+    "exclusions_sha256": "0537b42de43d7829575ea850a7b4f3237f5a00883e01ec9d6081e3538b4ec14e"
+  },
+  "CD": {
+    "matched": 739,
+    "excluded": 7,
+    "labels": 746,
+    "matched_positive": 226,
+    "exclusions_by_reason": {
+      "ambiguous_function": 6,
+      "label_without_contract": 1
+    },
+    "cohort_sha256": "5514df749dcc3cb3dcd740a71e875bde6ec1cbf38f7dd11ecc6f3ec0b4959ae2",
+    "exclusions_sha256": "2b9b5f9d8ba2f3f19c9f9aa67d4f27b18501ceb49bd948d74c6b22cbd52b89e7"
+  }
+}
