@@ -1,5 +1,25 @@
 # Audit intelligent des Smart Contracts par ML et analyse statique
 
+## Entraînement sur les annotations vérifiées Ca’ Foscari
+
+L'expérience `experiments/foscari_train_v1/` entraîne deux représentations figées
+sur les sources compilées du jeu agrégé et choisit le modèle sur une partition de
+sélection, puis le seuil sur une calibration disjointe par groupes de clones.
+**78 bundles de bytecode identiques** ont été retirés du jeu agrégé avant la répartition.
+Le modèle sélectionné est une régression logistique sur les n-grammes d'opcodes.
+Sur la calibration : **F1 0,851**. Sur les **154 scénarios RSD réservés** :
+**10 vrais positifs, 10 fausses alertes, 68 vulnérabilités manquées et 66 vrais
+négatifs** (précision 0,500, rappel 0,128, F1 0,204). L'intervalle F1 par familles
+est [0,058 ; 0,362]. Les 154 prédictions sont rejouables depuis le modèle sauvegardé.
+Le modèle reste expérimental et n'est pas substitué à la démo.
+
+Avec le dépôt Ca’ Foscari à la révision indiquée ci-dessous et les dépendances de
+`requirements-research.txt`, l'expérience se rejoue par :
+
+```powershell
+python scripts/33_train_foscari_bundles.py
+```
+
 ## Nouveau benchmark de données — scénarios Ca’ Foscari
 
 Le jeu de scénarios [Ca’ Foscari](https://github.com/ca-foscari-reentrancy-research-group/reentrancy-detection-llms)

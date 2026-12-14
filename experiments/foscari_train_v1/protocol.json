@@ -1,0 +1,19 @@
+{
+  "version": "foscari_train_v1",
+  "source_revision": "d7c9496121931cff7c55b2047d18fb048fefe2cb",
+  "train_cohort": "all compiled aggregated-benchmark source folders, one example per source; all .hex artifacts sorted and bundled",
+  "held_out_test": "all 154 RSD scenario folders, one example per scenario; all .hex artifacts sorted and bundled",
+  "labels": "aggregated source directory reentrant/safe; RSD scenario name _ree/_safe; labels manually verified by authors",
+  "input": "creation bytecode per source/scenario, all nonempty compiled artifacts; empty interface .hex files skipped; recognized Solidity CBOR metadata removed per artifact",
+  "conflicts": "remove contradictory identical opcode/hex bundles from development; retain all test scenarios and report contradictions",
+  "clone_control": "opcode 8-gram MinHash128 LSH candidate .8 verified Jaccard .9; remove development rows matching test; group remaining development near clones",
+  "splits": "5-fold StratifiedGroupKFold shuffled seed42; fold0 model selection, fold1 calibration, folds2-4 training",
+  "candidates": [
+    "TF-IDF opcode unigrams+bigrams max_features6000 min_df2 sublinear_tf + balanced logistic C1",
+    "TF-IDF hex character 4-6 grams max_features12000 min_df2 sublinear_tf + balanced logistic C1"
+  ],
+  "selection": "highest F1 at probability .5 on model-selection fold; tie goes to opcode candidate",
+  "threshold": "max F1 on calibration fold using .05:.01:.95; no test labels used",
+  "test_policy": "report selected candidate on every RSD scenario; no tuning or promotion based on RSD results; publish all scores, groups and errors",
+  "status": "frozen before candidate training and RSD scoring"
+}

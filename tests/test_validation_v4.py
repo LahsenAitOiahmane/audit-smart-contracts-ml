@@ -197,3 +197,24 @@ def test_foscari_aggregated_inventory_counts_and_hash():
     assert frame.label_reentrance.sum()==summary['source_labels']['reentrant']
     assert frame.has_compiled_artifact.sum()==summary['with_compiled_artifact']
     assert frame.single_artifact.sum()==summary['with_single_compiled_artifact']
+
+
+def test_foscari_trained_model_keeps_scenarios_held_out():
+    import json
+    from pathlib import Path
+    from scripts_b.protocols import binary_metrics, fingerprint
+    root=Path(__file__).resolve().parents[1]/'experiments/foscari_train_v1'
+    result=json.loads((root/'results.json').read_text(encoding='utf-8'))
+    assert result['protocol_sha256']==fingerprint(root/'protocol.json')
+    assert result['roles_sha256']==fingerprint(root/'roles.csv')
+    assert result['test_predictions_sha256']==fingerprint(root/'test_predictions.csv')
+    roles=read_contract_csv(root/'roles.csv')
+    pred=read_contract_csv(root/'test_predictions.csv')
+    assert roles.groupby('group').role.nunique().max()==1
+    assert set(roles.loc[roles.role=='test','cohort'])=={'RSD'}
+    assert set(roles.loc[roles.role!='test','cohort'])=={'aggregated'}
+    assert set(pred.id)==set(roles.loc[roles.role=='test','id'])
+    assert len(pred)==154
+    metrics=binary_metrics(pred.label_reentrance,pred.p_reentrance,result['threshold_from_calibration'])
+    assert metrics['f1']==pytest.approx(result['held_out_rsd']['f1'])
+    assert metrics['roc_auc']==pytest.approx(result['held_out_rsd']['roc_auc'])

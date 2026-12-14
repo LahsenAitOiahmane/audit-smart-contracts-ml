@@ -1,0 +1,228 @@
+{
+  "protocol_sha256": "b0736882f716bd5edb2e02fa6c5c5263402ca0d8ff1fe60349a2e0591af0d84d",
+  "roles_sha256": "3e749a8031713817d10a2d52424edd2b4a25e1bfc01f78fb22eea39b88cc5174",
+  "test_predictions_sha256": "2debb460156618fc81e65798d2fe998b51166576ce3afe1dd261535d98c717c6",
+  "source_revision": "d7c9496121931cff7c55b2047d18fb048fefe2cb",
+  "contradictory_aggregated_hex_groups_removed": 0,
+  "duplicate_identical_aggregated_hex_bundles_removed": 78,
+  "contradictory_identical_rsd_hex_bundles": 0,
+  "near_test_clones_removed_from_training_pool": 0,
+  "roles": {
+    "train": {
+      "n": 198,
+      "positives": 64
+    },
+    "selection": {
+      "n": 68,
+      "positives": 21
+    },
+    "calibration": {
+      "n": 66,
+      "positives": 21
+    },
+    "test": {
+      "n": 154,
+      "positives": 78
+    }
+  },
+  "selection": {
+    "opcode_tfidf": {
+      "threshold": 0.5,
+      "n": 68,
+      "positives": 21,
+      "accuracy": 0.9411764705882353,
+      "precision": 1.0,
+      "recall": 0.8095238095238095,
+      "f1": 0.8947368421052632,
+      "roc_auc": 1.0,
+      "average_precision": 1.0
+    },
+    "hex_char_tfidf": {
+      "threshold": 0.5,
+      "n": 68,
+      "positives": 21,
+      "accuracy": 0.9411764705882353,
+      "precision": 1.0,
+      "recall": 0.8095238095238095,
+      "f1": 0.8947368421052632,
+      "roc_auc": 1.0,
+      "average_precision": 1.0
+    }
+  },
+  "selected": "opcode_tfidf",
+  "threshold_from_calibration": 0.5599999999999999,
+  "calibration": {
+    "threshold": 0.5599999999999999,
+    "n": 66,
+    "positives": 21,
+    "accuracy": 0.8939393939393939,
+    "precision": 0.7692307692307693,
+    "recall": 0.9523809523809523,
+    "f1": 0.851063829787234,
+    "roc_auc": 0.9502645502645503,
+    "average_precision": 0.9088184720088393
+  },
+  "held_out_rsd": {
+    "threshold": 0.5599999999999999,
+    "n": 154,
+    "positives": 78,
+    "accuracy": 0.4935064935064935,
+    "precision": 0.5,
+    "recall": 0.1282051282051282,
+    "f1": 0.20408163265306123,
+    "roc_auc": 0.5522098515519569,
+    "average_precision": 0.542088779876144,
+    "true_negative": 66,
+    "false_positive": 10,
+    "false_negative": 68,
+    "true_positive": 10,
+    "family_bootstrap_f1_95": [
+      0.05789160214413342,
+      0.3617504835589942
+    ],
+    "families": 17
+  },
+  "held_out_by_family": [
+    {
+      "family": "00",
+      "n": 21,
+      "positives": 10,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 10
+    },
+    {
+      "family": "01",
+      "n": 10,
+      "positives": 6,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 6
+    },
+    {
+      "family": "02",
+      "n": 8,
+      "positives": 4,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 4
+    },
+    {
+      "family": "03",
+      "n": 13,
+      "positives": 8,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 8
+    },
+    {
+      "family": "04",
+      "n": 13,
+      "positives": 8,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 8
+    },
+    {
+      "family": "05",
+      "n": 6,
+      "positives": 0,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "family": "06",
+      "n": 4,
+      "positives": 0,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "family": "07",
+      "n": 6,
+      "positives": 3,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 3
+    },
+    {
+      "family": "08",
+      "n": 4,
+      "positives": 2,
+      "true_positive": 2,
+      "false_positive": 2,
+      "false_negative": 0
+    },
+    {
+      "family": "09",
+      "n": 32,
+      "positives": 17,
+      "true_positive": 4,
+      "false_positive": 3,
+      "false_negative": 13
+    },
+    {
+      "family": "10",
+      "n": 2,
+      "positives": 0,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "family": "11",
+      "n": 3,
+      "positives": 0,
+      "true_positive": 0,
+      "false_positive": 2,
+      "false_negative": 0
+    },
+    {
+      "family": "12",
+      "n": 2,
+      "positives": 1,
+      "true_positive": 1,
+      "false_positive": 0,
+      "false_negative": 0
+    },
+    {
+      "family": "13",
+      "n": 9,
+      "positives": 5,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 5
+    },
+    {
+      "family": "14",
+      "n": 5,
+      "positives": 4,
+      "true_positive": 0,
+      "false_positive": 1,
+      "false_negative": 4
+    },
+    {
+      "family": "15",
+      "n": 5,
+      "positives": 3,
+      "true_positive": 3,
+      "false_positive": 2,
+      "false_negative": 0
+    },
+    {
+      "family": "16",
+      "n": 11,
+      "positives": 7,
+      "true_positive": 0,
+      "false_positive": 0,
+      "false_negative": 7
+    }
+  ],
+  "limitations": [
+    "Each labeled source can compile into several contracts; all compiled artifacts form one input.",
+    "This benchmark source was inspected in prior work; RSD was not used to fit or choose the candidate or threshold.",
+    "A high score on authored scenarios would not establish population-wide on-chain reliability."
+  ]
+}

@@ -12,3 +12,5 @@ experiments/foscari_rsd_v1/*.json text eol=lf
 experiments/foscari_rsd_v1/*.csv text eol=lf
 experiments/foscari_aggregated_inventory_v1/*.json text eol=lf
 experiments/foscari_aggregated_inventory_v1/*.csv text eol=lf
+experiments/foscari_train_v1/*.json text eol=lf
+experiments/foscari_train_v1/*.csv text eol=lf
