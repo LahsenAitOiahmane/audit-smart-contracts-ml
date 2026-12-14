@@ -63,3 +63,4 @@ experiments/**/*.keras
 !experiments/validation_v4/external/xgboost.joblib
 !experiments/runtime_source_v1/model.joblib
 !experiments/foscari_train_v1/model.joblib
+!experiments/foscari_source_v1/model.joblib

@@ -76,3 +76,16 @@ if st.button('Analyser le bytecode runtime'):
         st.json(result)
     except (ValueError, FileNotFoundError) as exc:
         st.error(str(exc))
+
+st.divider()
+st.subheader('Repérage structurel dans le code Solidity')
+st.caption('Recherche un appel externe suivi, dans la même fonction, d’une écriture dans une mapping. '
+           'Sur 143 sources RSD : précision 0,662, rappel 0,718, F1 0,689. '
+           'Cette lecture lexicale ne vérifie ni tous les chemins d’exécution ni les protections.')
+source_text = st.text_area('Code source Solidity', height=180)
+if st.button('Repérer le motif dans la source'):
+    try:
+        from scripts_b.source_structure import screen_source
+        st.json(screen_source(source_text))
+    except ValueError as exc:
+        st.error(str(exc))

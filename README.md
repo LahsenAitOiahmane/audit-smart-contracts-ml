@@ -1,5 +1,23 @@
 # Audit intelligent des Smart Contracts par ML et analyse statique
 
+## Contrôle expérimental du code source
+
+Le modèle sur onze caractéristiques lexicales des fonctions Solidity obtient
+**F1 0,260** sur 141 sources RSD réservées, contre **0,222** pour le modèle bytecode
+sur les mêmes cas. La règle explicite « appel externe suivi d'une écriture dans
+une `mapping` » obtient **51 vrais positifs, 26 fausses alertes, 20 faux négatifs
+et 46 vrais négatifs** sur les 143 sources RSD disponibles (précision 0,662,
+rappel 0,718, F1 0,689). Le motif a été examiné sur des exemples RSD avant cette
+mesure : le score est donc **exploratoire**. La règle est une analyse lexicale ;
+elle ne démontre pas qu'un chemin d'exécution vulnérable existe.
+
+Les preuves et prédictions sont dans `experiments/foscari_source_v1/` et
+`experiments/source_rule_v1/`. Pour l'essayer sur un fichier Solidity :
+
+```powershell
+python scripts/36_screen_solidity_source.py chemin/contrat.sol
+```
+
 ## Entraînement sur les annotations vérifiées Ca’ Foscari
 
 L'expérience `experiments/foscari_train_v1/` entraîne deux représentations figées

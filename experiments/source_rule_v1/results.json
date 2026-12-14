@@ -1,0 +1,96 @@
+{
+  "predictions_sha256": "7833c473561911243e7539e4bbd6b41a2207e95b1b25bec1042198cc56478360",
+  "source_revision": "d7c9496121931cff7c55b2047d18fb048fefe2cb",
+  "rule_definitions": {
+    "call_then_any_write": "same function has external call before an assignment",
+    "call_then_mapping_write": "same function has external call before indexed assignment to a declared mapping"
+  },
+  "results": {
+    "aggregated": {
+      "call_then_any_write": {
+        "n": 432,
+        "positives": 120,
+        "true_negative": 299,
+        "false_positive": 13,
+        "false_negative": 9,
+        "true_positive": 111,
+        "precision": 0.8951612903225806,
+        "recall": 0.925,
+        "f1": 0.9098360655737705
+      },
+      "call_then_mapping_write": {
+        "n": 432,
+        "positives": 120,
+        "true_negative": 309,
+        "false_positive": 3,
+        "false_negative": 34,
+        "true_positive": 86,
+        "precision": 0.9662921348314607,
+        "recall": 0.7166666666666667,
+        "f1": 0.8229665071770335
+      }
+    },
+    "RSD": {
+      "call_then_any_write": {
+        "n": 143,
+        "positives": 71,
+        "true_negative": 38,
+        "false_positive": 34,
+        "false_negative": 19,
+        "true_positive": 52,
+        "precision": 0.6046511627906976,
+        "recall": 0.7323943661971831,
+        "f1": 0.6624203821656051,
+        "family_bootstrap_f1_95": [
+          0.5054658385093167,
+          0.7475750839306778
+        ]
+      },
+      "call_then_mapping_write": {
+        "n": 143,
+        "positives": 71,
+        "true_negative": 46,
+        "false_positive": 26,
+        "false_negative": 20,
+        "true_positive": 51,
+        "precision": 0.6623376623376623,
+        "recall": 0.7183098591549296,
+        "f1": 0.6891891891891891,
+        "family_bootstrap_f1_95": [
+          0.529394861392833,
+          0.7685363247863247
+        ]
+      }
+    },
+    "RSD_common_141": {
+      "call_then_any_write": {
+        "n": 141,
+        "positives": 70,
+        "true_negative": 37,
+        "false_positive": 34,
+        "false_negative": 19,
+        "true_positive": 51,
+        "precision": 0.6,
+        "recall": 0.7285714285714285,
+        "f1": 0.6580645161290323
+      },
+      "call_then_mapping_write": {
+        "n": 141,
+        "positives": 70,
+        "true_negative": 45,
+        "false_positive": 26,
+        "false_negative": 20,
+        "true_positive": 50,
+        "precision": 0.6578947368421053,
+        "recall": 0.7142857142857143,
+        "f1": 0.684931506849315
+      }
+    }
+  },
+  "limitations": [
+    "Exploratory rule: its pattern was inspected against RSD examples before this full benchmark.",
+    "Regex-based lexical proxy does not resolve control flow, reentrancy guards, reachability or call targets.",
+    "RSD source set contains 143 files; source ML comparison is limited to its 141 matched binaries.",
+    "Do not treat a positive or negative signal as an audit verdict."
+  ]
+}

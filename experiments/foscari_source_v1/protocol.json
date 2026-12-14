@@ -1,0 +1,15 @@
+{
+  "version": "foscari_source_v1",
+  "source_revision": "d7c9496121931cff7c55b2047d18fb048fefe2cb",
+  "development": "all available aggregated-benchmark Solidity source files labeled by reentrant/safe directory",
+  "test": "RSD Solidity source files with _ree/_safe name and matching compiled scenario folder; report missing source scenarios",
+  "representation": "lexical Solidity structure features: external calls, function-level assignments before/after calls, guard markers, value-call markers; comments removed; no compiler needed",
+  "duplicate_policy": "remove contradictory identical normalized source from development; retain all test source files; exclude exact test matches from development",
+  "grouping": "source token 8-gram near-clone MinHash128 LSH candidate .8 verified Jaccard .9; remove development matches to test and group development matches",
+  "development_split": "5-fold StratifiedGroupKFold shuffle seed42: fold0 selection, fold1 calibration, folds2-4 train",
+  "candidate": "StandardScaler plus balanced LogisticRegression C1 random_state42 on fixed structural features",
+  "threshold": "maximize F1 on calibration only over .05:.01:.95",
+  "test_policy": "report all eligible RSD source predictions and confusion matrix; compare existing bytecode model on the same scenario IDs; no tuning on test",
+  "scope": "exploratory: RSD scenarios were inspected in previous work; no historical blindness claim",
+  "status": "frozen before source-feature training"
+}

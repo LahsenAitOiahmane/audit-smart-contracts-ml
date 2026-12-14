@@ -218,3 +218,47 @@ def test_foscari_trained_model_keeps_scenarios_held_out():
     metrics=binary_metrics(pred.label_reentrance,pred.p_reentrance,result['threshold_from_calibration'])
     assert metrics['f1']==pytest.approx(result['held_out_rsd']['f1'])
     assert metrics['roc_auc']==pytest.approx(result['held_out_rsd']['roc_auc'])
+
+
+def test_source_screening_distinguishes_call_write_order():
+    from scripts_b.source_structure import screen_source
+    header='contract C { mapping(address=>uint) public balances; function withdraw() public {'
+    call='msg.sender.call{value:balances[msg.sender]}("");'
+    write='balances[msg.sender] = 0;'
+    assert screen_source(header+call+write+'}')['signal']
+    assert not screen_source(header+write+call+'}')['signal']
+    with pytest.raises(ValueError):
+        screen_source('  ')
+
+
+def test_source_feature_experiment_and_rule_counts_replay():
+    import json
+    from pathlib import Path
+    from scripts_b.protocols import binary_metrics, fingerprint
+    root=Path(__file__).resolve().parents[1]/'experiments'
+    folder=root/'foscari_source_v1'
+    result=json.loads((folder/'results.json').read_text(encoding='utf-8'))
+    assert result['protocol_sha256']==fingerprint(folder/'protocol.json')
+    assert result['roles_sha256']==fingerprint(folder/'roles.csv')
+    assert result['test_predictions_sha256']==fingerprint(folder/'test_predictions.csv')
+    roles=read_contract_csv(folder/'roles.csv')
+    pred=read_contract_csv(folder/'test_predictions.csv')
+    assert roles.groupby('group').role.nunique().max()==1
+    assert set(roles.loc[roles.role=='test','cohort'])=={'RSD'}
+    assert set(roles.loc[roles.role!='test','cohort'])=={'aggregated'}
+    assert set(pred.id)==set(roles.loc[roles.role=='test','id'])
+    measured=binary_metrics(pred.label_reentrance,pred.p_reentrance,result['threshold_from_calibration'])
+    assert measured['f1']==pytest.approx(result['held_out_rsd_source']['f1'])
+    rules=root/'source_rule_v1'
+    rule_result=json.loads((rules/'results.json').read_text(encoding='utf-8'))
+    assert rule_result['predictions_sha256']==fingerprint(rules/'predictions.csv')
+    frame=read_contract_csv(rules/'predictions.csv')
+    for cohort in ['aggregated','RSD']:
+        subset=frame[frame.cohort==cohort]
+        for name in ['call_then_any_write','call_then_mapping_write']:
+            expected=rule_result['results'][cohort][name]
+            from sklearn.metrics import f1_score, precision_score, recall_score
+            assert len(subset)==expected['n']
+            assert f1_score(subset.label_reentrance,subset[name])==pytest.approx(expected['f1'])
+            assert precision_score(subset.label_reentrance,subset[name])==pytest.approx(expected['precision'])
+            assert recall_score(subset.label_reentrance,subset[name])==pytest.approx(expected['recall'])

@@ -1,0 +1,113 @@
+{
+  "protocol_sha256": "49161043f7bdb08c4bb1137a3347a497b8a60103f267dc6bbb83603372a94d72",
+  "roles_sha256": "a52d2a09533c49fecfc9222b73e5c821e1fa0089cb568e4da081adfd003f5ae4",
+  "test_predictions_sha256": "04a225f16d1b5fc8476c3d36540fc8435dc332d197cbb504b25c2341e8135ed6",
+  "source_revision": "d7c9496121931cff7c55b2047d18fb048fefe2cb",
+  "missing_rsd_source_scenarios": [
+    "00_BasicCall_ree1",
+    "00_BasicCall_safe1",
+    "16_HumanFold_ree1",
+    "16_HumanFold_ree2",
+    "16_HumanFold_ree3",
+    "16_HumanFold_safe1",
+    "16_HumanMod_ree1",
+    "16_HumanMod_ree2",
+    "16_Human_ree1",
+    "16_Human_ree2",
+    "16_Human_safe1",
+    "16_Human_safe2",
+    "16_Human_safe3"
+  ],
+  "rsd_sources_without_matching_binary_folder": [
+    "00_Basic_ree1",
+    "00_Basic_safe1"
+  ],
+  "contradictory_aggregated_source_hash_groups_removed": 0,
+  "exact_test_overlaps_removed_from_development": 0,
+  "near_test_clones_removed_from_development": 0,
+  "roles": {
+    "train": {
+      "n": 258,
+      "positives": 72
+    },
+    "selection": {
+      "n": 85,
+      "positives": 24
+    },
+    "calibration": {
+      "n": 85,
+      "positives": 24
+    },
+    "test": {
+      "n": 141,
+      "positives": 70
+    }
+  },
+  "features": [
+    "n_functions",
+    "n_external_calls",
+    "n_value_calls",
+    "n_delegatecalls",
+    "n_send_transfer",
+    "n_assignments",
+    "n_functions_call_then_write",
+    "n_functions_write_then_call",
+    "n_mapping_write_after_call",
+    "n_mapping_write_before_call",
+    "n_guard_markers"
+  ],
+  "selection_at_point5": {
+    "threshold": 0.5,
+    "n": 85,
+    "positives": 24,
+    "accuracy": 0.9647058823529412,
+    "precision": 0.92,
+    "recall": 0.9583333333333334,
+    "f1": 0.9387755102040817,
+    "roc_auc": 0.9986338797814207,
+    "average_precision": 0.9967948717948719
+  },
+  "threshold_from_calibration": 0.57,
+  "calibration": {
+    "threshold": 0.57,
+    "n": 85,
+    "positives": 24,
+    "accuracy": 1.0,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "roc_auc": 1.0,
+    "average_precision": 1.0
+  },
+  "held_out_rsd_source": {
+    "threshold": 0.57,
+    "n": 141,
+    "positives": 70,
+    "accuracy": 0.475177304964539,
+    "precision": 0.43333333333333335,
+    "recall": 0.18571428571428572,
+    "f1": 0.26,
+    "roc_auc": 0.4844064386317907,
+    "average_precision": 0.48311087576292827,
+    "true_negative": 54,
+    "false_positive": 17,
+    "false_negative": 57,
+    "true_positive": 13
+  },
+  "prior_bytecode_model_on_same_rsd_source_rows": {
+    "threshold": 0.5599999999999999,
+    "n": 141,
+    "positives": 70,
+    "accuracy": 0.5035460992907801,
+    "precision": 0.5,
+    "recall": 0.14285714285714285,
+    "f1": 0.2222222222222222,
+    "roc_auc": 0.5600603621730382,
+    "average_precision": 0.5393147496217956
+  },
+  "limitations": [
+    "Lexical function and assignment proxy, not Solidity control-flow or data-flow proof.",
+    "RSD source availability is below the 154 binary scenarios.",
+    "RSD was previously inspected; this is exploratory, not historically blind."
+  ]
+}
