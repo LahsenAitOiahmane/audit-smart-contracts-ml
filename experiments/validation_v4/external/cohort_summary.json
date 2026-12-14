@@ -1,0 +1,21 @@
+{
+  "cgt_revision": "f8cd72cf7fbbfebc809c454667eee271706a4b2b",
+  "unique_bytecodes_before_clone_check": 1246,
+  "conflicting_bytecodes_removed": 143,
+  "retained": 1162,
+  "positives": 93,
+  "groups": 1073,
+  "exclusions": {
+    "duplicate_external_opcode_sequence": 40,
+    "verified_internal_clone": 24,
+    "conflicting_identical_input_labels": 20
+  },
+  "cohort_sha256": "66a1328db45f2265468e92b3a30b82640fde8c1f3a4d95fa5d7c1d90139bdcf0",
+  "protocol_sha256": "f4404111ac8414e9448323ebe9450293bb7ac94c2baf6b81ee99096d5258a5e7",
+  "limitations": [
+    "Full available SWC-107 creation-bytecode subset, not a representative on-chain population.",
+    "LSH can miss clones; verified matches concern opcode 8-grams, not semantics.",
+    "CGT labels and Slither labels differ; distribution shift remains.",
+    "The corpus was used in earlier diagnostics; this is not a pristine blind benchmark."
+  ]
+}

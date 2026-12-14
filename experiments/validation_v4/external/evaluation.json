@@ -1,0 +1,81 @@
+{
+  "results": {
+    "bilstm_seed_7": {
+      "threshold": 0.26999999999999996,
+      "n": 1162,
+      "positives": 93,
+      "accuracy": 0.5146299483648882,
+      "precision": 0.06629834254143646,
+      "recall": 0.3870967741935484,
+      "f1": 0.11320754716981132,
+      "roc_auc": 0.4478761177665792,
+      "average_precision": 0.07892078400487963,
+      "clone_cluster_bootstrap_f1_95": [
+        0.07998728139904611,
+        0.1458694897168225
+      ]
+    },
+    "bilstm_seed_21": {
+      "threshold": 0.4799999999999999,
+      "n": 1162,
+      "positives": 93,
+      "accuracy": 0.6884681583476764,
+      "precision": 0.056105610561056105,
+      "recall": 0.1827956989247312,
+      "f1": 0.08585858585858586,
+      "roc_auc": 0.45891044791132296,
+      "average_precision": 0.08483561232600038,
+      "clone_cluster_bootstrap_f1_95": [
+        0.043345941480805186,
+        0.12563513694379888
+      ]
+    },
+    "bilstm_seed_42": {
+      "threshold": 0.49999999999999994,
+      "n": 1162,
+      "positives": 93,
+      "accuracy": 0.6858864027538726,
+      "precision": 0.04966887417218543,
+      "recall": 0.16129032258064516,
+      "f1": 0.0759493670886076,
+      "roc_auc": 0.41483347918364055,
+      "average_precision": 0.0775618079716126,
+      "clone_cluster_bootstrap_f1_95": [
+        0.03783783783783784,
+        0.11601308912793831
+      ]
+    },
+    "xgboost": {
+      "threshold": 0.43999999999999995,
+      "n": 1162,
+      "positives": 93,
+      "accuracy": 0.7805507745266781,
+      "precision": 0.09900990099009901,
+      "recall": 0.21505376344086022,
+      "f1": 0.13559322033898305,
+      "roc_auc": 0.6431646499089692,
+      "average_precision": 0.10890134185077212,
+      "clone_cluster_bootstrap_f1_95": [
+        0.08271668219944082,
+        0.19682539682539682
+      ]
+    }
+  },
+  "seeds": [
+    7,
+    21,
+    42
+  ],
+  "n": 1162,
+  "groups": 1073,
+  "xgboost_version": "3.1.2",
+  "cohort_sha256": "66a1328db45f2265468e92b3a30b82640fde8c1f3a4d95fa5d7c1d90139bdcf0",
+  "threshold_source": "Internal calibration, never external labels",
+  "scope": "Bi-LSTM and XGBoost only; no comparable static features for external hybrid fusion",
+  "limitations": [
+    "Full available SWC-107 creation-bytecode subset, not a representative on-chain population.",
+    "LSH can miss clones; verified matches concern opcode 8-grams, not semantics.",
+    "CGT labels and Slither labels differ; distribution shift remains.",
+    "The corpus was used in earlier diagnostics; this is not a pristine blind benchmark."
+  ]
+}

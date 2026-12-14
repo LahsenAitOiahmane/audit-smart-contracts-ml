@@ -1,0 +1,95 @@
+{
+  "protocol_sha256": "f4404111ac8414e9448323ebe9450293bb7ac94c2baf6b81ee99096d5258a5e7",
+  "seeds": [
+    7,
+    21,
+    42
+  ],
+  "n_test": 2585,
+  "n_test_groups": 1037,
+  "aggregate": {
+    "bilstm": {
+      "f1": {
+        "mean": 0.8082794669355909,
+        "sample_std": 0.01789440213888394
+      },
+      "precision": {
+        "mean": 0.7251577417393612,
+        "sample_std": 0.0394015503927871
+      },
+      "recall": {
+        "mean": 0.9147353361945636,
+        "sample_std": 0.019045996269691123
+      },
+      "roc_auc": {
+        "mean": 0.9149434806262468,
+        "sample_std": 0.013075728697676694
+      },
+      "average_precision": {
+        "mean": 0.8967098284220688,
+        "sample_std": 0.026535357885316913
+      }
+    },
+    "static_only": {
+      "f1": {
+        "mean": 0.4519916142557652,
+        "sample_std": 0.0
+      },
+      "precision": {
+        "mean": 0.4418032786885246,
+        "sample_std": 0.0
+      },
+      "recall": {
+        "mean": 0.46266094420600856,
+        "sample_std": 0.0
+      },
+      "roc_auc": {
+        "mean": 0.47783352475367225,
+        "sample_std": 0.0
+      },
+      "average_precision": {
+        "mean": 0.4659190079531191,
+        "sample_std": 0.0
+      }
+    },
+    "hybrid": {
+      "f1": {
+        "mean": 0.803068760608474,
+        "sample_std": 0.024908411932024914
+      },
+      "precision": {
+        "mean": 0.7177593807339679,
+        "sample_std": 0.054949856682396055
+      },
+      "recall": {
+        "mean": 0.9153075822603719,
+        "sample_std": 0.02795086688050583
+      },
+      "roc_auc": {
+        "mean": 0.9023947691873703,
+        "sample_std": 0.014033928595791969
+      },
+      "average_precision": {
+        "mean": 0.8559003797358241,
+        "sample_std": 0.023651081977670754
+      }
+    }
+  },
+  "gain_per_seed": {
+    "7": -0.016496024115170815,
+    "21": -0.0057439667239981285,
+    "42": 0.006607871857818082
+  },
+  "mean_gain_f1": -0.005210706327116954,
+  "hierarchical_bootstrap_95": [
+    -0.04242480317289906,
+    0.01980411693813676
+  ],
+  "bootstrap": "1000 paired resamples of seeds and clone groups, seed 42",
+  "limitations": [
+    "Only three seeds; estimates of variance are imprecise.",
+    "Groups rely on approximate clone retrieval and opcode similarity.",
+    "Labels originate in Slither; this is not independent ground truth.",
+    "The underlying corpus was examined previously; this is exploratory validation."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "delta_f1": -0.016496024115170815,
+  "bootstrap_95": [
+    -0.023907859235156165,
+    -0.008648268780102728
+  ],
+  "replications": 1000,
+  "seed": 7,
+  "scope": "Bootstrap apparié par contrat ; ne corrige ni clones proches ni sélection antérieure sur test."
+}

@@ -1,0 +1,8 @@
+{
+  "verified": true,
+  "n_test": 50,
+  "accuracy_from_predictions": 1.0,
+  "keras_checkpoint_sha256": "f8fc66046359c1684763c7c6e1f742f1d9a4975f2d5cad80f0c64037a10e27d8",
+  "predictions_sha256": "ede7bcf47b64c30bbfe729d191c3d208cd5a6654016480e04ac72e2d70cbf682",
+  "scope": "Saved model prediction on all 50 author-notebook test rows; not independent ground truth"
+}

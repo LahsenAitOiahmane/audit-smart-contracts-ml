@@ -1,0 +1,42 @@
+{
+  "metadata_removed": 11495,
+  "n_contracts": 11497,
+  "n_groups": 6483,
+  "largest_group": 351,
+  "verified_edges": 100247,
+  "historical_cross_split_groups": 576,
+  "role_counts": {
+    "base_selection": {
+      "n": 373,
+      "positives": 136,
+      "groups": 177
+    },
+    "calibration": {
+      "n": 371,
+      "positives": 134,
+      "groups": 225
+    },
+    "meta_fit": {
+      "n": 371,
+      "positives": 134,
+      "groups": 224
+    },
+    "test": {
+      "n": 2585,
+      "positives": 1165,
+      "groups": 1037
+    },
+    "train": {
+      "n": 7797,
+      "positives": 2835,
+      "groups": 4820
+    }
+  },
+  "protocol_sha256": "f4404111ac8414e9448323ebe9450293bb7ac94c2baf6b81ee99096d5258a5e7",
+  "limitations": [
+    "LSH candidate retrieval is approximate and can miss clones.",
+    "Verified similarity concerns hashed opcode 8-gram sets, not semantic equivalence.",
+    "Connected components are conservative: endpoints need not have similarity >= .9.",
+    "This grouped resplit uses a corpus examined previously; it is not a blind test."
+  ]
+}
