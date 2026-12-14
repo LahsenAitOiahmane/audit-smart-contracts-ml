@@ -1,5 +1,32 @@
 # Audit intelligent des Smart Contracts par ML et analyse statique
 
+## Validation v4 — 14 décembre 2026
+
+Les trois procédures de validation exécutables sont terminées. Le [bilan final](docs/validation_finale_2026-12-14.md)
+et le [statut machine](experiments/validation_v4/validation_status.json) détaillent les preuves et les limites.
+
+- Rejeu TensorFlow du notebook auteur : 10 epochs, prédictions revérifiées sur les 50 lignes de test.
+  L'accuracy de 100 % porte sur un split contenant des séquences déjà présentes dans le train.
+- Fusion sur les seeds 7, 21 et 42, avec partitions disjointes par groupes : F1 moyen Bi-LSTM 0,808,
+  fusion 0,803. Le gain de fusion n'est pas démontré.
+- Évaluation externe sur 1 162 contrats CGT après contrôle des clones : F1 Bi-LSTM entre 0,076 et 0,113,
+  XGBoost 0,136. La généralisation externe reste faible.
+- Le corpus original de 15 000 contrats pour entraîner Skip-Gram n'est pas publié ; cette étape
+  originale n'est pas reproduite. Le rejeu du classifieur utilise les vecteurs fournis.
+
+Ce README conserve les expériences historiques v1/v2/v3. La démo utilise leurs poids ; les résultats
+v4 et leurs commandes figurent dans le bilan final. Les scores de tests différents ne sont pas
+interchangeables.
+
+Vérification des résultats versionnés, sans réentraînement ni environnement TensorFlow :
+
+```powershell
+python -m pip install -r requirements-demo.txt
+python -m pytest -q
+python scripts/26_finalize_validation.py --check-only
+```
+
+
 Projet universitaire (équipe de 2 personnes).
 
 - **Personne A** : données, analyse statique (Slither), baselines classiques (Random Forest, XGBoost, SVM).
