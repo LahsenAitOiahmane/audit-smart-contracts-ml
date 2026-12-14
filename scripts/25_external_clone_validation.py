@@ -11,6 +11,7 @@ ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 import numpy as np
 import pandas as pd
+from scripts_b.csv_io import read_contract_csv
 import requests
 from scripts_b.clones import CloneIndex, strip_metadata, shingles
 from scripts_b.opcodes import opcode_names
@@ -39,7 +40,7 @@ def prepare():
     out.mkdir(parents=True,exist_ok=True)
     cache=ROOT/'.tools/cgt'
     text=download('consolidated.csv',cache/f'consolidated_{REVISION}.csv')
-    frame=pd.read_csv(io.StringIO(text),sep=';')
+    frame=read_contract_csv(io.StringIO(text),sep=';')
     frame=frame[(frame.swc==107)&frame.fp_bytecode.notna()&frame.property_holds.isin(['t','f'])]
     conflicts=frame.groupby('fp_bytecode').property_holds.nunique()
     ambiguous=set(conflicts[conflicts>1].index)
@@ -120,7 +121,7 @@ def evaluate():
     protocol=json.loads((root/'protocol.json').read_text())
     multi=json.loads((root/'multi_seed_summary.json').read_text())
     if multi['seeds']!=protocol['training_seeds']:raise ValueError('Incomplete seed campaign')
-    cohort=pd.read_csv(out/'cohort.csv')
+    cohort=read_contract_csv(out/'cohort.csv')
     metadata=json.loads((out/'cohort_summary.json').read_text())
     if fingerprint(out/'cohort.csv')!=metadata['cohort_sha256']:raise ValueError('External cohort changed')
     with gzip.open(ROOT/'.tools/validation_v4/external_corpus.json.gz','rt',encoding='utf-8') as stream:docs=json.load(stream)
@@ -138,7 +139,7 @@ def evaluate():
                 probabilities.extend(torch.sigmoid(model(x,n)).numpy().reshape(-1).tolist())
         p=np.array(probabilities);threshold=ckpt['thresholds']['reentrance'];name=f'bilstm_seed_{seed}'
         results[name]=binary_metrics(y,p,threshold);decisions[name]=p>=threshold;pred['p_'+name]=p
-    train=pd.read_csv(root/'splits/train.csv');calibration=pd.read_csv(root/'splits/calibration.csv')
+    train=read_contract_csv(root/'splits/train.csv');calibration=read_contract_csv(root/'splits/calibration.csv')
     vectorizer=CountVectorizer(tokenizer=str.split,token_pattern=None,lowercase=False,preprocessor=None,
                               ngram_range=(1,2),max_features=6000,min_df=3,dtype=np.float32)
     x=vectorizer.fit_transform([internal[cid] for cid in train.id])

@@ -1,9 +1,23 @@
+from scripts_b.csv_io import read_contract_csv
 import numpy as np
 import pytest
 import torch
 from scripts_b.clones import CloneIndex, shingles, strip_metadata
 from scripts_b.efficient_training import FullLengthBatchSampler, HomogeneousBiLSTM
 from scripts_b.model import BiLSTMClassifier
+
+
+def test_contract_csv_preserves_text_identifiers_and_numeric_measurements():
+    from io import StringIO
+    address = '0' * 39 + '1'
+    frame = read_contract_csv(StringIO(
+        f'id,address,group,label_reentrance,p_reentrance\n0001,{address},0002,1,0.75\n'
+    ))
+    assert frame.id.tolist() == ['0001']
+    assert frame.address.tolist() == [address]
+    assert frame.group.tolist() == ['0002']
+    assert frame.label_reentrance.tolist() == [1]
+    assert frame.p_reentrance.tolist() == [.75]
 
 
 def test_metadata_removal_requires_complete_recognized_cbor():
@@ -85,12 +99,11 @@ def test_reference_metrics_include_every_batch_not_just_last(tmp_path):
 
 def test_committed_clone_roles_are_group_disjoint():
     from pathlib import Path
-    import pandas as pd
     root=Path(__file__).resolve().parents[1]
-    frame=pd.read_csv(root/'experiments/validation_v4/groups.csv')
+    frame=read_contract_csv(root/'experiments/validation_v4/groups.csv')
     assert not frame.id.duplicated().any()
     assert frame.groupby('group').role.nunique().max()==1
     assert set(frame.role)=={'train','base_selection','meta_fit','calibration','test'}
     for role in frame.role.unique():
-        split=pd.read_csv(root/f'experiments/validation_v4/splits/{role}.csv')
+        split=read_contract_csv(root/f'experiments/validation_v4/splits/{role}.csv')
         assert set(split.id)==set(frame.loc[frame.role==role,'id'])

@@ -5,6 +5,7 @@ import json
 from functools import lru_cache
 from pathlib import Path
 import pandas as pd
+from scripts_b.csv_io import read_contract_csv
 from scripts_b.opcodes import opcode_names
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -13,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 @lru_cache(maxsize=1)
 def corpus():
     cache=ROOT/'.tools/opcodes_v2.json.gz'
-    expected=pd.read_csv(ROOT/'data/processed/dataset_v2.csv').set_index('id')
+    expected=read_contract_csv(ROOT/'data/processed/dataset_v2.csv').set_index('id')
     if cache.exists():
         with gzip.open(cache,'rt',encoding='utf-8') as stream: result=json.load(stream)
         if set(result)==set(expected.index): return result

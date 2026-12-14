@@ -6,7 +6,7 @@ import sys
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 import numpy as np
-import pandas as pd
+from scripts_b.csv_io import read_contract_csv
 from scripts_b.protocols import binary_metrics, fingerprint, save_json
 
 
@@ -20,16 +20,16 @@ def validate():
     digest=fingerprint(root/'protocol.json')
     grouping=read('experiments/validation_v4/groups_summary.json')
     assert grouping['protocol_sha256']==digest
-    groups=pd.read_csv(root/'groups.csv')
-    original=pd.read_csv(ROOT/'data/processed/dataset_v2.csv')
+    groups=read_contract_csv(root/'groups.csv')
+    original=read_contract_csv(ROOT/'data/processed/dataset_v2.csv')
     assert not groups.id.duplicated().any() and set(groups.id)==set(original.id)
     assert groups.groupby('group').role.nunique().max()==1
     for role in protocol['fold_roles']:
-        split=pd.read_csv(root/f'splits/{role}.csv')
+        split=read_contract_csv(root/f'splits/{role}.csv')
         assert set(split.id)==set(groups.loc[groups.role==role,'id'])
     multi=read('experiments/validation_v4/multi_seed_summary.json')
     assert multi['protocol_sha256']==digest and multi['seeds']==protocol['training_seeds']
-    test=pd.read_csv(root/'splits/test.csv')
+    test=read_contract_csv(root/'splits/test.csv')
     for seed in protocol['training_seeds']:
         folder=root/f'seeds/seed_{seed}'
         summary=json.loads((folder/'summary.json').read_text())
@@ -39,7 +39,7 @@ def validate():
         for role,expected in summary['split_hashes'].items():
             assert fingerprint(root/f'splits/{role}.csv')==expected
         for model in ['bilstm','hybrid','static_only']:
-            pred=pd.read_csv(folder/f'{model}_test.csv')
+            pred=read_contract_csv(folder/f'{model}_test.csv')
             assert pred.id.tolist()==test.id.tolist()
             p=pred.p_reentrance.to_numpy()
             assert np.isfinite(p).all() and ((p>=0)&(p<=1)).all()
@@ -52,7 +52,7 @@ def validate():
     assert verification['verified'] and verification['n_test']==50
     assert fingerprint(root/'reference/last.keras')==verification['keras_checkpoint_sha256']
     assert fingerprint(root/'reference/test_predictions.csv')==verification['predictions_sha256']
-    predictions=pd.read_csv(root/'reference/test_predictions.csv')
+    predictions=read_contract_csv(root/'reference/test_predictions.csv')
     assert len(predictions)==50 and not predictions.row_position.duplicated().any()
     direct=float(np.mean(predictions[['p_clean','p_reentrancy']].to_numpy().argmax(axis=1)==predictions.label))
     assert abs(direct-reference['evaluation']['accuracy'])<1e-5
@@ -60,7 +60,7 @@ def validate():
     external=read('experiments/validation_v4/external/evaluation.json')
     assert cohort['protocol_sha256']==digest and external['seeds']==protocol['training_seeds']
     assert fingerprint(root/'external/cohort.csv')==cohort['cohort_sha256']==external['cohort_sha256']
-    frame=pd.read_csv(root/'external/cohort.csv');pred=pd.read_csv(root/'external/predictions.csv')
+    frame=read_contract_csv(root/'external/cohort.csv');pred=read_contract_csv(root/'external/predictions.csv')
     assert frame.id.tolist()==pred.id.tolist() and len(frame)==cohort['retained']
     assert frame.label_reentrance.tolist()==pred.label_reentrance.tolist()
     for name,metrics in external['results'].items():
@@ -68,7 +68,7 @@ def validate():
         assert np.isfinite(p).all() and ((p>=0)&(p<=1)).all()
         measured=binary_metrics(frame.label_reentrance,p,metrics['threshold'])
         assert abs(measured['f1']-metrics['f1'])<1e-10
-    train=pd.read_csv(root/'splits/train.csv')
+    train=read_contract_csv(root/'splits/train.csv')
     naive=binary_metrics(frame.label_reentrance,np.full(len(frame),train.label_reentrance.mean()),.5)
     status={'validation_date':'2026-12-14','protocol_sha256':digest,
             'reference_notebook_replay_complete':True,'three_seed_campaign_complete':True,
@@ -178,7 +178,7 @@ def main():
              'statiques comparables. L’ancien diagnostic Slither/SmartCheck sur 16 sources SWC-104',
              'reste un diagnostic exploratoire distinct.', '',
              '## Contrôles et état de clôture', '',
-             '- 29 tests passent localement ; les contrôles de masquage TensorFlow et de gradients sont exécutés.',
+             '- 30 tests passent localement ; les contrôles de masquage TensorFlow et de gradients sont exécutés.',
              '- Les prédictions, seuils, splits et hashes des artefacts sont vérifiés indépendamment.',
              '- Les trois workflows disponibles sont terminés, avec des résultats positifs et négatifs conservés.',
              '- L’entraînement original des embeddings reste non reproduit, faute du corpus publié.',

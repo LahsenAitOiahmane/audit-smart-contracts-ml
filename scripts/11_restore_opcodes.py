@@ -17,7 +17,7 @@ REVISION = '13594107c7afa216cb0c126f38b8ff6548112dcf'
 def main():
     tools_dir = ROOT / '.tools'
     tools_dir.mkdir(exist_ok=True)
-    expected = pd.read_csv(ROOT / 'data/processed/dataset_v2.csv').set_index('id')
+    expected = pd.read_csv(ROOT / 'data/processed/dataset_v2.csv', dtype={'id': str, 'address': str}).set_index('id')
     output = ROOT / 'data/processed/opcodes_v2'
     output.mkdir(parents=True, exist_ok=True)
     manifest = {'dataset_revision': REVISION, 'files': {}, 'restored': 0, 'opcode_hashes': {}}

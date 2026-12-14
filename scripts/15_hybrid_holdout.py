@@ -14,6 +14,7 @@ sys.path.insert(0, str(ROOT))
 import joblib
 import numpy as np
 import pandas as pd
+from scripts_b.csv_io import read_contract_csv
 import torch
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import make_pipeline
@@ -54,11 +55,11 @@ def main(argv=None):
     torch.manual_seed(args.seed); np.random.seed(args.seed); torch.set_num_threads(args.threads)
     out=ROOT/args.output; out.mkdir(parents=True,exist_ok=True)
     if args.roles_dir:
-        frames={n:pd.read_csv(ROOT/args.roles_dir/f'{n}.csv') for n in ['train','base_selection','meta_fit','calibration','test']}
+        frames={n:read_contract_csv(ROOT/args.roles_dir/f'{n}.csv') for n in ['train','base_selection','meta_fit','calibration','test']}
         assigned=pd.concat([d[['group']].assign(role=n) for n,d in frames.items()])
         assert assigned.groupby('group').role.nunique().max()==1, 'Clone group crosses roles'
     else:
-        frames={n:pd.read_csv(ROOT/f'data/splits/{n}.csv') for n in ['train','val','test']}
+        frames={n:read_contract_csv(ROOT/f'data/splits/{n}.csv') for n in ['train','val','test']}
         roles=validation_roles(frames.pop('val'),args.split_seed); frames.update(roles)
     corpus=None
     if args.corpus_cache:
@@ -90,7 +91,7 @@ def main(argv=None):
         if score>best:
             best=score;state={k:v.detach().clone() for k,v in model.state_dict().items()}
     model.load_state_dict(state)
-    static=pd.read_csv(ROOT/'static/static_features.csv').set_index('id')
+    static=read_contract_csv(ROOT/'static/static_features.csv').set_index('id')
     probs={n:probabilities(model,ds) for n,ds in datasets.items() if n!='train'}
     xs={n:static.loc[d.id,SAFE_STATIC].to_numpy(float) for n,d in frames.items() if n!='train'}
     ys={n:d.label_reentrance.to_numpy() for n,d in frames.items()}

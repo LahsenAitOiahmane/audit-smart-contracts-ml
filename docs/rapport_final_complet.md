@@ -1134,7 +1134,7 @@ reste un diagnostic exploratoire distinct.
 
 ## Contrôles et état de clôture
 
-- 29 tests passent localement ; les contrôles de masquage TensorFlow et de gradients sont exécutés.
+- 30 tests passent localement ; les contrôles de masquage TensorFlow et de gradients sont exécutés.
 - Les prédictions, seuils, splits et hashes des artefacts sont vérifiés indépendamment.
 - Les trois workflows disponibles sont terminés, avec des résultats positifs et négatifs conservés.
 - L’entraînement original des embeddings reste non reproduit, faute du corpus publié.

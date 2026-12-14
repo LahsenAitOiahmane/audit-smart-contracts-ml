@@ -29,10 +29,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--output', default='docs/verification_results.json')
     args = parser.parse_args()
-    splits = {n: pd.read_csv(ROOT / f'data/splits/{n}.csv') for n in ('train', 'val', 'test')}
+    splits = {n: pd.read_csv(ROOT / f'data/splits/{n}.csv', dtype={'id': str, 'address': str}) for n in ('train', 'val', 'test')}
     all_rows = pd.concat(splits.values())
     assert not all_rows['id'].duplicated().any(), 'Chevauchement des splits'
-    dataset = pd.read_csv(ROOT / 'data/processed/dataset_v2.csv')
+    dataset = pd.read_csv(ROOT / 'data/processed/dataset_v2.csv', dtype={'id': str, 'address': str})
     assert set(all_rows.id) == set(dataset.id)
     labels = ['label_reentrance', 'label_arithm', 'label_unchecked', 'label_access_control']
     assert (all_rows.label_binaire.to_numpy() == all_rows[labels].max(axis=1).to_numpy()).all()
@@ -44,7 +44,7 @@ def main():
         if not path.stem.endswith(('_test', '_val')):
             continue  # Les évaluations externes ont leur propre corpus de référence.
         split_name = 'val' if path.stem.endswith('_val') else 'test'
-        pred = pd.read_csv(path)
+        pred = pd.read_csv(path, dtype={'id': str, 'address': str})
         validate_predictions(pred, splits[split_name], [c for c in pred if c.startswith('p_')])
         checked.append(path.name)
     # Seuils publiés, choisis sur validation ; aucune optimisation sur test.
@@ -59,7 +59,7 @@ def main():
     y = splits['test'].label_reentrance.to_numpy()
     rows = []
     for name, filename, threshold, expected_f1 in specs:
-        p = pd.read_csv(ROOT / filename).p_reentrance.to_numpy()
+        p = pd.read_csv(ROOT / filename, dtype={'id': str, 'address': str}).p_reentrance.to_numpy()
         decision = p >= threshold
         f1 = float(f1_score(y, decision))
         assert abs(f1 - expected_f1) < 0.001, f'Métrique incohérente : {name}'

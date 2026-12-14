@@ -7,6 +7,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 import numpy as np
 import pandas as pd
+from scripts_b.csv_io import read_contract_csv
 from sklearn.metrics import f1_score
 from scripts_b.protocols import fingerprint, save_json
 
@@ -55,13 +56,13 @@ def main():
         selected=frame[frame.model==model]
         aggregate[model]={name:{'mean':float(selected[name].mean()),'sample_std':float(selected[name].std(ddof=1))}
                           for name in ['f1','precision','recall','roc_auc','average_precision']}
-    test=pd.read_csv(root/'splits/test.csv')
+    test=read_contract_csv(root/'splits/test.csv')
     y=test.label_reentrance.to_numpy()
     predictions={}
     for summary in summaries:
         seed=summary['seed'];predictions[seed]={}
         for model in ['bilstm','hybrid']:
-            pred=pd.read_csv(root/f'seeds/seed_{seed}/{model}_test.csv')
+            pred=read_contract_csv(root/f'seeds/seed_{seed}/{model}_test.csv')
             if pred.id.tolist()!=test.id.tolist():raise ValueError('Prediction IDs do not align')
             predictions[seed][model]=pred.p_reentrance.to_numpy()>=summary['results'][model]['test']['threshold']
     clusters=[np.where(test.group.to_numpy()==g)[0] for g in sorted(test.group.unique())]

@@ -7,6 +7,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 import pandas as pd
+from scripts_b.csv_io import read_contract_csv
 from sklearn.model_selection import StratifiedGroupKFold
 from scripts_b.clones import CloneIndex, strip_metadata, shingles
 from scripts_b.opcodes import opcode_names
@@ -19,7 +20,7 @@ def main():
     cache.mkdir(parents=True, exist_ok=True)
     (out / 'splits').mkdir(parents=True, exist_ok=True)
     protocol = json.loads((out / 'protocol.json').read_text())
-    dataset = pd.read_csv(ROOT / 'data/processed/dataset_v2.csv').sort_values('id').reset_index(drop=True)
+    dataset = read_contract_csv(ROOT / 'data/processed/dataset_v2.csv').sort_values('id').reset_index(drop=True)
     expected = set(dataset.id)
     docs = {}
     stripped = 0
@@ -77,7 +78,7 @@ def main():
         frame.to_csv(out / 'splits' / f'{role}.csv', index=False, lineterminator='\n')
         counts[role] = {'n': len(frame), 'positives': int(frame.label_reentrance.sum()), 'groups': frame.group.nunique()}
     index.save(cache / 'clone_index.npz')
-    old = pd.concat([pd.read_csv(ROOT / f'data/splits/{n}.csv')[['id']].assign(old_role=n) for n in ['train', 'val', 'test']])
+    old = pd.concat([read_contract_csv(ROOT / f'data/splits/{n}.csv')[['id']].assign(old_role=n) for n in ['train', 'val', 'test']])
     old = dataset[['id','group']].merge(old, on='id', validate='one_to_one')
     mixed = int((old.groupby('group').old_role.nunique() > 1).sum())
     save_json(out / 'groups_summary.json', {
