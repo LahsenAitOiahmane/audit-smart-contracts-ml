@@ -56,3 +56,21 @@ def test_research_checkpoint_and_fusion_load_and_predict():
     p=bundle['model'].predict_proba(features)[0,1]
     assert 0<=p<=1
     assert 0<=bundle['threshold']<=1
+
+
+def test_extended_exposure_recognizes_typed_calls_and_safe_mint():
+    from scripts_b.external_exposure import exposure_rows
+    source = b'''
+    pragma solidity ^0.8.0;
+    interface Remote { function ping() external; }
+    contract Sample {
+        Remote public remote;
+        uint public count;
+        function typedCall() public { remote.ping(); count += 1; }
+        function callback() public { _safeMint(msg.sender, 1); count += 1; }
+        function plain() public { count += 1; }
+    }
+    '''
+    flags = {fn.name: exposed for fn, exposed in exposure_rows(source)
+             if fn.contract == 'Sample'}
+    assert flags == {'typedCall': True, 'callback': True, 'plain': False}

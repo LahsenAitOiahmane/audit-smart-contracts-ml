@@ -10,6 +10,18 @@ haut niveau, appels hérités ou callbacks échappent au graphe local. Le filtre
 n'est donc pas ajouté à la démo. Les prédictions sont dans
 `experiments/call_graph_gate_v2/`.
 
+Une extension exploratoire repère aussi les appels sur variables de type
+contrat/interface et les API de callback ERC-721. Elle récupère les 7 cas
+positifs perdus sur SCRUBD/CD, mais réintroduit 4 fausses alertes : le résultat
+final est **33 TP, 30 FP, 12 FN, 72 TN** (balanced accuracy **0,720**). Sur
+Fürst et RSD, les résultats restent ceux du filtre précédent. Ce réglage a
+été conçu après examen des erreurs de test : il ne constitue pas une validation
+indépendante et ne passe pas dans la démo. La reconnaissance des variables
+typées est approximative et peut confondre des déclarations provenant de
+contrats différents du même fichier. Protocole et prédictions :
+`experiments/call_graph_gate_v3/`. Reproduction :
+`python scripts/50_extended_exposure_gate.py`.
+
 ## Appels entre fonctions
 
 Le candidat suivant ajoute aux caractéristiques existantes les appels à une
