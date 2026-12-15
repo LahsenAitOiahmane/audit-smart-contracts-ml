@@ -1,5 +1,23 @@
 # Audit intelligent des Smart Contracts par ML et analyse statique
 
+## Résultat du transfert entre corpus
+
+Le modèle entraîné sur SCRUBD/CD a été appliqué sans changement de seuil aux
+sources de Fürst et aux scénarios RSD de Ca’ Foscari. Le signal d'un fichier est
+le score maximal de ses fonctions. Sur **180 sources Fürst**, il donne F1 **0,810**
+mais balanced accuracy **0,571**, avec **49 fausses alertes sur 60** sources
+non réentrantes. Sur **143 sources RSD**, il donne F1 **0,611** et balanced accuracy
+**0,485**, avec **61 fausses alertes sur 72** sources sûres. Ce transfert ne
+confirme donc pas une détection fiable. Les prédictions, le protocole figé et
+les contrôles de recouvrement sont dans `experiments/source_transfer_v1/`.
+
+Le jeu [SC_UEE](https://github.com/1052445594/SC_UEE) a aussi été audité pour
+un contrôle indépendant. Parmi ses 97 sources « RE », 23 sont identiques à des
+sources SCRUBD et 64 contiennent une fonction très proche de l'entraînement.
+Il ne reste que 10 sources, dont 2 positives : ce jeu n'a pas été scoré comme
+benchmark indépendant. L'inventaire et les 87 exclusions sont dans
+`experiments/sc_uee_external_v1/`.
+
 ## Modèle expérimental entraîné sur fonctions réelles
 
 Une seconde expérience SCRUBD/CD sépare les fonctions par fichier source et par

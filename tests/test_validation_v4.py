@@ -353,3 +353,45 @@ def test_scrubd_research_model_scores_named_functions(tmp_path):
     assert result['functions'][0]['function']=='withdraw'
     assert 0 <= result['functions'][0]['score'] <= 1
     assert 'no confirmed external generalization' in result['warning']
+
+
+def test_cross_corpus_source_transfer_replays():
+    import json
+    from pathlib import Path
+    from sklearn.metrics import f1_score, balanced_accuracy_score
+    from scripts_b.protocols import fingerprint
+    root=Path(__file__).resolve().parents[1]
+    folder=root/'experiments/source_transfer_v1'
+    report=json.loads((folder/'results.json').read_text(encoding='utf-8'))
+    inventory=json.loads((folder/'inventory.json').read_text(encoding='utf-8'))
+    assert report['protocol_sha256']==fingerprint(folder/'protocol.json')
+    assert report['inventory_sha256']==fingerprint(folder/'inventory.json')
+    assert report['predictions_sha256']==fingerprint(folder/'predictions.csv')
+    assert report['source_model_sha256']==fingerprint(root/'experiments/scrubd_real_v2/model.joblib')
+    assert inventory['cohort_sha256']==fingerprint(folder/'cohort.csv')
+    assert inventory['exclusions_sha256']==fingerprint(folder/'exclusions.csv')
+    pred=read_contract_csv(folder/'predictions.csv')
+    assert len(pred)==323 and set(pred.dataset)=={'fuerst','rsd'}
+    for dataset,part in pred.groupby('dataset'):
+        for name in ['selected_model','lexical_mapping_rule']:
+            expected=report['results'][dataset][name]
+            assert len(part)==expected['n']
+            assert f1_score(part.label_reentrance,part[name])==pytest.approx(expected['f1'])
+            assert balanced_accuracy_score(part.label_reentrance,part[name])==pytest.approx(expected['balanced_accuracy'])
+    assert report['results']['rsd']['selected_model']['balanced_accuracy']<0.5
+
+
+def test_sc_uee_overlap_audit_rejects_tiny_external_cohort():
+    import json
+    from pathlib import Path
+    from scripts_b.protocols import fingerprint
+    folder=Path(__file__).resolve().parents[1]/'experiments/sc_uee_external_v1'
+    inventory=json.loads((folder/'inventory.json').read_text(encoding='utf-8'))
+    retained=read_contract_csv(folder/'cohort.csv')
+    excluded=read_contract_csv(folder/'exclusions.csv')
+    assert inventory['cohort_sha256']==fingerprint(folder/'cohort.csv')
+    assert inventory['exclusions_sha256']==fingerprint(folder/'exclusions.csv')
+    assert len(retained)==10 and int(retained.label_reentrance.sum())==2
+    assert len(excluded)==87 and len(retained)+len(excluded)==97
+    assert inventory['exclusions_by_reason']=={
+        'near_scrubd_training_function_clone':64,'exact_scrubd_source_overlap':23}
