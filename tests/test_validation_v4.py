@@ -395,3 +395,26 @@ def test_sc_uee_overlap_audit_rejects_tiny_external_cohort():
     assert len(excluded)==87 and len(retained)+len(excluded)==97
     assert inventory['exclusions_by_reason']=={
         'near_scrubd_training_function_clone':64,'exact_scrubd_source_overlap':23}
+
+
+def test_identifier_ablation_replays_and_removes_names():
+    import json
+    from pathlib import Path
+    from sklearn.metrics import precision_score, recall_score, balanced_accuracy_score
+    from scripts_b.protocols import fingerprint
+    from scripts_b.solidity_normalize import normalize
+    folder=Path(__file__).resolve().parents[1]/'experiments/identifier_ablation_v3'
+    report=json.loads((folder/'results.json').read_text(encoding='utf-8'))
+    assert report['protocol_sha256']==fingerprint(folder/'protocol.json')
+    assert report['predictions_sha256']==fingerprint(folder/'predictions.csv')
+    pred=read_contract_csv(folder/'predictions.csv')
+    for dataset,part in pred.groupby('dataset'):
+        expected=report['results'][dataset]
+        assert len(part)==expected['n']
+        assert precision_score(part.label_reentrance,part.decision,zero_division=0)==pytest.approx(expected['precision'])
+        assert recall_score(part.label_reentrance,part.decision,zero_division=0)==pytest.approx(expected['recall'])
+        assert balanced_accuracy_score(part.label_reentrance,part.decision)==pytest.approx(expected['balanced_accuracy'])
+    source='// vulnerable\nfunction withdraw(uint amount) public { balances[msg.sender] = amount; }'
+    normalized=normalize(source)
+    assert 'vulnerable' not in normalized and 'withdraw' not in normalized
+    assert 'balances' not in normalized and 'function' in normalized and 'sender' in normalized

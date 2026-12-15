@@ -1,5 +1,16 @@
 # Audit intelligent des Smart Contracts par ML et analyse statique
 
+## Effet des noms de variables
+
+Une expérience exploratoire retire les commentaires et remplace les noms de
+variables par des marqueurs tout en conservant leurs répétitions. Sur le test
+SCRUBD/CD déjà utilisé, la précision passe de 0,585 à **0,638** et le rappel de
+0,844 à **0,667**. Sur Fürst, les fausses alertes passent de 49 à **11 sur 60** ;
+sur RSD, la balanced accuracy reste **0,490**. Les résultats et le protocole
+sont dans `experiments/identifier_ablation_v3/`. Ces corpus avaient déjà été
+examinés : cette expérience sert au diagnostic et ne valide pas un nouveau
+détecteur.
+
 ## Résultat du transfert entre corpus
 
 Le modèle entraîné sur SCRUBD/CD a été appliqué sans changement de seuil aux

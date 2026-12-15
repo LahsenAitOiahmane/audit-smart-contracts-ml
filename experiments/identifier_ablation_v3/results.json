@@ -1,0 +1,50 @@
+{
+  "protocol_sha256": "0904b4182876b4f2292d7b2a393739e7e7534f4a7cd6194f2e08ac4c55406e62",
+  "roles_sha256": "975ae6f44d980531fe3e4353052a98008cde46749f33c7ded9b975116969543c",
+  "predictions_sha256": "969e774dda13cb13f271b6fad2c25325d0bb99cb81a6fdf470fb69909d72e129",
+  "threshold": 0.5,
+  "calibration_balanced_accuracy": 0.7477124183006536,
+  "calibration_f1": 0.6464646464646465,
+  "results": {
+    "fuerst": {
+      "n": 180,
+      "positives": 120,
+      "true_negative": 49,
+      "false_positive": 11,
+      "false_negative": 63,
+      "true_positive": 57,
+      "precision": 0.8382352941176471,
+      "recall": 0.475,
+      "f1": 0.6063829787234043,
+      "balanced_accuracy": 0.6458333333333333,
+      "matthews_corrcoef": 0.28358912905407196
+    },
+    "rsd": {
+      "n": 143,
+      "positives": 71,
+      "true_negative": 32,
+      "false_positive": 40,
+      "false_negative": 33,
+      "true_positive": 38,
+      "precision": 0.48717948717948717,
+      "recall": 0.5352112676056338,
+      "f1": 0.5100671140939598,
+      "balanced_accuracy": 0.4898278560250391,
+      "matthews_corrcoef": -0.020428380434529856
+    },
+    "scrubd_test": {
+      "n": 147,
+      "positives": 45,
+      "true_negative": 85,
+      "false_positive": 17,
+      "false_negative": 15,
+      "true_positive": 30,
+      "precision": 0.6382978723404256,
+      "recall": 0.6666666666666666,
+      "f1": 0.6521739130434783,
+      "balanced_accuracy": 0.75,
+      "matthews_corrcoef": 0.4941142946426594
+    }
+  },
+  "interpretation": "exploratory ablation: all three test cohorts and prior unmasked results were already seen; no promotion from this experiment"
+}
