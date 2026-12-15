@@ -1,0 +1,11 @@
+{
+  "version": "call_graph_gate_sd_v1",
+  "status": "frozen before scoring the SCRUBD/SD cohort with call_graph_v1 and exposure gates",
+  "model_sha256": "1747bd6c8766a82ac61860c77dc1de8e0ed40882db3aac4d86a1318191b55385",
+  "cohort_sha256": "fc9430a8c890e616f185d886017ad5521b6ee4092dc9839ca8a19442665fce3f",
+  "source_revision": "9dba1928d4aea9a5d27014e5f31a8ed0b703f711",
+  "cohort": "234 labeled SCRUBD/SD synthetic functions in 16 source files; zero exact source and function SHA256 overlap with SCRUBD/CD",
+  "prediction": "unchanged call_graph_v1 model and threshold 0.45, applied to the labeled function; gate_v2 keeps positives only with within-two-hop call-graph exposure; gate_v3 additionally recognizes typed member calls and ERC721 callback APIs",
+  "metrics": "confusion, precision, recall, F1, balanced accuracy, Matthews correlation, and paired changes in false alerts and true positives versus the original model and gate_v2",
+  "limitations": "Gate_v3 was designed after inspecting SCRUBD/CD test errors; SCRUBD/SD is separate from that model training and gate design but was available earlier in this project. The synthetic distribution and only 16 source-file clusters limit transfer claims."
+}
