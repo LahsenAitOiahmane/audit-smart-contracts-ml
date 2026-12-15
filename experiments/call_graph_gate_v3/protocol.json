@@ -1,0 +1,9 @@
+{
+  "version": "call_graph_gate_v3",
+  "status": "post-hoc diagnostic; seven SCRUBD positives inspected before this rule was written",
+  "input_model": "unchanged call_graph_v1/model.joblib and threshold 0.45",
+  "rule": "retain a positive prediction when gate_v2 exposure exists or a source file declares a contract/interface typed variable used in a member call or the function invokes an ERC721 safe-mint/transfer callback API",
+  "cohorts": "same 147 SCRUBD test functions, 180 Fuerst sources, and 143 RSD sources",
+  "metrics": "confusion, precision, recall, F1, balanced accuracy, false alerts removed and positives lost relative to call_graph_v1",
+  "interpretation": "designed after inspecting seven false negatives from gate_v2; exploratory, subject to file-wide declaration false matches, and not independent validation"
+}
