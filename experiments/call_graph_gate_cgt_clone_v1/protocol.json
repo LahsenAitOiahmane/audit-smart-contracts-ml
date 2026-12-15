@@ -1,0 +1,12 @@
+{
+  "version": "call_graph_gate_cgt_clone_v1",
+  "status": "post-hoc cohort audit; exclusion and deduplication rules frozen before clone search and rescoring",
+  "predictions_sha256": "d62966bd90d77d42f42af29b1c5fcd8c877cf9a31cba53a3c411e0de9d082d53",
+  "manifest_sha256": "20db8a4ed0ec44a3f4fc5bedd4c66da021ffca70e3e466ebafac70fcb59a129b",
+  "roles_sha256": "975ae6f44d980531fe3e4353052a98008cde46749f33c7ded9b975116969543c",
+  "cohort": "all 88 _cgt sources retained in the aggregated benchmark; 66 reentrant and 22 safe before clone filtering",
+  "training_overlap_rule": "exclude an evaluation source if any named function has verified token 8-shingle Jaccard >=0.90 to a labeled SCRUBD/CD train or calibration function; MinHash LSH candidate threshold 0.80, 128 permutations, seed 42",
+  "evaluation_dedup_rule": "cluster evaluation sources by verified token 8-shingle Jaccard >=0.90 on whole source after removing comments; exclude every mixed-label component; among remaining same-label components keep the lexicographically first contract_id",
+  "metrics": "confusion, precision, recall, F1, balanced accuracy, Matthews correlation for original model, gate_v2 and gate_v3 on retained sources; report all exclusion counts and class counts",
+  "limitations": "The gate design and aggregated benchmark were already inspected. LSH can miss near-clone candidates; token similarity is not semantic equivalence. Remaining sources may share templates or provenance, and a source-level label may not identify the vulnerable function."
+}
