@@ -1,0 +1,16 @@
+{
+  "protocol_sha256": "d4d0f82b006fb138534181838349925085ac423404353226b3e04ebc9194cba6",
+  "labels_sha256": "42c3b98ccd77f51dbb561ab7178425ea69e10abbfe10a8dad3133bbb018e0073",
+  "all_positive_labels": 46,
+  "tool_flagged_negative_labels": 21166,
+  "selected": 24,
+  "selected_positives": 12,
+  "selected_negatives": 12,
+  "exclusion_counts": {
+    "exact_prior_source": 33,
+    "duplicate_source": 1
+  },
+  "manifest_sha256": "092507761357210f52a998e30a4a7ec338ce9e717198a427d5f6a53c959d3666",
+  "exclusions_sha256": "929d32c5f154b597cc3fa1ef64f4b3db16351720d225ccd6c97c3fea01d7bf95",
+  "limitations": "Labels were manually reviewed at tool-flagged locations, not exhaustively audited whole contracts. SCRUBD authors report some negative labels share vulnerable functions with positives; this protocol excludes detected clones but cannot prove all labels correct. Cohort selection follows previous experiments, so this is a prospective stress test rather than a pristine blind study."
+}
