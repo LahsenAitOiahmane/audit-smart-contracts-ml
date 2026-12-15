@@ -1,0 +1,11 @@
+{
+  "version": "call_graph_gate_aggregated_v1",
+  "status": "frozen before scoring the Foscari aggregated sources with call_graph_v1 and exposure gates",
+  "model_sha256": "1747bd6c8766a82ac61860c77dc1de8e0ed40882db3aac4d86a1318191b55385",
+  "manifest_sha256": "20db8a4ed0ec44a3f4fc5bedd4c66da021ffca70e3e466ebafac70fcb59a129b",
+  "source_revision": "d7c9496121931cff7c55b2047d18fb048fefe2cb",
+  "eligibility": "start from 432 labeled .sol sources; exclude every exact source SHA256 found in SCRUBD/CD, SCRUBD/SD or the prior Fuerst/RSD source cohort; retain one source per remaining SHA256 after verifying duplicate labels agree; do not require a compiled artifact because this is source-level scoring",
+  "prediction": "unchanged call_graph_v1 model and threshold 0.45; max named-function score per source; gate_v2 keeps positives only if any function has within-two-hop call-graph exposure; gate_v3 additionally recognizes typed member calls and ERC721 callback APIs",
+  "metrics": "confusion, precision, recall, F1, balanced accuracy, Matthews correlation, paired false-alert removals and true-positive losses, overall and counts by source origin",
+  "limitations": "The aggregated corpus was previously inventoried and used elsewhere in this project; this is not a pristine blind study. Labels are source-level, near-clone overlap was not excluded, and some source files contain multiple contracts. No threshold or rule tuning on these scores."
+}
