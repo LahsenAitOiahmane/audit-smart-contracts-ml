@@ -1,5 +1,16 @@
 # Audit intelligent des Smart Contracts par ML et analyse statique
 
+## Appels entre fonctions
+
+Le candidat suivant ajoute aux caractéristiques existantes les appels à une
+fonction du même contrat, les créations de contrats et les écritures qui suivent
+un appel à une fonction risquée. Sur le test SCRUBD/CD, il atteint balanced
+accuracy **0,715** ; sur Fürst **0,575** ; sur RSD **0,534**. Les **39 fausses
+alertes sur 60 sources sûres** de Fürst et **58 sur 72** de RSD empêchent sa
+promotion. Son protocole, modèle et prédictions sont dans
+`experiments/call_graph_v1/`. Ce graphe local reste approximatif : il ne prouve
+pas qu'un chemin d'exécution soit réellement exploitable.
+
 ## Contrôle du modèle structurel
 
 Le modèle limité à onze caractéristiques de fonction obtient balanced accuracy

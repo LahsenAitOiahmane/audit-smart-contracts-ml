@@ -1,0 +1,50 @@
+{
+  "protocol_sha256": "cd825b01100338799698b8590560abc6aecc66b049f457e91b7fb8a1e6a663ed",
+  "predictions_sha256": "d7da9f4b268f8b56ea866baaff429502ef4e5fb6489e386e4593258805e58a33",
+  "threshold": 0.45,
+  "calibration_balanced_accuracy": 0.7493464052287582,
+  "calibration_f1": 0.6434782608695652,
+  "results": {
+    "fuerst": {
+      "n": 180,
+      "positives": 120,
+      "true_negative": 21,
+      "false_positive": 39,
+      "false_negative": 24,
+      "true_positive": 96,
+      "precision": 0.7111111111111111,
+      "recall": 0.8,
+      "f1": 0.7529411764705882,
+      "balanced_accuracy": 0.575,
+      "matthews_corrcoef": 0.1632993161855452
+    },
+    "rsd": {
+      "n": 143,
+      "positives": 71,
+      "true_negative": 14,
+      "false_positive": 58,
+      "false_negative": 9,
+      "true_positive": 62,
+      "precision": 0.5166666666666667,
+      "recall": 0.8732394366197183,
+      "f1": 0.6492146596858639,
+      "balanced_accuracy": 0.5338419405320813,
+      "matthews_corrcoef": 0.09211410466553668
+    },
+    "scrubd_test": {
+      "n": 147,
+      "positives": 45,
+      "true_negative": 71,
+      "false_positive": 31,
+      "false_negative": 12,
+      "true_positive": 33,
+      "precision": 0.515625,
+      "recall": 0.7333333333333333,
+      "f1": 0.6055045871559633,
+      "balanced_accuracy": 0.7147058823529411,
+      "matthews_corrcoef": 0.3991638918342875
+    }
+  },
+  "limitations": "Local call graph is a source-level approximation: it does not prove runtime reachability, resolved dynamic dispatch or actual exploitability.",
+  "promotion": "diagnostic only; external corpora were previously inspected and no blind confirmation is claimed"
+}

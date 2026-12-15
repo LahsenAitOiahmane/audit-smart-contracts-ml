@@ -436,3 +436,27 @@ def test_structural_model_diagnostic_replays():
         assert balanced_accuracy_score(part.label_reentrance,part.decision)==pytest.approx(expected['balanced_accuracy'])
         assert recall_score(part.label_reentrance,part.decision)==pytest.approx(expected['recall'])
     assert report['results']['fuerst']['false_negative']==80
+
+
+def test_local_call_graph_follows_risky_helper_and_replays_benchmark():
+    import json
+    from pathlib import Path
+    from sklearn.metrics import balanced_accuracy_score
+    from scripts_b.call_graph_features import feature_rows
+    from scripts_b.protocols import fingerprint
+    source=(b'contract Example { mapping(address => uint) balances; '
+            b'function helper() internal { msg.sender.call(""); } '
+            b'function withdraw() public { helper(); balances[msg.sender] = 0; } }')
+    rows={fn.name:vector for fn,vector in feature_rows(source)}
+    assert rows['withdraw'][13]>=1  # local helper call
+    assert rows['withdraw'][14]>=1  # helper contains an external call
+    assert rows['withdraw'][17]>=1  # assignment follows the helper call
+    folder=Path(__file__).resolve().parents[1]/'experiments/call_graph_v1'
+    report=json.loads((folder/'results.json').read_text(encoding='utf-8'))
+    assert report['protocol_sha256']==fingerprint(folder/'protocol.json')
+    assert report['predictions_sha256']==fingerprint(folder/'predictions.csv')
+    pred=read_contract_csv(folder/'predictions.csv')
+    for dataset,part in pred.groupby('dataset'):
+        expected=report['results'][dataset]
+        assert len(part)==expected['n']
+        assert balanced_accuracy_score(part.label_reentrance,part.decision)==pytest.approx(expected['balanced_accuracy'])
