@@ -32,6 +32,23 @@ généralisation aux contrats réels. Protocole et prédictions :
 `experiments/call_graph_gate_sd_v1/`. Reproduction :
 `python scripts/51_validate_exposure_sd.py`.
 
+Sur les sources réelles du benchmark agrégé Ca’ Foscari, **426 sources** restent
+après exclusion de 4 sources identiques au corpus CD et de 2 doublons. Le modèle
+initial prédit presque tout positif (**116 TP, 309 FP, 0 FN, 1 TN**). Le filtre
+v2 donne **114 TP, 66 FP, 2 FN, 244 TN** (balanced accuracy **0,885**) ; le
+filtre v3 est moins bon ici (**114 TP, 82 FP, 2 FN, 228 TN**, balanced accuracy
+**0,859**). Le résultat agrégé dépend fortement de la provenance : le groupe
+`other` contient 285 sources sûres et seulement 5 réentrantes ; le filtre v2 y
+laisse 47 fausses alertes et manque 1 des 5 positives. Sur le sous-groupe
+`_cgt` (66 positives, 22 sûres), il donne **65 TP, 16 FP, 1 FN, 6 TN**
+(balanced accuracy **0,629**) ; v3 donne **65 TP, 21 FP, 1 FN, 1 TN**
+(**0,515**). Les groupes `_hg` et `_rs` ne changent pas et comptent chacun
+seulement 1 et 2 sources sûres. Ce corpus avait déjà été inventorié dans le
+projet, ses labels portent sur la source entière et les clones proches ne sont
+pas exclus : le score agrégé ne justifie pas une promotion du filtre.
+Protocole et prédictions : `experiments/call_graph_gate_aggregated_v1/`.
+Reproduction : `python scripts/52_validate_exposure_aggregated.py`.
+
 ## Appels entre fonctions
 
 Le candidat suivant ajoute aux caractéristiques existantes les appels à une
