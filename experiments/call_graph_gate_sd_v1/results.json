@@ -1,0 +1,54 @@
+{
+  "protocol_sha256": "6ac7eb2fc2ec7a4a7250c2c15b9910c57528daf1e8e32b61fb7cd209eaff2cfb",
+  "model_sha256": "1747bd6c8766a82ac61860c77dc1de8e0ed40882db3aac4d86a1318191b55385",
+  "cohort_sha256": "fc9430a8c890e616f185d886017ad5521b6ee4092dc9839ca8a19442665fce3f",
+  "predictions_sha256": "8a87eaaf17b40a839ad6df3f236e485955922e0cef6550ea508a94c7780c375d",
+  "sources": 16,
+  "functions": 234,
+  "results": {
+    "original": {
+      "n": 234,
+      "positives": 148,
+      "true_negative": 28,
+      "false_positive": 58,
+      "false_negative": 27,
+      "true_positive": 121,
+      "precision": 0.6759776536312849,
+      "recall": 0.8175675675675675,
+      "f1": 0.7400611620795107,
+      "balanced_accuracy": 0.5715744814582024,
+      "matthews_corrcoef": 0.16276477758443836
+    },
+    "gate_v2": {
+      "n": 234,
+      "positives": 148,
+      "true_negative": 29,
+      "false_positive": 57,
+      "false_negative": 27,
+      "true_positive": 121,
+      "precision": 0.6797752808988764,
+      "recall": 0.8175675675675675,
+      "f1": 0.7423312883435583,
+      "balanced_accuracy": 0.5773884349465744,
+      "matthews_corrcoef": 0.1748969066002972,
+      "false_alerts_removed": 1,
+      "true_positives_lost": 0
+    },
+    "gate_v3": {
+      "n": 234,
+      "positives": 148,
+      "true_negative": 29,
+      "false_positive": 57,
+      "false_negative": 27,
+      "true_positive": 121,
+      "precision": 0.6797752808988764,
+      "recall": 0.8175675675675675,
+      "f1": 0.7423312883435583,
+      "balanced_accuracy": 0.5773884349465744,
+      "matthews_corrcoef": 0.1748969066002972,
+      "false_alerts_removed": 1,
+      "true_positives_lost": 0
+    }
+  },
+  "limitations": "Gate_v3 was designed after inspecting SCRUBD/CD test errors; SCRUBD/SD is separate from that model training and gate design but was available earlier in this project. The synthetic distribution and only 16 source-file clusters limit transfer claims."
+}

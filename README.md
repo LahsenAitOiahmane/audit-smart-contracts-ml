@@ -22,6 +22,16 @@ contrats différents du même fichier. Protocole et prédictions :
 `experiments/call_graph_gate_v3/`. Reproduction :
 `python scripts/50_extended_exposure_gate.py`.
 
+Un contrôle séparé sur **234 fonctions synthétiques SCRUBD/SD** (16 fichiers,
+aucun hash de source ou de fonction identique au corpus CD) ne confirme pas de
+gain utile : le modèle initial donne **121 TP, 58 FP, 27 FN, 28 TN** ; les
+filtres v2 et v3 donnent tous deux **121 TP, 57 FP, 27 FN, 29 TN**. Leur
+balanced accuracy passe seulement de **0,572 à 0,577**. Ces cas synthétiques
+étaient disponibles lors des travaux précédents et ne prouvent pas une
+généralisation aux contrats réels. Protocole et prédictions :
+`experiments/call_graph_gate_sd_v1/`. Reproduction :
+`python scripts/51_validate_exposure_sd.py`.
+
 ## Appels entre fonctions
 
 Le candidat suivant ajoute aux caractéristiques existantes les appels à une
