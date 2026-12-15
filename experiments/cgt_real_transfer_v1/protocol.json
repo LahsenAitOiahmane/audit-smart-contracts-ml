@@ -1,0 +1,13 @@
+{
+  "version": "cgt_real_transfer_v1",
+  "status": "cohort selection frozen before inventory and scoring; CGT counts inspected beforehand, predictions not inspected",
+  "source_repository": "https://github.com/gsalzer/cgt",
+  "source_revision": "f8cd72cf7fbbfebc809c454667eee271706a4b2b",
+  "labels_sha256": "3afd8095fc5e3d37129950ba9da74a3c376915d35bf51a284d251d1c060c8391",
+  "cohort": "SWC-107 source assessments from eThor and Zeus only; exclude any fp_sol with contradictory SWC-107 assessments across all CGT datasets; source-level label t=positive, f=safe",
+  "sampling": "within each dataset take all eligible unique positive sources, then the same number of eligible safe sources ordered by SHA256 of ASCII 'cgt-real-v1:' plus dataset plus ':' plus fp_sol; eThor before Zeus, one instance per source hash",
+  "eligibility": "existing pinned source/<fp_sol>.sol, at least one named function, and no exact raw source SHA256 overlap with SCRUBD/CD, SCRUBD/SD, prior Fuerst/RSD, Foscari aggregated, or selected InPlusLab candidates",
+  "clone_rule": "before scoring, exclude a source if any named function has verified token 8-shingle Jaccard >=0.90 with a SCRUBD/CD train/calibration function; cluster evaluation sources by whole-source Jaccard >=0.90 and discard mixed-label components, retain lexicographically first per same-label component",
+  "evaluation": "score unchanged call_graph_v1 model at source-max threshold 0.45 and unchanged gate_v2/v3; report confusion, precision, recall, F1, balanced accuracy and exclusions by source dataset; do not tune on these results",
+  "limitations": "CGT consolidates earlier manually classified benchmark sets, not a pristine prospective audit. Source-level labels may refer to one target contract within a multi-contract file; excluding conflicts does not resolve all such ambiguity. LSH clone retrieval can miss candidates."
+}
