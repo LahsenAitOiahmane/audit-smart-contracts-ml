@@ -1,0 +1,13 @@
+{
+  "version": "inplus_reentrancy_v1",
+  "status": "source-selection protocol frozen before fetching selected sources or scoring",
+  "source_repository": "https://github.com/InPlusLab/ReentrancyStudy-Data",
+  "source_revision": "e3e089c4d119ac4de1398345c525f06dc4f2ef96",
+  "labels_sha256": "42c3b98ccd77f51dbb561ab7178425ea69e10abbfe10a8dad3133bbb018e0073",
+  "positive_rule": "all true_positive=1 rows with downloadable full source and at least one named function",
+  "negative_rule": "true_positive=0 and at least one tool column equals 1; order candidates by SHA256 of ASCII 'inplus-v1:' plus lowercase address, then take the first N eligible where N is the positive count before near-clone filtering",
+  "source_rule": "fetch pinned deduplicated_smart_contracts/<address>.sol; exclude missing, empty, unparseable-with-no-named-functions, and exact source SHA256 overlap with SCRUBD/CD, SCRUBD/SD, prior Fuerst/RSD, or Foscari aggregated sources; never commit third-party source code",
+  "next_rule": "after inventory, exclude any source with a verified token 8-shingle Jaccard >=0.90 function match to SCRUBD/CD train/calibration; cluster near-duplicate source files by the same threshold and exclude mixed-label components; retain lexicographically first per same-label component; then choose equal positive/negative counts by the frozen negative rank",
+  "evaluation": "unchanged call_graph_v1 source-max model threshold 0.45 and frozen gate_v2/gate_v3 rules; report complete inventory and exclusion counts, confusion and balanced accuracy without retuning",
+  "limitations": "Labels were manually reviewed at tool-flagged locations, not exhaustively audited whole contracts. SCRUBD authors report some negative labels share vulnerable functions with positives; this protocol excludes detected clones but cannot prove all labels correct. Cohort selection follows previous experiments, so this is a prospective stress test rather than a pristine blind study."
+}
