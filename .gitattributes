@@ -32,3 +32,5 @@ experiments/identifier_ablation_v3/*.json text eol=lf
 experiments/identifier_ablation_v3/*.csv text eol=lf
 experiments/structure_diagnostic_v1/*.json text eol=lf
 experiments/structure_diagnostic_v1/*.csv text eol=lf
+experiments/call_graph_v1/*.json text eol=lf
+experiments/call_graph_v1/*.csv text eol=lf

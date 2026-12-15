@@ -1,0 +1,11 @@
+{
+  "version": "call_graph_v1",
+  "status": "frozen before fitting or scoring",
+  "roles_sha256": "975ae6f44d980531fe3e4353052a98008cde46749f33c7ded9b975116969543c",
+  "features": "11 existing lexical features plus local call graph and contract creation indicators: direct new, typed callback, local helper calls, helper external call, helper creation, external call transitively reachable within two helper edges, assignment after risky helper, guard marker in caller",
+  "fit": "SCRUBD/CD train 445 functions; balanced logistic regression C=1 on StandardScaler features",
+  "selection": "threshold 0.10..0.90 step 0.05 chosen on SCRUBD/CD calibration 147 by balanced accuracy, tie F1 then distance to 0.5; refit on train plus calibration",
+  "evaluation": "147 SCRUBD/CD test functions and previously inspected 180 Fuerst and 143 RSD source files, max function score per source",
+  "promotion": "diagnostic only; external corpora were previously inspected and no blind confirmation is claimed",
+  "limitations": "Local call graph is a source-level approximation: it does not prove runtime reachability, resolved dynamic dispatch or actual exploitability."
+}
