@@ -49,6 +49,22 @@ pas exclus : le score agrégé ne justifie pas une promotion du filtre.
 Protocole et prédictions : `experiments/call_graph_gate_aggregated_v1/`.
 Reproduction : `python scripts/52_validate_exposure_aggregated.py`.
 
+Un contrôle des clones sur le sous-groupe réel `_cgt` a retiré les sources
+proches de fonctions ayant servi à entraîner le modèle et regroupé les sources
+quasi identiques entre elles (Jaccard sur 8-grammes de tokens ≥ 0,90). Parmi
+les 88 sources initiales, **5** ressemblent à une fonction d'entraînement,
+**2** appartiennent à un groupe de sources très proches avec labels opposés,
+et **76** restent après toutes les exclusions et la déduplication (55 positives,
+21 sûres). Sur ces 76, le filtre v2 donne **54 TP, 15 FP, 1 FN, 6 TN**,
+balanced accuracy **0,634** ; v3 donne **54 TP, 20 FP, 1 FN, 1 TN**, balanced
+accuracy **0,515**. L'intervalle bootstrap par classe à 95 % pour le gain
+apparié de v2 sur le modèle initial est **[0,039 ; 0,238]**, sous l'hypothèse
+que les sources restantes sont indépendantes. Cette hypothèse, les labels
+portant sur la source entière et l'inspection préalable du corpus empêchent
+encore de revendiquer un détecteur fiable sur des contrats inconnus. Audit et
+prédictions : `experiments/call_graph_gate_cgt_clone_v1/`. Reproduction :
+`python scripts/53_audit_cgt_clones.py` puis `python scripts/54_cgt_bootstrap.py`.
+
 ## Appels entre fonctions
 
 Le candidat suivant ajoute aux caractéristiques existantes les appels à une

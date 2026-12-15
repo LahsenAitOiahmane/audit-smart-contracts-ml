@@ -1,0 +1,46 @@
+{
+  "input_predictions_sha256": "98871273f7c1dad8667d0fea6c8a7a2951e3eecc49ec83170c2a990a665a5c87",
+  "method": "10,000 paired bootstrap resamples within each label, seed 42; treats retained sources as independent",
+  "n_positive": 55,
+  "n_safe": 21,
+  "balanced_accuracy": {
+    "original": {
+      "estimate": 0.5,
+      "bootstrap_95": [
+        0.5,
+        0.5
+      ]
+    },
+    "gate_v2": {
+      "estimate": 0.6337662337662338,
+      "bootstrap_95": [
+        0.5385281385281385,
+        0.7380952380952381
+      ]
+    },
+    "gate_v3": {
+      "estimate": 0.5147186147186147,
+      "bootstrap_95": [
+        0.4727272727272727,
+        0.5714285714285714
+      ]
+    }
+  },
+  "paired_difference": {
+    "gate_v2": {
+      "estimate": 0.13376623376623376,
+      "bootstrap_95": [
+        0.03852813852813852,
+        0.23809523809523814
+      ]
+    },
+    "gate_v3": {
+      "estimate": 0.014718614718614687,
+      "bootstrap_95": [
+        -0.027272727272727282,
+        0.0714285714285714
+      ]
+    }
+  },
+  "limitation": "Post-hoc interval; near-duplicate filtering does not prove independence or correct source-level labels."
+}

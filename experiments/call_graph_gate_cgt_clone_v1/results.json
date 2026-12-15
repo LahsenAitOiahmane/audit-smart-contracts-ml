@@ -1,0 +1,55 @@
+{
+  "protocol_sha256": "3dded1963c932f0e32470f0e69a8dca01e965e1b75837b5259d0291967289665",
+  "input_predictions_sha256": "d62966bd90d77d42f42af29b1c5fcd8c877cf9a31cba53a3c411e0de9d082d53",
+  "clone_audit_sha256": "fe8b47d3b59735d8bf22bb8d419d23478081925e4fe38b7cc80a615b5a3e540b",
+  "predictions_sha256": "98871273f7c1dad8667d0fea6c8a7a2951e3eecc49ec83170c2a990a665a5c87",
+  "initial_sources": 88,
+  "training_functions_indexed": 592,
+  "near_training_sources": 5,
+  "mixed_label_component_sources": 2,
+  "duplicate_component_sources": 6,
+  "retained_sources": 76,
+  "retained_positives": 55,
+  "results": {
+    "original": {
+      "n": 76,
+      "positives": 55,
+      "true_negative": 0,
+      "false_positive": 21,
+      "false_negative": 0,
+      "true_positive": 55,
+      "precision": 0.7236842105263158,
+      "recall": 1.0,
+      "f1": 0.8396946564885496,
+      "balanced_accuracy": 0.5,
+      "matthews_corrcoef": 0.0
+    },
+    "gate_v2": {
+      "n": 76,
+      "positives": 55,
+      "true_negative": 6,
+      "false_positive": 15,
+      "false_negative": 1,
+      "true_positive": 54,
+      "precision": 0.782608695652174,
+      "recall": 0.9818181818181818,
+      "f1": 0.8709677419354839,
+      "balanced_accuracy": 0.6337662337662338,
+      "matthews_corrcoef": 0.41370800273499947
+    },
+    "gate_v3": {
+      "n": 76,
+      "positives": 55,
+      "true_negative": 1,
+      "false_positive": 20,
+      "false_negative": 1,
+      "true_positive": 54,
+      "precision": 0.7297297297297297,
+      "recall": 0.9818181818181818,
+      "f1": 0.8372093023255814,
+      "balanced_accuracy": 0.5147186147186147,
+      "matthews_corrcoef": 0.08223507015019056
+    }
+  },
+  "limitations": "The gate design and aggregated benchmark were already inspected. LSH can miss near-clone candidates; token similarity is not semantic equivalence. Remaining sources may share templates or provenance, and a source-level label may not identify the vulnerable function."
+}
