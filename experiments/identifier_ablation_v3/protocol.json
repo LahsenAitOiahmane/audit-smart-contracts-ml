@@ -1,0 +1,11 @@
+{
+  "version": "identifier_ablation_v3",
+  "status": "frozen before v3 fitting or scoring",
+  "source_revision": "9dba1928d4aea9a5d27014e5f31a8ed0b703f711",
+  "roles_sha256": "975ae6f44d980531fe3e4353052a98008cde46749f33c7ded9b975116969543c",
+  "representation": "strip Solidity comments; replace user-defined identifier spellings by per-function placeholders preserving repetitions; replace numeric constants by NUM; retain Solidity keywords, types, and call/guard API names",
+  "model": "character TF-IDF 3-5 grams, min_df=2, max_features=20000, sublinear_tf=True; balanced logistic regression C=1",
+  "selection": "train on 445 SCRUBD/CD train functions; choose threshold 0.10..0.90 step 0.05 on 147 calibration functions by balanced accuracy, tie F1 then distance to 0.5; refit on train plus calibration",
+  "evaluation": "frozen 147-function CD test, then 180 Fuerst and 143 RSD sources with maximum function score; report confusion, precision, recall, F1, balanced accuracy, MCC",
+  "interpretation": "exploratory ablation: all three test cohorts and prior unmasked results were already seen; no promotion from this experiment"
+}
