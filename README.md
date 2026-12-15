@@ -1,5 +1,13 @@
 # Audit intelligent des Smart Contracts par ML et analyse statique
 
+## Contrôle du modèle structurel
+
+Le modèle limité à onze caractéristiques de fonction obtient balanced accuracy
+**0,665** sur RSD, **0,500** sur Fürst et **0,617** sur le test SCRUBD/CD. Il
+manque 80 des 120 cas positifs de Fürst. Les prédictions du contrôle sont dans
+`experiments/structure_diagnostic_v1/`. Ces caractéristiques ne suivent pas
+encore les appels entre fonctions ou les appels indirects de constructeur.
+
 ## Effet des noms de variables
 
 Une expérience exploratoire retire les commentaires et remplace les noms de

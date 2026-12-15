@@ -418,3 +418,21 @@ def test_identifier_ablation_replays_and_removes_names():
     normalized=normalize(source)
     assert 'vulnerable' not in normalized and 'withdraw' not in normalized
     assert 'balances' not in normalized and 'function' in normalized and 'sender' in normalized
+
+
+def test_structural_model_diagnostic_replays():
+    import json
+    from pathlib import Path
+    from sklearn.metrics import balanced_accuracy_score, recall_score
+    from scripts_b.protocols import fingerprint
+    folder=Path(__file__).resolve().parents[1]/'experiments/structure_diagnostic_v1'
+    report=json.loads((folder/'results.json').read_text(encoding='utf-8'))
+    assert report['protocol_sha256']==fingerprint(folder/'protocol.json')
+    assert report['predictions_sha256']==fingerprint(folder/'predictions.csv')
+    pred=read_contract_csv(folder/'predictions.csv')
+    for dataset,part in pred.groupby('dataset'):
+        expected=report['results'][dataset]
+        assert len(part)==expected['n']
+        assert balanced_accuracy_score(part.label_reentrance,part.decision)==pytest.approx(expected['balanced_accuracy'])
+        assert recall_score(part.label_reentrance,part.decision)==pytest.approx(expected['recall'])
+    assert report['results']['fuerst']['false_negative']==80

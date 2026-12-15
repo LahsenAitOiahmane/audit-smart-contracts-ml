@@ -67,3 +67,4 @@ experiments/**/*.keras
 !experiments/scrubd_functions_v1/model.joblib
 !experiments/scrubd_real_v2/model.joblib
 !experiments/identifier_ablation_v3/model.joblib
+!experiments/structure_diagnostic_v1/model.joblib
