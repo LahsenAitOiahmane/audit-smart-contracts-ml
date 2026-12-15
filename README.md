@@ -1,5 +1,15 @@
 # Audit intelligent des Smart Contracts par ML et analyse statique
 
+## Vérification préalable d'une interaction externe
+
+Un contrôle exploratoire retire le signal du modèle avec graphe d'appels si
+aucune interaction externe n'est repérée. Il supprime **10 fausses alertes sur
+Fürst** et **5 sur RSD** sans y perdre de cas positifs. Sur SCRUBD/CD, il
+supprime 5 fausses alertes mais perd aussi **7 vrais positifs** : des appels de
+haut niveau, appels hérités ou callbacks échappent au graphe local. Le filtre
+n'est donc pas ajouté à la démo. Les prédictions sont dans
+`experiments/call_graph_gate_v2/`.
+
 ## Appels entre fonctions
 
 Le candidat suivant ajoute aux caractéristiques existantes les appels à une

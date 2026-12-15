@@ -460,3 +460,25 @@ def test_local_call_graph_follows_risky_helper_and_replays_benchmark():
         expected=report['results'][dataset]
         assert len(part)==expected['n']
         assert balanced_accuracy_score(part.label_reentrance,part.decision)==pytest.approx(expected['balanced_accuracy'])
+
+
+def test_external_exposure_gate_replays_and_records_lost_cases():
+    import json
+    from pathlib import Path
+    from sklearn.metrics import balanced_accuracy_score
+    from scripts_b.protocols import fingerprint
+    root=Path(__file__).resolve().parents[1]
+    folder=root/'experiments/call_graph_gate_v2'
+    report=json.loads((folder/'results.json').read_text(encoding='utf-8'))
+    assert report['protocol_sha256']==fingerprint(folder/'protocol.json')
+    assert report['predictions_sha256']==fingerprint(folder/'predictions.csv')
+    assert report['original_predictions_sha256']==fingerprint(root/'experiments/call_graph_v1/predictions.csv')
+    pred=read_contract_csv(folder/'predictions.csv')
+    assert (pred.decision<=pred.original_decision).all()
+    for dataset,part in pred.groupby('dataset'):
+        expected=report['results'][dataset]
+        assert len(part)==expected['n']
+        assert balanced_accuracy_score(part.label_reentrance,part.decision)==pytest.approx(expected['balanced_accuracy'])
+        removed=part[(part.original_decision==1)&(part.decision==0)]
+        assert int((removed.label_reentrance==0).sum())==expected['false_alerts_removed']
+        assert int((removed.label_reentrance==1).sum())==expected['true_positives_lost']
