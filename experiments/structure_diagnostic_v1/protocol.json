@@ -1,0 +1,11 @@
+{
+  "version": "structure_diagnostic_v1",
+  "status": "diagnostic only; specification frozen before this run",
+  "roles_sha256": "975ae6f44d980531fe3e4353052a98008cde46749f33c7ded9b975116969543c",
+  "model": "11 function-isolated lexical structure features, StandardScaler, balanced logistic regression C=1",
+  "threshold": 0.4,
+  "threshold_source": "fixed by SCRUBD/CD calibration in scrubd_real_v2; no external tuning",
+  "fit": "SCRUBD/CD train plus calibration roles only",
+  "evaluation": "147 SCRUBD/CD test functions, 180 definite-label Fuerst sources, 143 Foscari RSD sources; source signal is max function probability",
+  "interpretation": "all cohorts have been inspected in prior experiments; this control cannot establish independent generalization"
+}
