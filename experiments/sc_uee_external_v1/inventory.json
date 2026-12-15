@@ -1,0 +1,16 @@
+{
+  "source_repository": "1052445594/SC_UEE",
+  "source_revision": "fdacebe44c27ac35d018fbe681053b0bbd79b4ac",
+  "zip_sha256": "7931f0cccf02ef56b7bea88a8579d1f6d14c39b9d38144a04f53742aba6adeff",
+  "total_re_files": 97,
+  "retained": 10,
+  "retained_positive": 2,
+  "excluded": 87,
+  "exclusions_by_reason": {
+    "near_scrubd_training_function_clone": 64,
+    "exact_scrubd_source_overlap": 23
+  },
+  "cohort_sha256": "ac7a36ca93896039df291c883868f41b5f2c4dd8ca336ffe25aa80de909f1411",
+  "exclusions_sha256": "b09bca075a8a03a8296847967c3c7f4fbad857bef7c4cc4b0b4c9b59c9f50517",
+  "note": "Inventory only; no model score or decision was computed."
+}

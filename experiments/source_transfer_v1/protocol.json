@@ -1,0 +1,15 @@
+{
+  "version": "source_transfer_v1",
+  "status": "frozen before scoring the SCRUBD real-world model on Foscari RSD or Fuerst",
+  "model_sha256": "b3b0ff4457b3311f145abcf601d26777a9bb4beddc39e643a2f8d872c6132aff",
+  "model_threshold": 0.4,
+  "model_training": "SCRUBD-CD train plus calibration only; 592 labeled functions, clone-disjoint from its 147-function internal test",
+  "fuerst_revision": "8986c168c2d79060a8bd1bb095d4e302543fbf61",
+  "foscari_revision": "d7c9496121931cff7c55b2047d18fb048fefe2cb",
+  "cohort_sha256": "ddd9ecf226dbb4d9387583e8d1b6d9d09da26ffd4e66401eeeb19da22206fe47",
+  "cohorts": "180 definite-label Fuerst sources and 143 Foscari RSD sources, with zero exact-source or verified >=0.9 function near-clone overlap against SCRUBD training",
+  "aggregation": "For a source file with multiple named functions, contract signal is max function probability >= the frozen 0.4 threshold. No threshold or aggregation tuning on these corpora.",
+  "baselines": "prior frozen lexical mapping rule on the same sources and all-positive prediction",
+  "metrics": "confusion counts, precision, recall, F1, balanced accuracy, Matthews correlation, separate by corpus; 1000-replicate F1 bootstrap by version-independent scenario template for Fuerst and by RSD family for Foscari",
+  "limitations": "Both corpora were inspected during earlier project work, so this is a cross-corpus stress test of a newly trained model, not a pristine blind benchmark. Labels are at source-file level while the model was trained at function level."
+}

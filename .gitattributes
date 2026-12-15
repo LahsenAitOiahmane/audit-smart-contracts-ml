@@ -24,3 +24,7 @@ experiments/scrubd_functions_v1/*.json text eol=lf
 experiments/scrubd_functions_v1/*.csv text eol=lf
 experiments/scrubd_real_v2/*.json text eol=lf
 experiments/scrubd_real_v2/*.csv text eol=lf
+experiments/sc_uee_external_v1/*.json text eol=lf
+experiments/sc_uee_external_v1/*.csv text eol=lf
+experiments/source_transfer_v1/*.json text eol=lf
+experiments/source_transfer_v1/*.csv text eol=lf
