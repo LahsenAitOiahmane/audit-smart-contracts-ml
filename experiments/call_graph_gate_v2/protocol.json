@@ -1,0 +1,9 @@
+{
+  "version": "call_graph_gate_v2",
+  "status": "post-hoc diagnostic; frozen before gated scoring",
+  "input_model": "unchanged call_graph_v1/model.joblib and threshold 0.45",
+  "rule": "keep a positive model decision only if the labeled function, or at least one function in a source-level cohort, has a direct call, contract creation, typed callback, or a local helper reaching one within two helper edges",
+  "cohorts": "same 147 SCRUBD test functions, 180 Fuerst sources, and 143 RSD sources",
+  "metrics": "confusion, precision, recall, F1, balanced accuracy, false alerts removed and positives lost relative to call_graph_v1",
+  "interpretation": "designed after inspecting false positives; exploratory and not independent validation"
+}
