@@ -1,0 +1,20 @@
+{
+  "version": "mixed_source_v1",
+  "status": "source selection, split and estimator frozen before fitting or external scoring; external labels have been inspected in earlier work",
+  "foscari_revision": "d7c9496121931cff7c55b2047d18fb048fefe2cb",
+  "cgt_revision": "f8cd72cf7fbbfebc809c454667eee271706a4b2b",
+  "foscari_manifest_sha256": "20db8a4ed0ec44a3f4fc5bedd4c66da021ffca70e3e466ebafac70fcb59a129b",
+  "cgt_labels_sha256": "3afd8095fc5e3d37129950ba9da74a3c376915d35bf51a284d251d1c060c8391",
+  "cgt_test_sha256": "77a2fe827bb51359748d8317f0fb9afb71bdaf55b39733b0e6235de3267d0f49",
+  "other_test_sha256": "ddd9ecf226dbb4d9387583e8d1b6d9d09da26ffd4e66401eeeb19da22206fe47",
+  "gate_fuerst_rsd_sha256": "7c3969c64b0011345b296b910ff5a39e4b0034a771610b25159ddb7f55e9c9b1",
+  "gate_cgt_sha256": "dd5aa1bacac772b92184fc44549abcfc4bb7dff3271daf33aa80fa55a32ef299",
+  "development": "all 432 Foscari aggregated labeled sources plus CGT CodeSmells and Doublade SWC-107 sources with globally consistent source-level labels; include only existing sources with at least one named function, no dataset identifier as a model feature",
+  "exclusions": "remove exact-source conflicting labels and duplicate source hashes; remove development sources with verified whole-source token 8-shingle Jaccard >=0.90 to any CGT eThor/Zeus, Fuerst or RSD evaluation source using MinHash128 LSH candidate threshold 0.80 seed 42; cluster remaining development near clones at >=0.90, discard mixed-label components and keep lexicographically first source per same-label component",
+  "split": "after clone collapse, StratifiedKFold 5 folds shuffle seed 42 on labels; fold 0 calibration, folds 1-4 training; no refit after threshold selection",
+  "features": "unchanged 11 source_structure lexical counts, no origin or ID fields",
+  "fit": "StandardScaler plus LogisticRegression C=1 class_weight=balanced max_iter=2000 random_state=42",
+  "threshold": "0.10..0.90 step 0.05 selected on calibration by balanced accuracy, tie F1 then distance to 0.5",
+  "evaluation": "fixed CGT eThor/Zeus 68 sources, Fuerst 180 and RSD 143; compare source model to frozen gate_v2 on identical IDs, report AUC, confusion and provenance counts; do not adjust threshold",
+  "limitations": "Foscari aggregated and CGT source labels may target different contracts within a file; the corpora have been inspected, clone retrieval is approximate, and good internal calibration cannot establish external reliability. No deployment from this experiment."
+}
