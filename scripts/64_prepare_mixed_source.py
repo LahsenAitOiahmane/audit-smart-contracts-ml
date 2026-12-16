@@ -148,9 +148,12 @@ def main():
                            'clone_component': find(item['id'])} for item in retained])
     if frame.empty or frame.label_reentrance.nunique() != 2 or frame.label_reentrance.value_counts().min() < 5:
         raise ValueError('Insufficient two-class development cohort')
+    strata = frame.origin.astype(str) + ':' + frame.label_reentrance.astype(str)
+    if strata.value_counts().min() < 5:
+        raise ValueError('Insufficient provenance/label stratum')
     split = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
     # StratifiedKFold returns (train, test); fold 0 is the calibration holdout.
-    training, calibration = next(iter(split.split(frame, frame.label_reentrance)))
+    training, calibration = next(iter(split.split(frame, strata)))
     frame['role'] = 'train'
     frame.loc[calibration, 'role'] = 'calibration'
     frame.to_csv(OUT / 'roles.csv', index=False, lineterminator='\n')

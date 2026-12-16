@@ -1,6 +1,6 @@
 {
   "version": "mixed_source_v1",
-  "status": "source selection, split and estimator frozen before fitting or external scoring; external labels have been inspected in earlier work",
+  "status": "split amended after inspecting unscored role counts to include each provenance/label stratum; amended protocol frozen before fitting or external scoring; external labels were inspected in earlier work",
   "foscari_revision": "d7c9496121931cff7c55b2047d18fb048fefe2cb",
   "cgt_revision": "f8cd72cf7fbbfebc809c454667eee271706a4b2b",
   "foscari_manifest_sha256": "20db8a4ed0ec44a3f4fc5bedd4c66da021ffca70e3e466ebafac70fcb59a129b",
@@ -11,7 +11,7 @@
   "gate_cgt_sha256": "dd5aa1bacac772b92184fc44549abcfc4bb7dff3271daf33aa80fa55a32ef299",
   "development": "all 432 Foscari aggregated labeled sources plus CGT CodeSmells and Doublade SWC-107 sources with globally consistent source-level labels; include only existing sources with at least one named function, no dataset identifier as a model feature",
   "exclusions": "remove exact-source conflicting labels and duplicate source hashes; remove development sources with verified whole-source token 8-shingle Jaccard >=0.90 to any CGT eThor/Zeus, Fuerst or RSD evaluation source using MinHash128 LSH candidate threshold 0.80 seed 42; cluster remaining development near clones at >=0.90, discard mixed-label components and keep lexicographically first source per same-label component",
-  "split": "after clone collapse, StratifiedKFold 5 folds shuffle seed 42 on labels; fold 0 calibration, folds 1-4 training; no refit after threshold selection",
+  "split": "after clone collapse, StratifiedKFold 5 folds shuffle seed 42 on origin plus label strata, each with at least five rows; fold 0 calibration, folds 1-4 training; no refit after threshold selection",
   "features": "unchanged 11 source_structure lexical counts, no origin or ID fields",
   "fit": "StandardScaler plus LogisticRegression C=1 class_weight=balanced max_iter=2000 random_state=42",
   "threshold": "0.10..0.90 step 0.05 selected on calibration by balanced accuracy, tie F1 then distance to 0.5",
