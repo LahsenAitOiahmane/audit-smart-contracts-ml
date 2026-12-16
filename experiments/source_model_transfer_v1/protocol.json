@@ -1,0 +1,14 @@
+{
+  "version": "source_model_transfer_v1",
+  "status": "frozen before scoring the existing foscari_source_v1 model on CGT and Fuerst",
+  "model_sha256": "3a14f7096d5cef55ce851e62c92af0d69e7271857f70b36bc7a5fecccbc1fd68",
+  "model_roles_sha256": "a52d2a09533c49fecfc9222b73e5c821e1fa0089cb568e4da081adfd003f5ae4",
+  "cgt_manifest_sha256": "77a2fe827bb51359748d8317f0fb9afb71bdaf55b39733b0e6235de3267d0f49",
+  "external_cohort_sha256": "ddd9ecf226dbb4d9387583e8d1b6d9d09da26ffd4e66401eeeb19da22206fe47",
+  "foscari_revision": "d7c9496121931cff7c55b2047d18fb048fefe2cb",
+  "cgt_revision": "f8cd72cf7fbbfebc809c454667eee271706a4b2b",
+  "model": "unchanged StandardScaler plus balanced logistic regression on 11 whole-source lexical features, threshold 0.57 selected on Foscari aggregated calibration; no refit",
+  "clone_policy": "index every Foscari aggregated source used for train, selection or calibration; exclude CGT candidates with verified token 8-shingle Jaccard >=0.90 using MinHash LSH candidates threshold 0.80, 128 permutations seed 42; keep all Fuerst/RSD rows from their frozen source cohort",
+  "evaluation": "score clone-filtered CGT eThor/Zeus and frozen 180 Fuerst plus 143 RSD source cohorts; compare to existing gate_v2 decisions on identical IDs; report confusion, AUC and exclusions without threshold tuning",
+  "limitations": "Foscari source training labels are strongly confounded by benchmark origin; RSD was already scored by this model and other cohorts have been inspected. This is a transfer diagnostic, not blind model promotion."
+}
