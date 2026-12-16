@@ -1,0 +1,40 @@
+{
+  "predictions_sha256": "f15c558a313afd869a2778f82878575c4d328f188f48c3afa6610210944137ce",
+  "selected_threshold": 0.3,
+  "cohorts": {
+    "cgt_real": {
+      "n": 68,
+      "roc_auc": 0.51743679163034,
+      "score_min": 0.3979496658,
+      "score_median": 0.46717068549999996,
+      "score_max": 0.9859393835,
+      "positive_decisions": 68
+    },
+    "fuerst": {
+      "n": 180,
+      "roc_auc": 0.6107638888888889,
+      "score_min": 0.1164060831,
+      "score_median": 0.4122816026,
+      "score_max": 0.9964382648,
+      "positive_decisions": 151
+    },
+    "rsd": {
+      "n": 143,
+      "roc_auc": 0.6435837245696402,
+      "score_min": 0.0452821925,
+      "score_median": 0.4195053279,
+      "score_max": 0.9822277427,
+      "positive_decisions": 120
+    },
+    "scrubd_test": {
+      "n": 147,
+      "roc_auc": 0.8103485838779957,
+      "score_min": 0.0008703524,
+      "score_median": 0.3282690644,
+      "score_max": 0.9826814532,
+      "positive_decisions": 74
+    }
+  },
+  "cgt_score_named_function_correlation": 0.19678223992702182,
+  "interpretation": "CGT near-chance score ranking and 68/68 positive decisions indicate that the function-calibrated source maximum is not a useful discriminator there; correlation is descriptive, not causation."
+}

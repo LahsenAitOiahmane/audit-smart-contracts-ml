@@ -89,6 +89,19 @@ aussi dans 2 vrais positifs. Exiger une exposition dans la même fonction que
 le score maximal fait perdre 20 vrais positifs. Aucune de ces règles issues du
 test n'est intégrée au détecteur.
 
+Un candidat ML figé avant son entraînement ajoute **11 caractéristiques** sur
+les formes d'appel et l'ordre lexical des écritures. Son seuil **0,30** est
+choisi sur la seule calibration SCRUBD/CD. Sur le test SCRUBD/CD, sa balanced
+accuracy est **0,698** contre **0,715** pour le modèle précédent ; sur Fürst,
+**0,642** contre **0,575** ; sur RSD, **0,534** dans les deux cas. Sur CGT,
+les deux modèles classent les **68 sources positives** ; l'AUC du nouveau
+modèle y est **0,517**, proche du hasard. Le gain Fürst ne se généralise donc
+pas. Changer seulement le seuil ne résoudrait pas le mauvais classement des
+scores CGT. Ce candidat reste expérimental et n'est pas intégré à la démo.
+Protocole, modèle et prédictions : `experiments/interaction_model_v1/`.
+Reproduction : `python scripts/61_train_interaction_model.py`, puis
+`python scripts/62_interaction_score_diagnostic.py`.
+
 Le [corpus InPlusLab](https://github.com/InPlusLab/ReentrancyStudy-Data) a aussi
 été examiné avant scoring : parmi 46 sources positives, 33 sont identiques à
 des sources déjà utilisées et une autre est un doublon. Il ne reste que 12

@@ -25,3 +25,30 @@ def test_send_and_value_call_have_distinct_write_order_features():
     assert refund[0] == refund[7] == refund[8] == 0
     assert withdraw[0] == withdraw[5] == withdraw[7] == withdraw[8] == 1
     assert withdraw[3] == withdraw[9] == 0
+
+
+def test_interaction_model_evidence_replays_committed_confusion():
+    import json
+    from pathlib import Path
+
+    import joblib
+    import pandas as pd
+
+    from scripts_b.protocols import fingerprint
+
+    out = Path(__file__).resolve().parents[1] / 'experiments/interaction_model_v1'
+    report = json.loads((out / 'results.json').read_text(encoding='utf-8'))
+    predictions = pd.read_csv(out / 'predictions.csv', dtype={'id': str})
+    assert fingerprint(out / 'predictions.csv') == report['predictions_sha256']
+    assert fingerprint(out / 'model.joblib') == report['model_sha256']
+    artifact = joblib.load(out / 'model.joblib')
+    assert artifact['threshold'] == report['threshold']
+    assert len(artifact['extra_features']) == 19
+    assert not predictions.duplicated(['dataset', 'id']).any()
+    for dataset, group in predictions.groupby('dataset'):
+        for name, decision in [('candidate', group.decision),
+                               ('baseline', group.baseline_decision)]:
+            metrics = report['results'][dataset][name]
+            assert metrics['n'] == len(group)
+            assert metrics['true_positive'] == int(((group.label_reentrance == 1) & (decision == 1)).sum())
+            assert metrics['false_positive'] == int(((group.label_reentrance == 0) & (decision == 1)).sum())

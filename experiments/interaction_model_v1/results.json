@@ -1,0 +1,124 @@
+{
+  "protocol_sha256": "ff948734ae2b5509e2e9dfaf572d97d1c8446dd68dd94d082d856cc46a2f1acf",
+  "predictions_sha256": "f15c558a313afd869a2778f82878575c4d328f188f48c3afa6610210944137ce",
+  "model_sha256": "376a51ede6611e5a04906b4634e0f55a3f0d886ea51b7d35460060808956078b",
+  "threshold": 0.3,
+  "calibration_balanced_accuracy": 0.7470588235294118,
+  "calibration_f1": 0.639344262295082,
+  "results": {
+    "cgt_real": {
+      "candidate": {
+        "n": 68,
+        "positives": 31,
+        "true_negative": 0,
+        "false_positive": 37,
+        "false_negative": 0,
+        "true_positive": 31,
+        "precision": 0.45588235294117646,
+        "recall": 1.0,
+        "f1": 0.6262626262626263,
+        "balanced_accuracy": 0.5,
+        "matthews_corrcoef": 0.0
+      },
+      "baseline": {
+        "n": 68,
+        "positives": 31,
+        "true_negative": 0,
+        "false_positive": 37,
+        "false_negative": 0,
+        "true_positive": 31,
+        "precision": 0.45588235294117646,
+        "recall": 1.0,
+        "f1": 0.6262626262626263,
+        "balanced_accuracy": 0.5,
+        "matthews_corrcoef": 0.0
+      }
+    },
+    "fuerst": {
+      "candidate": {
+        "n": 180,
+        "positives": 120,
+        "true_negative": 21,
+        "false_positive": 39,
+        "false_negative": 8,
+        "true_positive": 112,
+        "precision": 0.7417218543046358,
+        "recall": 0.9333333333333333,
+        "f1": 0.8265682656826568,
+        "balanced_accuracy": 0.6416666666666666,
+        "matthews_corrcoef": 0.363309242720418
+      },
+      "baseline": {
+        "n": 180,
+        "positives": 120,
+        "true_negative": 21,
+        "false_positive": 39,
+        "false_negative": 24,
+        "true_positive": 96,
+        "precision": 0.7111111111111111,
+        "recall": 0.8,
+        "f1": 0.7529411764705882,
+        "balanced_accuracy": 0.575,
+        "matthews_corrcoef": 0.1632993161855452
+      }
+    },
+    "rsd": {
+      "candidate": {
+        "n": 143,
+        "positives": 71,
+        "true_negative": 14,
+        "false_positive": 58,
+        "false_negative": 9,
+        "true_positive": 62,
+        "precision": 0.5166666666666667,
+        "recall": 0.8732394366197183,
+        "f1": 0.6492146596858639,
+        "balanced_accuracy": 0.5338419405320813,
+        "matthews_corrcoef": 0.09211410466553668
+      },
+      "baseline": {
+        "n": 143,
+        "positives": 71,
+        "true_negative": 14,
+        "false_positive": 58,
+        "false_negative": 9,
+        "true_positive": 62,
+        "precision": 0.5166666666666667,
+        "recall": 0.8732394366197183,
+        "f1": 0.6492146596858639,
+        "balanced_accuracy": 0.5338419405320813,
+        "matthews_corrcoef": 0.09211410466553668
+      }
+    },
+    "scrubd_test": {
+      "candidate": {
+        "n": 147,
+        "positives": 45,
+        "true_negative": 63,
+        "false_positive": 39,
+        "false_negative": 10,
+        "true_positive": 35,
+        "precision": 0.47297297297297297,
+        "recall": 0.7777777777777778,
+        "f1": 0.5882352941176471,
+        "balanced_accuracy": 0.6977124183006536,
+        "matthews_corrcoef": 0.3644961930101285
+      },
+      "baseline": {
+        "n": 147,
+        "positives": 45,
+        "true_negative": 71,
+        "false_positive": 31,
+        "false_negative": 12,
+        "true_positive": 33,
+        "precision": 0.515625,
+        "recall": 0.7333333333333333,
+        "f1": 0.6055045871559633,
+        "balanced_accuracy": 0.7147058823529411,
+        "matthews_corrcoef": 0.3991638918342875
+      }
+    }
+  },
+  "promotion": "diagnostic only, because the feature design was informed by CGT test errors and all listed evaluation corpora have been inspected; no deployment on these results",
+  "limitations": "Regex features approximate interactions and write order; assignments can be local rather than state writes, inherited state may be missed, high-level call detection is heuristic, and source-level labels may identify only one contract among several."
+}
