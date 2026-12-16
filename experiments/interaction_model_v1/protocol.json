@@ -1,0 +1,15 @@
+{
+  "version": "interaction_model_v1",
+  "status": "feature set and training procedure frozen before fitting or scoring",
+  "roles_sha256": "975ae6f44d980531fe3e4353052a98008cde46749f33c7ded9b975116969543c",
+  "old_predictions_sha256": "d7da9f4b268f8b56ea866baaff429502ef4e5fb6489e386e4593258805e58a33",
+  "cgt_predictions_sha256": "dd5aa1bacac772b92184fc44549abcfc4bb7dff3271daf33aa80fa55a32ef299",
+  "cgt_clean_manifest_sha256": "77a2fe827bb51359748d8317f0fb9afb71bdaf55b39733b0e6235de3267d0f49",
+  "external_cohort_sha256": "ddd9ecf226dbb4d9387583e8d1b6d9d09da26ffd4e66401eeeb19da22206fe47",
+  "training": "445 SCRUBD/CD train functions for calibration selection, 147 disjoint calibration functions for threshold selection; final fit on train plus calibration; balanced logistic regression C=1, StandardScaler, random_state=42, max_iter=2000",
+  "features": "all 19 call_graph_v1 features plus 11 fixed lexical features: direct call, delegatecall, staticcall, send, transfer, call-with-value, send/transfer before any assignment, other low-level call before any assignment, mapping write after other low-level call, send/transfer-only function, and high-level-only exposure heuristic",
+  "threshold": "0.10..0.90 in steps of 0.05, selected on calibration by balanced accuracy, tie F1 then distance to 0.5; source-level aggregation is max named-function probability",
+  "evaluation": "SCRUBD/CD test 147 functions, 180 Fuerst sources, 143 RSD sources, and 68 clone-filtered CGT eThor/Zeus sources; compare raw model decisions to frozen call_graph_v1 on the same IDs; no evaluation cohort is used in fitting or threshold selection",
+  "promotion": "diagnostic only, because the feature design was informed by CGT test errors and all listed evaluation corpora have been inspected; no deployment on these results",
+  "limitations": "Regex features approximate interactions and write order; assignments can be local rather than state writes, inherited state may be missed, high-level call detection is heuristic, and source-level labels may identify only one contract among several."
+}
