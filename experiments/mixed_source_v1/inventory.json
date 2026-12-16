@@ -1,0 +1,39 @@
+{
+  "protocol_sha256": "ef4661f8e114ec1f4d14ce35727ba7fe9da1bc8e6849856f346b20522f337146",
+  "evaluation_sources_indexed": 391,
+  "candidates": 989,
+  "retained": 779,
+  "retained_positives": 109,
+  "audit_counts": {
+    "retained": 779,
+    "duplicate_near_clone": 174,
+    "conflicting_near_clone_labels": 13,
+    "conflicting_exact_labels": 8,
+    "duplicate_source": 8,
+    "near_evaluation": 6,
+    "no_named_functions": 1
+  },
+  "roles": {
+    "calibration": {
+      "n": 156,
+      "positives": 22,
+      "origins": {
+        "cgt_CodeSmells": 91,
+        "foscari": 52,
+        "cgt_Doublade": 13
+      }
+    },
+    "train": {
+      "n": 623,
+      "positives": 87,
+      "origins": {
+        "cgt_CodeSmells": 362,
+        "foscari": 207,
+        "cgt_Doublade": 54
+      }
+    }
+  },
+  "roles_sha256": "4d1340e32282fb642cf19e0cc3427edc387e53301e280f14d728f7b2214efe7c",
+  "audit_sha256": "f1e86e50e43701e0b20659bc002dafc77e0ea9871eac1dcb7d86c0255e30b55f",
+  "limitations": "Foscari aggregated and CGT source labels may target different contracts within a file; the corpora have been inspected, clone retrieval is approximate, and good internal calibration cannot establish external reliability. No deployment from this experiment."
+}
