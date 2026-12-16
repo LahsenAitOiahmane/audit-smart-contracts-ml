@@ -1,0 +1,9 @@
+{
+  "version": "cgt_error_analysis_v1",
+  "status": "post-hoc diagnostic designed after observing 20 CGT false alerts; exploratory only",
+  "input_predictions_sha256": "dd5aa1bacac772b92184fc44549abcfc4bb7dff3271daf33aa80fa55a32ef299",
+  "model_sha256": "1747bd6c8766a82ac61860c77dc1de8e0ed40882db3aac4d86a1318191b55385",
+  "analysis": "for every source, record the highest-scoring function, its lexical call/creation/guard features, whether it is exposure-gated, and whether any function simultaneously has model probability >=0.45 and within-two-hop exposure",
+  "exploratory_rule": "positive only if a single named function has both model score >=0.45 and gate_v2 exposure; compare this to frozen source-max model and source-any exposure gate without fitting or changing threshold",
+  "limitations": "Function-level labels are unavailable in CGT; guard markers are lexical hints, not proof of protection. Both the error categories and aligned rule were devised after viewing this test cohort, so improvement here cannot validate generalization."
+}
