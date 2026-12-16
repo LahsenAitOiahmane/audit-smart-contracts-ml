@@ -47,6 +47,10 @@ def main():
         if abs(float(scores[top]) - row.score) > 1e-8:
             raise ValueError(f'Score replay differs: {row.fp_sol}')
         exposed = vectors[:, 16] > 0
+        low_level_calls = int(vectors[:, 1].sum())
+        send_transfer_calls = int(vectors[:, 4].sum())
+        only_send_transfer = int(low_level_calls > 0 and low_level_calls == send_transfer_calls
+                                 and vectors[:, 11].sum() == 0 and vectors[:, 12].sum() == 0)
         aligned = int(np.any((scores >= bundle['threshold']) & exposed))
         if int(np.any(exposed)) != row.gate_v2_exposed:
             raise ValueError(f'Exposure replay differs: {row.fp_sol}')
@@ -57,6 +61,10 @@ def main():
                      'aligned_decision': aligned,
                      'named_functions': len(functions),
                      'exposed_functions': int(exposed.sum()),
+                     'source_only_send_transfer': only_send_transfer,
+                     'source_send_transfer_calls': send_transfer_calls,
+                     'source_value_calls': int(vectors[:, 2].sum()),
+                     'source_delegatecalls': int(vectors[:, 3].sum()),
                      'positive_scoring_functions': int(np.sum(scores >= bundle['threshold'])),
                      'top_contract': fn.contract, 'top_function': fn.name,
                      'top_score': float(scores[top]),
@@ -82,7 +90,13 @@ def main():
                                                   (group.top_guard_marker == 1)).sum()),
             'false_alerts_top_mapping_write_after_call': int(((group.label_reentrance == 0) &
                                                                (group.gate_v2_decision == 1) &
-                                                               (group.top_mapping_writes_after_call > 0)).sum())}
+                                                               (group.top_mapping_writes_after_call > 0)).sum()),
+            'false_alerts_only_send_transfer': int(((group.label_reentrance == 0) &
+                                                    (group.gate_v2_decision == 1) &
+                                                    (group.source_only_send_transfer == 1)).sum()),
+            'true_positives_only_send_transfer': int(((group.label_reentrance == 1) &
+                                                      (group.gate_v2_decision == 1) &
+                                                      (group.source_only_send_transfer == 1)).sum())}
     report = {'protocol_sha256': fingerprint(OUT / 'protocol.json'),
               'input_predictions_sha256': fingerprint(PREDICTIONS),
               'diagnostic_sha256': fingerprint(OUT / 'diagnostic.csv'),

@@ -82,6 +82,13 @@ prospectif aveugle. Protocole, exclusions et prédictions :
 `python scripts/56_prepare_cgt_real.py`, `python scripts/57_audit_cgt_real_clones.py`,
 `python scripts/58_score_cgt_real.py`, puis `python scripts/59_cgt_real_bootstrap.py`.
 
+L'analyse des **20 fausses alertes CGT** est dans
+`docs/diagnostic_fausses_alertes_cgt.md` : 15 sources ne présentent que des
+interactions `send`/`transfer` parmi les appels reconnus, mais ce motif existe
+aussi dans 2 vrais positifs. Exiger une exposition dans la même fonction que
+le score maximal fait perdre 20 vrais positifs. Aucune de ces règles issues du
+test n'est intégrée au détecteur.
+
 Le [corpus InPlusLab](https://github.com/InPlusLab/ReentrancyStudy-Data) a aussi
 été examiné avant scoring : parmi 46 sources positives, 33 sont identiques à
 des sources déjà utilisées et une autre est un doublon. Il ne reste que 12

@@ -1,0 +1,107 @@
+{
+  "protocol_sha256": "8393cee91d82565b367b9ef135111af8156c05af914dc547f0459bb492c7b7b6",
+  "input_predictions_sha256": "dd5aa1bacac772b92184fc44549abcfc4bb7dff3271daf33aa80fa55a32ef299",
+  "diagnostic_sha256": "95d9d34c0ed0c83bd35dba7f573cd6d5f4894b807dc20714cabfd6f5e7f58f4f",
+  "summary": {
+    "all": {
+      "gate_v2": {
+        "n": 68,
+        "positives": 31,
+        "true_negative": 17,
+        "false_positive": 20,
+        "false_negative": 0,
+        "true_positive": 31,
+        "precision": 0.6078431372549019,
+        "recall": 1.0,
+        "f1": 0.7560975609756098,
+        "balanced_accuracy": 0.7297297297297297,
+        "matthews_corrcoef": 0.5284688063445934
+      },
+      "aligned": {
+        "n": 68,
+        "positives": 31,
+        "true_negative": 26,
+        "false_positive": 11,
+        "false_negative": 20,
+        "true_positive": 11,
+        "precision": 0.5,
+        "recall": 0.3548387096774194,
+        "f1": 0.41509433962264153,
+        "balanced_accuracy": 0.5287707061900611,
+        "matthews_corrcoef": 0.061259291600534074
+      },
+      "false_alerts_top_unexposed": 11,
+      "false_alerts_top_guard_marker": 0,
+      "false_alerts_top_mapping_write_after_call": 1,
+      "false_alerts_only_send_transfer": 15,
+      "true_positives_only_send_transfer": 2
+    },
+    "Zeus": {
+      "gate_v2": {
+        "n": 23,
+        "positives": 11,
+        "true_negative": 7,
+        "false_positive": 5,
+        "false_negative": 0,
+        "true_positive": 11,
+        "precision": 0.6875,
+        "recall": 1.0,
+        "f1": 0.8148148148148148,
+        "balanced_accuracy": 0.7916666666666667,
+        "matthews_corrcoef": 0.6332785063987777
+      },
+      "aligned": {
+        "n": 23,
+        "positives": 11,
+        "true_negative": 11,
+        "false_positive": 1,
+        "false_negative": 7,
+        "true_positive": 4,
+        "precision": 0.8,
+        "recall": 0.36363636363636365,
+        "f1": 0.5,
+        "balanced_accuracy": 0.6401515151515151,
+        "matthews_corrcoef": 0.3394638275806278
+      },
+      "false_alerts_top_unexposed": 4,
+      "false_alerts_top_guard_marker": 0,
+      "false_alerts_top_mapping_write_after_call": 0,
+      "false_alerts_only_send_transfer": 4,
+      "true_positives_only_send_transfer": 0
+    },
+    "eThor": {
+      "gate_v2": {
+        "n": 45,
+        "positives": 20,
+        "true_negative": 10,
+        "false_positive": 15,
+        "false_negative": 0,
+        "true_positive": 20,
+        "precision": 0.5714285714285714,
+        "recall": 1.0,
+        "f1": 0.7272727272727273,
+        "balanced_accuracy": 0.7,
+        "matthews_corrcoef": 0.47809144373375745
+      },
+      "aligned": {
+        "n": 45,
+        "positives": 20,
+        "true_negative": 15,
+        "false_positive": 10,
+        "false_negative": 13,
+        "true_positive": 7,
+        "precision": 0.4117647058823529,
+        "recall": 0.35,
+        "f1": 0.3783783783783784,
+        "balanced_accuracy": 0.475,
+        "matthews_corrcoef": -0.05124500385567424
+      },
+      "false_alerts_top_unexposed": 7,
+      "false_alerts_top_guard_marker": 0,
+      "false_alerts_top_mapping_write_after_call": 1,
+      "false_alerts_only_send_transfer": 11,
+      "true_positives_only_send_transfer": 2
+    }
+  },
+  "limitations": "Function-level labels are unavailable in CGT; guard markers are lexical hints, not proof of protection. Both the error categories and aligned rule were devised after viewing this test cohort, so improvement here cannot validate generalization."
+}
