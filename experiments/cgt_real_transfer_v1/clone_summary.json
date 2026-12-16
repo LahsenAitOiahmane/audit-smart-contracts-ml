@@ -1,0 +1,22 @@
+{
+  "protocol_sha256": "16faf5ae06b0a65ba6ff12e98ca17514dc99691d76fdd9a2510f943a908461bd",
+  "initial_sources": 74,
+  "training_functions_indexed": 592,
+  "near_training_sources": 0,
+  "mixed_label_component_sources": 0,
+  "duplicate_component_sources": 6,
+  "retained_sources": 68,
+  "by_dataset": {
+    "Zeus": {
+      "n": 23,
+      "positives": 11
+    },
+    "eThor": {
+      "n": 45,
+      "positives": 20
+    }
+  },
+  "clone_audit_sha256": "b9627e8c5861faf337f0ecb7279df2f89f990596c1c8ed0d37d0249c13ba6855",
+  "clean_manifest_sha256": "77a2fe827bb51359748d8317f0fb9afb71bdaf55b39733b0e6235de3267d0f49",
+  "limitations": "CGT consolidates earlier manually classified benchmark sets, not a pristine prospective audit. Source-level labels may refer to one target contract within a multi-contract file; excluding conflicts does not resolve all such ambiguity. LSH clone retrieval can miss candidates."
+}
