@@ -102,6 +102,19 @@ Protocole, modèle et prédictions : `experiments/interaction_model_v1/`.
 Reproduction : `python scripts/61_train_interaction_model.py`, puis
 `python scripts/62_interaction_score_diagnostic.py`.
 
+Un modèle déjà entraîné sur des **labels au niveau source** existait dans
+`experiments/foscari_source_v1/`. Sans réentraînement ni changement de son seuil
+0,57, il a été évalué sur les autres corpus. Un clone proche de ses données de
+développement est exclu de CGT : sur les **67** sources restantes, il donne
+**23 TP, 3 FP, 7 FN, 34 TN**, balanced accuracy **0,843** et AUC **0,904**.
+Sur Fürst, il donne **50 TP, 0 FP, 70 FN, 60 TN** : il manque plus de la moitié
+des vulnérables malgré une AUC **0,934**. Sur RSD, il donne **14 TP, 18 FP,
+57 FN, 54 TN**, balanced accuracy **0,474** et AUC **0,485**. La calibration
+ne transfère pas entre les trois corpus ; ajuster le seuil sur leurs labels
+ferait fuiter les jeux de test. Ce modèle reste hors de la démo. Protocole,
+audit des clones et prédictions : `experiments/source_model_transfer_v1/`.
+Reproduction : `python scripts/63_transfer_source_model.py`.
+
 Le [corpus InPlusLab](https://github.com/InPlusLab/ReentrancyStudy-Data) a aussi
 été examiné avant scoring : parmi 46 sources positives, 33 sont identiques à
 des sources déjà utilisées et une autre est un doublon. Il ne reste que 12

@@ -1,0 +1,97 @@
+{
+  "protocol_sha256": "c322efeed10c068af422ac2fc0f1c957e9ac26d9b6fe4eebb57808aa779e8c83",
+  "cgt_clone_audit_sha256": "43756120d58d1fdc994c333604458caf68b925ae2a872b8cf1c6549a927285c2",
+  "cgt_near_development_excluded": 1,
+  "cgt_retained": 67,
+  "predictions_sha256": "6f2234c301befbbee8c65627e77fde45e53d9a4c2a3eddcd37270a4f03ce8b7b",
+  "results": {
+    "cgt_real": {
+      "source_model": {
+        "n": 67,
+        "positives": 30,
+        "true_negative": 34,
+        "false_positive": 3,
+        "false_negative": 7,
+        "true_positive": 23,
+        "precision": 0.8846153846153846,
+        "recall": 0.7666666666666667,
+        "f1": 0.8214285714285714,
+        "balanced_accuracy": 0.8427927927927928,
+        "matthews_corrcoef": 0.6995915658014711
+      },
+      "source_model_auc": 0.9036036036036036,
+      "gate_v2": {
+        "n": 67,
+        "positives": 30,
+        "true_negative": 17,
+        "false_positive": 20,
+        "false_negative": 0,
+        "true_positive": 30,
+        "precision": 0.6,
+        "recall": 1.0,
+        "f1": 0.75,
+        "balanced_accuracy": 0.7297297297297297,
+        "matthews_corrcoef": 0.5250482603301106
+      }
+    },
+    "fuerst": {
+      "source_model": {
+        "n": 180,
+        "positives": 120,
+        "true_negative": 60,
+        "false_positive": 0,
+        "false_negative": 70,
+        "true_positive": 50,
+        "precision": 1.0,
+        "recall": 0.4166666666666667,
+        "f1": 0.5882352941176471,
+        "balanced_accuracy": 0.7083333333333334,
+        "matthews_corrcoef": 0.4385290096535146
+      },
+      "source_model_auc": 0.9343750000000001,
+      "gate_v2": {
+        "n": 180,
+        "positives": 120,
+        "true_negative": 31,
+        "false_positive": 29,
+        "false_negative": 24,
+        "true_positive": 96,
+        "precision": 0.768,
+        "recall": 0.8,
+        "f1": 0.7836734693877551,
+        "balanced_accuracy": 0.6583333333333334,
+        "matthews_corrcoef": 0.3240650888605279
+      }
+    },
+    "rsd": {
+      "source_model": {
+        "n": 143,
+        "positives": 71,
+        "true_negative": 54,
+        "false_positive": 18,
+        "false_negative": 57,
+        "true_positive": 14,
+        "precision": 0.4375,
+        "recall": 0.19718309859154928,
+        "f1": 0.27184466019417475,
+        "balanced_accuracy": 0.4735915492957746,
+        "matthews_corrcoef": -0.06336243562989967
+      },
+      "source_model_auc": 0.48542644757433495,
+      "gate_v2": {
+        "n": 143,
+        "positives": 71,
+        "true_negative": 19,
+        "false_positive": 53,
+        "false_negative": 9,
+        "true_positive": 62,
+        "precision": 0.5391304347826087,
+        "recall": 0.8732394366197183,
+        "f1": 0.6666666666666666,
+        "balanced_accuracy": 0.5685641627543035,
+        "matthews_corrcoef": 0.17278047338123237
+      }
+    }
+  },
+  "limitations": "Foscari source training labels are strongly confounded by benchmark origin; RSD was already scored by this model and other cohorts have been inspected. This is a transfer diagnostic, not blind model promotion."
+}
