@@ -131,6 +131,27 @@ Reproduction : `python scripts/64_prepare_mixed_source.py`,
 `python scripts/65_train_mixed_source.py`, puis
 `python scripts/66_origin_transfer_diagnostic.py`.
 
+L'analyse des erreurs de ce modèle montre que **80 des 90** positifs manqués
+sur Fürst n'ont aucun motif « appel puis écriture dans une même fonction »
+reconnu par ses caractéristiques. Les familles CREATE et DELEGATECALL
+représentent chacune 30 cas manqués. Sur RSD, **40 des 52** positifs manqués
+contiennent un marqueur de garde ; un tel mot ne suffit donc pas à les déclarer
+sûrs. Fürst contient **36 modèles de scénario**, chacun décliné en cinq
+versions, et RSD **16 familles de scénario** : les 180 et 143 lignes ne sont
+pas autant d'observations indépendantes. Diagnostic détaillé :
+`python scripts/67_mixed_source_error_analysis.py`.
+
+Un candidat exploratoire ajoute les huit caractéristiques de relations entre
+fonctions déjà présentes dans le projet, agrégées au niveau source, sur les
+mêmes rôles d'entraînement et de calibration. Son seuil **0,55** vient de la
+calibration seule. Sur CGT il donne **23 TP, 0 FP, 8 FN, 37 TN** ; sur Fürst
+**40 TP, 20 FP, 80 FN, 40 TN** ; sur RSD **30 TP, 24 FP, 41 FN, 48 TN**. Les
+balanced accuracies sont **0,871**, **0,500** et **0,545**. Les corpus externes
+avaient déjà été inspectés avant de choisir ces nouvelles caractéristiques ;
+ces chiffres sont exploratoires et le candidat n'est pas intégré à la démo.
+Protocole et prédictions : `experiments/source_interaction_v1/`.
+Reproduction : `python scripts/68_train_source_interaction.py`.
+
 Le [corpus InPlusLab](https://github.com/InPlusLab/ReentrancyStudy-Data) a aussi
 été examiné avant scoring : parmi 46 sources positives, 33 sont identiques à
 des sources déjà utilisées et une autre est un doublon. Il ne reste que 12

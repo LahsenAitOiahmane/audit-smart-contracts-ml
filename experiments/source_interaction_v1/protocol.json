@@ -1,0 +1,10 @@
+{
+  "version": "source_interaction_v1",
+  "status": "exploratory, designed after inspection of prior external errors; no blind external claim",
+  "development_roles": "../mixed_source_v1/roles.csv",
+  "features": "unchanged 11 source_structure counts plus sums of the eight existing call_graph_features extra counts over named functions; no identifier or dataset features",
+  "fit": "same frozen training/calibration roles and StandardScaler plus LogisticRegression C=1 class_weight=balanced max_iter=2000 random_state=42 as mixed_source_v1",
+  "threshold": "0.10..0.90 step 0.05 by calibration balanced accuracy, tie F1 then distance to 0.5; no refit",
+  "evaluation": "reuse the exact 68 CGT, 180 Fuerst and 143 RSD sources and labels only for exploratory comparison with mixed_source_v1 and gate_v2; no selection or tuning on their scores",
+  "limitations": "External corpora were inspected before feature design. Approximate source call graph misses constructors, modifiers and dynamic dispatch, and source-level labels can identify only one of several contracts in a file. This experiment cannot establish independent generalization."
+}

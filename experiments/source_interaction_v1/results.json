@@ -1,0 +1,139 @@
+{
+  "protocol_sha256": "873f69c5c05b18ccad68b342543ec6bca127030f1b81526dd88c4f77d6fd8a84",
+  "roles_sha256": "4d1340e32282fb642cf19e0cc3427edc387e53301e280f14d728f7b2214efe7c",
+  "prior_predictions_sha256": "e70b77c437e4854a9ef99b6127cf5ab208f6292e01307959f0abec45e2047559",
+  "predictions_sha256": "09a6ddc0dc60ceee5fb1f0227d640795a675cd4305c0cfa45c4d65992512b163",
+  "model_sha256": "dd973a51b2e6c6cd99b43f8e660035784c4683e4a7bdd809a08c8e81e9b833d3",
+  "threshold": 0.55,
+  "calibration_balanced_accuracy": 0.9362279511533242,
+  "calibration_f1": 0.7777777777777778,
+  "results": {
+    "cgt_real": {
+      "candidate": {
+        "n": 68,
+        "positives": 31,
+        "true_negative": 37,
+        "false_positive": 0,
+        "false_negative": 8,
+        "true_positive": 23,
+        "precision": 1.0,
+        "recall": 0.7419354838709677,
+        "f1": 0.8518518518518519,
+        "balanced_accuracy": 0.8709677419354839,
+        "matthews_corrcoef": 0.7810479129310229
+      },
+      "candidate_auc": 0.902353966870096,
+      "mixed_source_v1": {
+        "n": 68,
+        "positives": 31,
+        "true_negative": 37,
+        "false_positive": 0,
+        "false_negative": 11,
+        "true_positive": 20,
+        "precision": 1.0,
+        "recall": 0.6451612903225806,
+        "f1": 0.7843137254901961,
+        "balanced_accuracy": 0.8225806451612903,
+        "matthews_corrcoef": 0.7052033947429558
+      },
+      "gate_v2": {
+        "n": 68,
+        "positives": 31,
+        "true_negative": 17,
+        "false_positive": 20,
+        "false_negative": 0,
+        "true_positive": 31,
+        "precision": 0.6078431372549019,
+        "recall": 1.0,
+        "f1": 0.7560975609756098,
+        "balanced_accuracy": 0.7297297297297297,
+        "matthews_corrcoef": 0.5284688063445934
+      }
+    },
+    "fuerst": {
+      "candidate": {
+        "n": 180,
+        "positives": 120,
+        "true_negative": 40,
+        "false_positive": 20,
+        "false_negative": 80,
+        "true_positive": 40,
+        "precision": 0.6666666666666666,
+        "recall": 0.3333333333333333,
+        "f1": 0.4444444444444444,
+        "balanced_accuracy": 0.5,
+        "matthews_corrcoef": 0.0
+      },
+      "candidate_auc": 0.6697916666666667,
+      "mixed_source_v1": {
+        "n": 180,
+        "positives": 120,
+        "true_negative": 60,
+        "false_positive": 0,
+        "false_negative": 90,
+        "true_positive": 30,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "balanced_accuracy": 0.625,
+        "matthews_corrcoef": 0.3162277660168379
+      },
+      "gate_v2": {
+        "n": 180,
+        "positives": 120,
+        "true_negative": 31,
+        "false_positive": 29,
+        "false_negative": 24,
+        "true_positive": 96,
+        "precision": 0.768,
+        "recall": 0.8,
+        "f1": 0.7836734693877551,
+        "balanced_accuracy": 0.6583333333333334,
+        "matthews_corrcoef": 0.3240650888605279
+      }
+    },
+    "rsd": {
+      "candidate": {
+        "n": 143,
+        "positives": 71,
+        "true_negative": 48,
+        "false_positive": 24,
+        "false_negative": 41,
+        "true_positive": 30,
+        "precision": 0.5555555555555556,
+        "recall": 0.4225352112676056,
+        "f1": 0.48,
+        "balanced_accuracy": 0.5446009389671361,
+        "matthews_corrcoef": 0.09199782011072036
+      },
+      "candidate_auc": 0.5844092331768388,
+      "mixed_source_v1": {
+        "n": 143,
+        "positives": 71,
+        "true_negative": 61,
+        "false_positive": 11,
+        "false_negative": 52,
+        "true_positive": 19,
+        "precision": 0.6333333333333333,
+        "recall": 0.2676056338028169,
+        "f1": 0.37623762376237624,
+        "balanced_accuracy": 0.5574139280125195,
+        "matthews_corrcoef": 0.14100770025072884
+      },
+      "gate_v2": {
+        "n": 143,
+        "positives": 71,
+        "true_negative": 19,
+        "false_positive": 53,
+        "false_negative": 9,
+        "true_positive": 62,
+        "precision": 0.5391304347826087,
+        "recall": 0.8732394366197183,
+        "f1": 0.6666666666666666,
+        "balanced_accuracy": 0.5685641627543035,
+        "matthews_corrcoef": 0.17278047338123237
+      }
+    }
+  },
+  "limitations": "External corpora were inspected before feature design. Approximate source call graph misses constructors, modifiers and dynamic dispatch, and source-level labels can identify only one of several contracts in a file. This experiment cannot establish independent generalization."
+}

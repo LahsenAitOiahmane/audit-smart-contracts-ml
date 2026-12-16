@@ -1,0 +1,51 @@
+{
+  "predictions_sha256": "e70b77c437e4854a9ef99b6127cf5ab208f6292e01307959f0abec45e2047559",
+  "detail_sha256": "741fd39cdc2e113a7dd2fffb09418ef040e5c44e6b9b8058a8c8b01d708eb9fd",
+  "summary": {
+    "cgt_real": {
+      "positives": 31,
+      "missed": 11,
+      "missed_with_no_recognized_external_call": 0,
+      "missed_with_no_recognized_call_then_write": 10,
+      "missed_with_guard_marker": 0,
+      "missed_flagged_by_gate_v2": 11,
+      "missed_by_family": {
+        "eThor/Zeus": 11
+      }
+    },
+    "fuerst": {
+      "positives": 120,
+      "missed": 90,
+      "missed_with_no_recognized_external_call": 20,
+      "missed_with_no_recognized_call_then_write": 80,
+      "missed_with_guard_marker": 0,
+      "missed_flagged_by_gate_v2": 66,
+      "missed_by_family": {
+        "CreateBasedReentrancy": 30,
+        "DelegatedReentrancy": 30,
+        "SameFunctionReentrancy": 20,
+        "CrossFunctionReentrancy": 10
+      }
+    },
+    "rsd": {
+      "positives": 71,
+      "missed": 52,
+      "missed_with_no_recognized_external_call": 2,
+      "missed_with_no_recognized_call_then_write": 16,
+      "missed_with_guard_marker": 40,
+      "missed_flagged_by_gate_v2": 44,
+      "missed_by_family": {
+        "09": 17,
+        "03": 8,
+        "04": 8,
+        "01": 5,
+        "02": 4,
+        "14": 4,
+        "13": 3,
+        "00": 2,
+        "15": 1
+      }
+    }
+  },
+  "interpretation": "Exploratory post-hoc analysis of reused evaluation cohorts; families contain correlated variants and these labels must not tune the model."
+}

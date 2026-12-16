@@ -32,3 +32,31 @@ def test_mixed_source_roles_and_predictions_are_consistent():
             assert metrics['n'] == len(group)
             assert metrics['true_positive'] == int(((group.label_reentrance == 1) & (decision == 1)).sum())
             assert metrics['false_positive'] == int(((group.label_reentrance == 0) & (decision == 1)).sum())
+
+
+def test_error_analysis_and_interaction_candidate_match_frozen_predictions():
+    base = json.loads((OUT / 'results.json').read_text(encoding='utf-8'))
+    analysis = json.loads((OUT / 'error_analysis.json').read_text(encoding='utf-8'))
+    assert analysis['predictions_sha256'] == base['predictions_sha256']
+    assert analysis['detail_sha256'] == fingerprint(OUT / 'error_analysis.csv')
+    detail = pd.read_csv(OUT / 'error_analysis.csv', dtype={'id': str})
+    for dataset, group in detail.groupby('dataset'):
+        missed = group[(group.label_reentrance == 1) & (group.decision == 0)]
+        assert analysis['summary'][dataset]['missed'] == len(missed)
+
+    candidate = ROOT / 'experiments/source_interaction_v1'
+    result = json.loads((candidate / 'results.json').read_text(encoding='utf-8'))
+    assert result['roles_sha256'] == base['roles_sha256']
+    assert result['prior_predictions_sha256'] == base['predictions_sha256']
+    assert result['protocol_sha256'] == fingerprint(candidate / 'protocol.json')
+    assert result['model_sha256'] == fingerprint(candidate / 'model.joblib')
+    assert result['predictions_sha256'] == fingerprint(candidate / 'predictions.csv')
+    predictions = pd.read_csv(candidate / 'predictions.csv', dtype={'id': str})
+    assert not predictions.duplicated(['dataset', 'id']).any()
+    for dataset, group in predictions.groupby('dataset'):
+        metrics = result['results'][dataset]['candidate']
+        assert metrics['n'] == len(group)
+        for key, label, decision in [('true_positive', 1, 1), ('false_positive', 0, 1),
+                                     ('false_negative', 1, 0), ('true_negative', 0, 0)]:
+            assert metrics[key] == int(((group.label_reentrance == label) &
+                                        (group.interaction_decision == decision)).sum())
