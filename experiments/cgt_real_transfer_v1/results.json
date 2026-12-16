@@ -1,0 +1,144 @@
+{
+  "protocol_sha256": "16faf5ae06b0a65ba6ff12e98ca17514dc99691d76fdd9a2510f943a908461bd",
+  "clean_manifest_sha256": "77a2fe827bb51359748d8317f0fb9afb71bdaf55b39733b0e6235de3267d0f49",
+  "model_sha256": "1747bd6c8766a82ac61860c77dc1de8e0ed40882db3aac4d86a1318191b55385",
+  "predictions_sha256": "dd5aa1bacac772b92184fc44549abcfc4bb7dff3271daf33aa80fa55a32ef299",
+  "results": {
+    "all": {
+      "original": {
+        "n": 68,
+        "positives": 31,
+        "true_negative": 0,
+        "false_positive": 37,
+        "false_negative": 0,
+        "true_positive": 31,
+        "precision": 0.45588235294117646,
+        "recall": 1.0,
+        "f1": 0.6262626262626263,
+        "balanced_accuracy": 0.5,
+        "matthews_corrcoef": 0.0
+      },
+      "gate_v2": {
+        "n": 68,
+        "positives": 31,
+        "true_negative": 17,
+        "false_positive": 20,
+        "false_negative": 0,
+        "true_positive": 31,
+        "precision": 0.6078431372549019,
+        "recall": 1.0,
+        "f1": 0.7560975609756098,
+        "balanced_accuracy": 0.7297297297297297,
+        "matthews_corrcoef": 0.5284688063445934,
+        "false_alerts_removed": 17,
+        "true_positives_lost": 0
+      },
+      "gate_v3": {
+        "n": 68,
+        "positives": 31,
+        "true_negative": 17,
+        "false_positive": 20,
+        "false_negative": 0,
+        "true_positive": 31,
+        "precision": 0.6078431372549019,
+        "recall": 1.0,
+        "f1": 0.7560975609756098,
+        "balanced_accuracy": 0.7297297297297297,
+        "matthews_corrcoef": 0.5284688063445934,
+        "false_alerts_removed": 17,
+        "true_positives_lost": 0
+      }
+    },
+    "Zeus": {
+      "original": {
+        "n": 23,
+        "positives": 11,
+        "true_negative": 0,
+        "false_positive": 12,
+        "false_negative": 0,
+        "true_positive": 11,
+        "precision": 0.4782608695652174,
+        "recall": 1.0,
+        "f1": 0.6470588235294118,
+        "balanced_accuracy": 0.5,
+        "matthews_corrcoef": 0.0
+      },
+      "gate_v2": {
+        "n": 23,
+        "positives": 11,
+        "true_negative": 7,
+        "false_positive": 5,
+        "false_negative": 0,
+        "true_positive": 11,
+        "precision": 0.6875,
+        "recall": 1.0,
+        "f1": 0.8148148148148148,
+        "balanced_accuracy": 0.7916666666666667,
+        "matthews_corrcoef": 0.6332785063987777,
+        "false_alerts_removed": 7,
+        "true_positives_lost": 0
+      },
+      "gate_v3": {
+        "n": 23,
+        "positives": 11,
+        "true_negative": 7,
+        "false_positive": 5,
+        "false_negative": 0,
+        "true_positive": 11,
+        "precision": 0.6875,
+        "recall": 1.0,
+        "f1": 0.8148148148148148,
+        "balanced_accuracy": 0.7916666666666667,
+        "matthews_corrcoef": 0.6332785063987777,
+        "false_alerts_removed": 7,
+        "true_positives_lost": 0
+      }
+    },
+    "eThor": {
+      "original": {
+        "n": 45,
+        "positives": 20,
+        "true_negative": 0,
+        "false_positive": 25,
+        "false_negative": 0,
+        "true_positive": 20,
+        "precision": 0.4444444444444444,
+        "recall": 1.0,
+        "f1": 0.6153846153846154,
+        "balanced_accuracy": 0.5,
+        "matthews_corrcoef": 0.0
+      },
+      "gate_v2": {
+        "n": 45,
+        "positives": 20,
+        "true_negative": 10,
+        "false_positive": 15,
+        "false_negative": 0,
+        "true_positive": 20,
+        "precision": 0.5714285714285714,
+        "recall": 1.0,
+        "f1": 0.7272727272727273,
+        "balanced_accuracy": 0.7,
+        "matthews_corrcoef": 0.47809144373375745,
+        "false_alerts_removed": 10,
+        "true_positives_lost": 0
+      },
+      "gate_v3": {
+        "n": 45,
+        "positives": 20,
+        "true_negative": 10,
+        "false_positive": 15,
+        "false_negative": 0,
+        "true_positive": 20,
+        "precision": 0.5714285714285714,
+        "recall": 1.0,
+        "f1": 0.7272727272727273,
+        "balanced_accuracy": 0.7,
+        "matthews_corrcoef": 0.47809144373375745,
+        "false_alerts_removed": 10,
+        "true_positives_lost": 0
+      }
+    }
+  },
+  "limitations": "CGT consolidates earlier manually classified benchmark sets, not a pristine prospective audit. Source-level labels may refer to one target contract within a multi-contract file; excluding conflicts does not resolve all such ambiguity. LSH clone retrieval can miss candidates."
+}

@@ -1,0 +1,46 @@
+{
+  "input_predictions_sha256": "dd5aa1bacac772b92184fc44549abcfc4bb7dff3271daf33aa80fa55a32ef299",
+  "method": "10,000 paired class-stratified bootstrap resamples, seed 43; treats retained sources as independent",
+  "n_positive": 31,
+  "n_safe": 37,
+  "balanced_accuracy": {
+    "original": {
+      "estimate": 0.5,
+      "bootstrap_95": [
+        0.5,
+        0.5
+      ]
+    },
+    "gate_v2": {
+      "estimate": 0.7297297297297297,
+      "bootstrap_95": [
+        0.6486486486486487,
+        0.8108108108108107
+      ]
+    },
+    "gate_v3": {
+      "estimate": 0.7297297297297297,
+      "bootstrap_95": [
+        0.6486486486486487,
+        0.8108108108108107
+      ]
+    }
+  },
+  "paired_gain_over_original": {
+    "gate_v2": {
+      "estimate": 0.22972972972972971,
+      "bootstrap_95": [
+        0.14864864864864868,
+        0.31081081081081074
+      ]
+    },
+    "gate_v3": {
+      "estimate": 0.22972972972972971,
+      "bootstrap_95": [
+        0.14864864864864868,
+        0.31081081081081074
+      ]
+    }
+  },
+  "limitation": "The sample was assembled after prior project work; clone filtering and bootstrap do not prove label correctness or source independence."
+}

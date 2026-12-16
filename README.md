@@ -65,6 +65,30 @@ encore de revendiquer un détecteur fiable sur des contrats inconnus. Audit et
 prédictions : `experiments/call_graph_gate_cgt_clone_v1/`. Reproduction :
 `python scripts/53_audit_cgt_clones.py` puis `python scripts/54_cgt_bootstrap.py`.
 
+Le [corpus CGT](https://github.com/gsalzer/cgt) fournit un autre contrôle sur
+des sources réelles eThor et Zeus. Après exclusion des labels contradictoires
+pour une même source, sélection équilibrée avant scoring et déduplication des
+clones proches, **68 sources** restent (31 réentrantes, 37 sûres). Le modèle
+initial classe les 68 comme positives : **31 TP, 37 FP, 0 FN, 0 TN**. Le filtre
+v2 donne **31 TP, 20 FP, 0 FN, 17 TN**, soit balanced accuracy **0,730**
+contre **0,500** pour le modèle initial. Le filtre v3 donne exactement les mêmes
+décisions. Le gain vient donc entièrement du filtre d'exposition, sans preuve
+que le modèle ML distingue les contrats de ce corpus. L'intervalle bootstrap
+par classe à 95 % du gain apparié est **[0,149 ; 0,311]**, sous l'hypothèse
+d'indépendance des sources conservées. Les labels portent parfois sur un
+contrat cible parmi plusieurs dans un fichier ; le corpus n'est pas un audit
+prospectif aveugle. Protocole, exclusions et prédictions :
+`experiments/cgt_real_transfer_v1/`. Reproduction :
+`python scripts/56_prepare_cgt_real.py`, `python scripts/57_audit_cgt_real_clones.py`,
+`python scripts/58_score_cgt_real.py`, puis `python scripts/59_cgt_real_bootstrap.py`.
+
+Le [corpus InPlusLab](https://github.com/InPlusLab/ReentrancyStudy-Data) a aussi
+été examiné avant scoring : parmi 46 sources positives, 33 sont identiques à
+des sources déjà utilisées et une autre est un doublon. Il ne reste que 12
+positives candidates. L'inventaire figé est dans
+`experiments/inplus_reentrancy_v1/` ; ce petit ensemble n'est pas présenté
+comme confirmation supplémentaire.
+
 ## Appels entre fonctions
 
 Le candidat suivant ajoute aux caractéristiques existantes les appels à une
