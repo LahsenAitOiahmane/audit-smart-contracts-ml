@@ -1,0 +1,99 @@
+{
+  "protocol_sha256": "ef4661f8e114ec1f4d14ce35727ba7fe9da1bc8e6849856f346b20522f337146",
+  "roles_sha256": "4d1340e32282fb642cf19e0cc3427edc387e53301e280f14d728f7b2214efe7c",
+  "predictions_sha256": "e70b77c437e4854a9ef99b6127cf5ab208f6292e01307959f0abec45e2047559",
+  "model_sha256": "8e4fa501c0ca1da21b99c3ef841462c8c0ec2197dafa54acdc458c3936dfe6e4",
+  "threshold": 0.75,
+  "calibration_balanced_accuracy": 0.9284260515603799,
+  "calibration_f1": 0.8163265306122449,
+  "results": {
+    "cgt_real": {
+      "candidate": {
+        "n": 68,
+        "positives": 31,
+        "true_negative": 37,
+        "false_positive": 0,
+        "false_negative": 11,
+        "true_positive": 20,
+        "precision": 1.0,
+        "recall": 0.6451612903225806,
+        "f1": 0.7843137254901961,
+        "balanced_accuracy": 0.8225806451612903,
+        "matthews_corrcoef": 0.7052033947429558
+      },
+      "candidate_auc": 0.9197907585004359,
+      "gate_v2": {
+        "n": 68,
+        "positives": 31,
+        "true_negative": 17,
+        "false_positive": 20,
+        "false_negative": 0,
+        "true_positive": 31,
+        "precision": 0.6078431372549019,
+        "recall": 1.0,
+        "f1": 0.7560975609756098,
+        "balanced_accuracy": 0.7297297297297297,
+        "matthews_corrcoef": 0.5284688063445934
+      }
+    },
+    "fuerst": {
+      "candidate": {
+        "n": 180,
+        "positives": 120,
+        "true_negative": 60,
+        "false_positive": 0,
+        "false_negative": 90,
+        "true_positive": 30,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "balanced_accuracy": 0.625,
+        "matthews_corrcoef": 0.3162277660168379
+      },
+      "candidate_auc": 0.6670138888888889,
+      "gate_v2": {
+        "n": 180,
+        "positives": 120,
+        "true_negative": 31,
+        "false_positive": 29,
+        "false_negative": 24,
+        "true_positive": 96,
+        "precision": 0.768,
+        "recall": 0.8,
+        "f1": 0.7836734693877551,
+        "balanced_accuracy": 0.6583333333333334,
+        "matthews_corrcoef": 0.3240650888605279
+      }
+    },
+    "rsd": {
+      "candidate": {
+        "n": 143,
+        "positives": 71,
+        "true_negative": 61,
+        "false_positive": 11,
+        "false_negative": 52,
+        "true_positive": 19,
+        "precision": 0.6333333333333333,
+        "recall": 0.2676056338028169,
+        "f1": 0.37623762376237624,
+        "balanced_accuracy": 0.5574139280125195,
+        "matthews_corrcoef": 0.14100770025072884
+      },
+      "candidate_auc": 0.5761932707355242,
+      "gate_v2": {
+        "n": 143,
+        "positives": 71,
+        "true_negative": 19,
+        "false_positive": 53,
+        "false_negative": 9,
+        "true_positive": 62,
+        "precision": 0.5391304347826087,
+        "recall": 0.8732394366197183,
+        "f1": 0.6666666666666666,
+        "balanced_accuracy": 0.5685641627543035,
+        "matthews_corrcoef": 0.17278047338123237
+      }
+    }
+  },
+  "limitations": "Foscari aggregated and CGT source labels may target different contracts within a file; the corpora have been inspected, clone retrieval is approximate, and good internal calibration cannot establish external reliability. No deployment from this experiment."
+}

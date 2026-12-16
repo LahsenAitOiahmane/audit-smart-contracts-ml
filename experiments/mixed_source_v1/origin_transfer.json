@@ -1,0 +1,30 @@
+{
+  "roles_sha256": "4d1340e32282fb642cf19e0cc3427edc387e53301e280f14d728f7b2214efe7c",
+  "results": {
+    "cgt_CodeSmells": {
+      "train_n": 326,
+      "test_n": 453,
+      "test_positives": 6,
+      "roc_auc": 0.7982848620432513,
+      "score_median_positive": 0.2787025272846222,
+      "score_median_safe": 0.1572081297636032
+    },
+    "cgt_Doublade": {
+      "train_n": 712,
+      "test_n": 67,
+      "test_positives": 11,
+      "roc_auc": 0.8344155844155844,
+      "score_median_positive": 0.8681224584579468,
+      "score_median_safe": 0.112002432346344
+    },
+    "foscari": {
+      "train_n": 520,
+      "test_n": 259,
+      "test_positives": 92,
+      "roc_auc": 0.960947669877636,
+      "score_median_positive": 0.8795273303985596,
+      "score_median_safe": 0.13103225827217102
+    }
+  },
+  "interpretation": "Post-hoc development-only diagnostic. No threshold selection or external test labels used; small positive counts in some origins yield unstable AUC."
+}

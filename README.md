@@ -115,6 +115,22 @@ ferait fuiter les jeux de test. Ce modèle reste hors de la démo. Protocole,
 audit des clones et prédictions : `experiments/source_model_transfer_v1/`.
 Reproduction : `python scripts/63_transfer_source_model.py`.
 
+Un essai supplémentaire mélange les sources Ca’ Foscari avec les sous-ensembles
+CGT CodeSmells et Doublade, en retirant les doublons et clones proches des
+trois jeux d'évaluation. Il conserve **779 sources** de développement, dont
+109 positives ; la calibration représente chaque provenance et chaque classe.
+Le seuil **0,75** est choisi sur cette calibration seulement, où la balanced
+accuracy atteint **0,928**. Le transfert reste insuffisant : **20 TP, 0 FP,
+11 FN, 37 TN** sur CGT ; **30 TP, 0 FP, 90 FN, 60 TN** sur Fürst ; **19 TP,
+11 FP, 52 FN, 61 TN** sur RSD. L'AUC est respectivement **0,920**, **0,667**
+et **0,576**. Le contrôle postérieur qui laisse une provenance de développement
+de côté donne des AUC entre 0,798 et 0,961, mais ces provenances ne couvrent
+pas les formes des jeux externes. Le candidat n'est pas intégré à la démo.
+Protocole, audit, rôles et prédictions : `experiments/mixed_source_v1/`.
+Reproduction : `python scripts/64_prepare_mixed_source.py`,
+`python scripts/65_train_mixed_source.py`, puis
+`python scripts/66_origin_transfer_diagnostic.py`.
+
 Le [corpus InPlusLab](https://github.com/InPlusLab/ReentrancyStudy-Data) a aussi
 été examiné avant scoring : parmi 46 sources positives, 33 sont identiques à
 des sources déjà utilisées et une autre est un doublon. Il ne reste que 12
