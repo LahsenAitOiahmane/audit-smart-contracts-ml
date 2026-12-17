@@ -152,6 +152,21 @@ ces chiffres sont exploratoires et le candidat n'est pas intégré à la démo.
 Protocole et prédictions : `experiments/source_interaction_v1/`.
 Reproduction : `python scripts/68_train_source_interaction.py`.
 
+Un nouveau contrôle utilise les [annotations manuelles de Salzano et al.](https://link.springer.com/article/10.1007/s10664-026-10867-7)
+et réserve les sources réelles SmartBugs Results avant le scoring. Après
+exclusion des clones proches, il reste **1 126 sources de test**, dont **34
+positives**. Un candidat entraîné avec **577 sources manuelles** supplémentaires
+fait passer le F1 de **0,385 à 0,493** et la balanced accuracy de **0,643 à
+0,742**, mais ajoute 10 fausses alertes pour 7 vrais positifs récupérés.
+L'intervalle bootstrap du gain F1 est **[-0,021 ; +0,250]** et l'AUC baisse de
+**0,810 à 0,783**. Un simple réglage postérieur du seuil de l'ancien modèle
+atteint F1 **0,491** ; l'amélioration de la discrimination n'est donc pas
+démontrée. Les anciennes comparaisons CGT contiennent 38 sources proches du
+nouveau développement ; après leur exclusion, les décisions des deux modèles
+sont identiques sur les 30 autres. Le nouveau modèle reste hors de la démo.
+Protocole et résultats : `experiments/salzano_transfer_v1/` ; analyse détaillée :
+`docs/salzano_amelioration_2026-12-17.md`.
+
 Le [corpus InPlusLab](https://github.com/InPlusLab/ReentrancyStudy-Data) a aussi
 été examiné avant scoring : parmi 46 sources positives, 33 sont identiques à
 des sources déjà utilisées et une autre est un doublon. Il ne reste que 12

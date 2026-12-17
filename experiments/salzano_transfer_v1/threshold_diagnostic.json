@@ -1,0 +1,26 @@
+{
+  "predictions_sha256": "9ff5d751b11c84378646427f4fed641a67f0754d1eb765c1728e480c0aeb4beb",
+  "manual_nonclone_n": 540,
+  "manual_nonclone_positives": 16,
+  "baseline_manual_threshold": 0.65,
+  "baseline_manual_calibration_balanced_accuracy": 0.8623568702290076,
+  "baseline_manual_calibration_f1": 0.3466666666666667,
+  "baseline_rethresholded": {
+    "n": 1126,
+    "positives": 34,
+    "true_negative": 1083,
+    "false_positive": 9,
+    "false_negative": 20,
+    "true_positive": 14,
+    "precision": 0.6086956521739131,
+    "recall": 0.4117647058823529,
+    "f1": 0.49122807017543857,
+    "balanced_accuracy": 0.7017614738202973,
+    "matthews_corrcoef": 0.48816578935309407
+  },
+  "baseline_average_precision": 0.33762120737161627,
+  "candidate_average_precision": 0.32410908842528685,
+  "candidate_only_extra_true_positives": 7,
+  "candidate_only_extra_false_positives": 10,
+  "interpretation": "Post-hoc analysis after held-out scoring, not an independent candidate or a new model-selection result. Only manual development without baseline near clones chooses the alternative threshold."
+}

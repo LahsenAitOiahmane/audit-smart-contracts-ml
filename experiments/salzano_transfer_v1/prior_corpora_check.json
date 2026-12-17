@@ -1,0 +1,98 @@
+{
+  "candidate_sha256": "8f0c21f38ee6fdf71fabd036353e6a563acb0b489707e9a95ae8cbe1976b0924",
+  "prior_predictions_sha256": "e70b77c437e4854a9ef99b6127cf5ab208f6292e01307959f0abec45e2047559",
+  "predictions_sha256": "15e4c7bd43891a76257f16218edcedb73f3612fb2559784668f5d8f9a8abb583",
+  "results": {
+    "cgt_real": {
+      "excluded_near_manual_development": 38,
+      "mixed_source_v1": {
+        "n": 30,
+        "positives": 17,
+        "true_negative": 13,
+        "false_positive": 0,
+        "false_negative": 4,
+        "true_positive": 13,
+        "precision": 1.0,
+        "recall": 0.7647058823529411,
+        "f1": 0.8666666666666667,
+        "balanced_accuracy": 0.8823529411764706,
+        "matthews_corrcoef": 0.7647058823529411
+      },
+      "manual_candidate": {
+        "n": 30,
+        "positives": 17,
+        "true_negative": 13,
+        "false_positive": 0,
+        "false_negative": 4,
+        "true_positive": 13,
+        "precision": 1.0,
+        "recall": 0.7647058823529411,
+        "f1": 0.8666666666666667,
+        "balanced_accuracy": 0.8823529411764706,
+        "matthews_corrcoef": 0.7647058823529411
+      },
+      "manual_candidate_auc": 0.9728506787330315
+    },
+    "fuerst": {
+      "excluded_near_manual_development": 0,
+      "mixed_source_v1": {
+        "n": 180,
+        "positives": 120,
+        "true_negative": 60,
+        "false_positive": 0,
+        "false_negative": 90,
+        "true_positive": 30,
+        "precision": 1.0,
+        "recall": 0.25,
+        "f1": 0.4,
+        "balanced_accuracy": 0.625,
+        "matthews_corrcoef": 0.3162277660168379
+      },
+      "manual_candidate": {
+        "n": 180,
+        "positives": 120,
+        "true_negative": 40,
+        "false_positive": 20,
+        "false_negative": 80,
+        "true_positive": 40,
+        "precision": 0.6666666666666666,
+        "recall": 0.3333333333333333,
+        "f1": 0.4444444444444444,
+        "balanced_accuracy": 0.5,
+        "matthews_corrcoef": 0.0
+      },
+      "manual_candidate_auc": 0.6746527777777778
+    },
+    "rsd": {
+      "excluded_near_manual_development": 0,
+      "mixed_source_v1": {
+        "n": 143,
+        "positives": 71,
+        "true_negative": 61,
+        "false_positive": 11,
+        "false_negative": 52,
+        "true_positive": 19,
+        "precision": 0.6333333333333333,
+        "recall": 0.2676056338028169,
+        "f1": 0.37623762376237624,
+        "balanced_accuracy": 0.5574139280125195,
+        "matthews_corrcoef": 0.14100770025072884
+      },
+      "manual_candidate": {
+        "n": 143,
+        "positives": 71,
+        "true_negative": 48,
+        "false_positive": 24,
+        "false_negative": 41,
+        "true_positive": 30,
+        "precision": 0.5555555555555556,
+        "recall": 0.4225352112676056,
+        "f1": 0.48,
+        "balanced_accuracy": 0.5446009389671361,
+        "matthews_corrcoef": 0.09199782011072036
+      },
+      "manual_candidate_auc": 0.5701291079812206
+    }
+  },
+  "interpretation": "Previously inspected corpora; exploratory stress check after independent hold-out scoring, not a fresh validation."
+}

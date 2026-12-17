@@ -1,0 +1,49 @@
+{
+  "protocol_sha256": "6caf615861167f075c940e4ece523584a12bbf781ccad314809c00f16912a549",
+  "held_out_manifest_sha256": "c1bd65cd2d39aa31a0ac910003d0d5cd0bd038baa449cc5b1d06209478e4ef0a",
+  "training_sha256": "a921aba230923a5cb7996930d37cb6e7ab277af02378cdad9641bd3571d37eb7",
+  "baseline_sha256": "8e4fa501c0ca1da21b99c3ef841462c8c0ec2197dafa54acdc458c3936dfe6e4",
+  "candidate_sha256": "8f0c21f38ee6fdf71fabd036353e6a563acb0b489707e9a95ae8cbe1976b0924",
+  "predictions_sha256": "9ff5d751b11c84378646427f4fed641a67f0754d1eb765c1728e480c0aeb4beb",
+  "held_out_n": 1126,
+  "positives": 34,
+  "baseline": {
+    "n": 1126,
+    "positives": 34,
+    "true_negative": 1084,
+    "false_positive": 8,
+    "false_negative": 24,
+    "true_positive": 10,
+    "precision": 0.5555555555555556,
+    "recall": 0.29411764705882354,
+    "f1": 0.38461538461538464,
+    "balanced_accuracy": 0.6433958198664081,
+    "matthews_corrcoef": 0.3913011569891434,
+    "roc_auc": 0.8103183581124758
+  },
+  "candidate": {
+    "n": 1126,
+    "positives": 34,
+    "true_negative": 1074,
+    "false_positive": 18,
+    "false_negative": 17,
+    "true_positive": 17,
+    "precision": 0.4857142857142857,
+    "recall": 0.5,
+    "f1": 0.4927536231884058,
+    "balanced_accuracy": 0.7417582417582418,
+    "matthews_corrcoef": 0.4767774037588723,
+    "roc_auc": 0.7829804998922646
+  },
+  "paired_gain_f1": 0.10813823857302118,
+  "paired_gain_f1_bootstrap_95": [
+    -0.021332070042460596,
+    0.24953457163794654
+  ],
+  "paired_gain_balanced_accuracy": 0.09836242189183364,
+  "paired_gain_balanced_accuracy_bootstrap_95": [
+    0.03861169467787112,
+    0.17099897651368243
+  ],
+  "limitations": "The paper's annotations are manually reviewed but may not match every prior corpus's definition of reentrancy. Sources from SmartBugs Curated or ZEUS may overlap existing development sets and must be removed by source similarity. The held-out real-world subset is not necessarily representative of all deployed contracts."
+}
