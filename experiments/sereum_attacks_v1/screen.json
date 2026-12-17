@@ -1,0 +1,8 @@
+{
+  "source_inventory_sha256": "e8f285d2534d5b19af5f77470b04355fa86bad2c74ce8003e24265289de1c95b",
+  "baseline_model_sha256": "8e4fa501c0ca1da21b99c3ef841462c8c0ec2197dafa54acdc458c3936dfe6e4",
+  "screen_sha256": "559be67c195459b673723ba399be05497caf032bcf01a856a3b78e7836984e7a",
+  "source_candidates": 4,
+  "baseline_detected_sources": 3,
+  "interpretation": "Descriptive screen on selected, already inspected attack candidates. Not an independent benchmark."
+}

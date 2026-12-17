@@ -1,0 +1,18 @@
+{
+  "sereum_revision": "edefcfe4681ca9a9bab210057730009de64b2f3b",
+  "sereum_labels_sha256": "217339f2f97cca2e2a30b36efd897069ecee38c1c491c5ea55748ec9d3ffc143",
+  "wild_revision": "91ec17573d3e0f42cc7d4a6d2883b941901c26e5",
+  "wild_tree_sha": "ebae91399ca76fa7ae37eb9c9f3ff9a5d6eae987",
+  "inventory_sha256": "e8f285d2534d5b19af5f77470b04355fa86bad2c74ce8003e24265289de1c95b",
+  "sereum_contracts": 30,
+  "verified_attack_labels": 18,
+  "reason_counts": {
+    "near_known_source": 7,
+    "source_absent_from_pinned_wild_tree": 7,
+    "novel_candidate": 4
+  },
+  "known_mixed_sources": 779,
+  "known_salzano_sources": 2181,
+  "known_inplus_sources": 24,
+  "interpretation": "Attack labels identify development candidates; source correspondence and exploit path require case review. No held-out model evaluation."
+}

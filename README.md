@@ -186,6 +186,13 @@ voisin proche dans le développement connu. Il révèle aussi un conflit de labe
 sur une source quasi identique. Le modèle actuel détecte la famille positive
 `PIG_BANK` ; le statut de l'autre famille reste à confirmer.
 
+Un [audit des attaques Sereum](docs/sereum_attaques_sources_2026-12-17.md)
+retrouve quatre fichiers sources sans voisin proche dans les corpus connus,
+représentant trois familles de fonctions après rapprochement des deux
+`PrivateBank`. Le modèle inchangé détecte `PrivateBank` et `TheDAO`, mais
+manque `HODLWallet` au seuil figé. Ce sont des cas de développement déjà
+examinés, pas un test indépendant.
+
 ## Appels entre fonctions
 
 Le candidat suivant ajoute aux caractéristiques existantes les appels à une
