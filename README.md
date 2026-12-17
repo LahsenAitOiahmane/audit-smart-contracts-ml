@@ -193,6 +193,13 @@ représentant trois familles de fonctions après rapprochement des deux
 manque `HODLWallet` au seuil figé. Ce sont des cas de développement déjà
 examinés, pas un test indépendant.
 
+Un [essai de caractéristique ciblée](docs/essai_compteur_apres_appel_2026-12-17.md)
+repère les mappings vérifiés avant un appel riche en gaz et modifiés après.
+Il augmente le score de `HODLWallet`, mais baisse légèrement F1 et balanced
+accuracy sur la calibration propre. Sur Salzano réel déjà consulté, le gain F1
+est incertain et presque reproduit par un simple changement de seuil de la
+base. Le candidat reste expérimental et n'est pas intégré à la démo.
+
 ## Appels entre fonctions
 
 Le candidat suivant ajoute aux caractéristiques existantes les appels à une

@@ -1,0 +1,81 @@
+{
+  "comparison_sha256": "6ef68e6b5183a5184e8d9f20afe39637a204e6c3e035f1cd70471fb68a2dfd8a",
+  "salzano_manifest_sha256": "c1bd65cd2d39aa31a0ac910003d0d5cd0bd038baa449cc5b1d06209478e4ef0a",
+  "salzano_prior_predictions_sha256": "9ff5d751b11c84378646427f4fed641a67f0754d1eb765c1728e480c0aeb4beb",
+  "predictions_sha256": "bb9b16fd2288cb5134ee69cb3da56cbcf50ab3326f6afd165b423d50dfca0252",
+  "clean_base": {
+    "n": 1126,
+    "positive": 34,
+    "threshold": 0.7,
+    "tp": 12,
+    "fp": 9,
+    "fn": 22,
+    "tn": 1083,
+    "balanced_accuracy": 0.672349709114415,
+    "f1": 0.43636363636363634,
+    "roc_auc": 0.8103183581124758,
+    "average_precision": 0.3381502190988026
+  },
+  "guarded_candidate": {
+    "n": 1126,
+    "positive": 34,
+    "threshold": 0.5,
+    "tp": 15,
+    "fp": 14,
+    "fn": 19,
+    "tn": 1078,
+    "balanced_accuracy": 0.7141779788838613,
+    "f1": 0.47619047619047616,
+    "roc_auc": 0.81885638870933,
+    "average_precision": 0.37889418581669315
+  },
+  "same_threshold_diagnostic": {
+    "base_at_0_50": {
+      "n": 1126,
+      "positive": 34,
+      "threshold": 0.5,
+      "tp": 16,
+      "fp": 18,
+      "fn": 18,
+      "tn": 1074,
+      "balanced_accuracy": 0.7270523594053006,
+      "f1": 0.47058823529411764,
+      "roc_auc": 0.8103183581124758,
+      "average_precision": 0.3381502190988026
+    },
+    "candidate_at_0_70": {
+      "n": 1126,
+      "positive": 34,
+      "threshold": 0.7,
+      "tp": 10,
+      "fp": 7,
+      "fn": 24,
+      "tn": 1085,
+      "balanced_accuracy": 0.6438536953242836,
+      "f1": 0.39215686274509803,
+      "roc_auc": 0.81885638870933,
+      "average_precision": 0.37889418581669315
+    }
+  },
+  "paired_gain_bootstrap_95": {
+    "f1": [
+      -0.041044181228607445,
+      0.15012554649651427
+    ],
+    "balanced_accuracy": [
+      -0.0022893772893772812,
+      0.10065179918121092
+    ],
+    "roc_auc": [
+      -0.0016968325791855143,
+      0.022977267830208925
+    ],
+    "average_precision": [
+      -0.010838440220861547,
+      0.09669568292388844
+    ]
+  },
+  "sources_with_feature": 1,
+  "positive_sources_with_feature": 1,
+  "interpretation": "Reused real-world benchmark already inspected in prior work; diagnostic only, not a blind confirmation."
+}

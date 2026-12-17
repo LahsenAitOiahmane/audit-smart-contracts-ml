@@ -1,0 +1,10 @@
+{
+  "roles_sha256": "4d1340e32282fb642cf19e0cc3427edc387e53301e280f14d728f7b2214efe7c",
+  "quarantine_sha256": "166e5218fd17c341217b460a72d74a69f0040cd0309630c3241e740b24c84efe",
+  "features_sha256": "e81a83392478ca1e6207bab8ecb4fb47d83fe5140b36a9f0c11d5879c4895577",
+  "support_sha256": "b7ecce0e3c1725a9b73ecf1803bfca068a6ede1b7cc766b7dab1d649e1d3f01d",
+  "sources": 779,
+  "quarantined": 1,
+  "feature_nonzero_clean": 49,
+  "interpretation": "Feature support measured on frozen development roles only; no model fit or external scoring."
+}

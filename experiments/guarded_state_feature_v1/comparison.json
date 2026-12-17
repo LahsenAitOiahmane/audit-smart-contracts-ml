@@ -1,0 +1,128 @@
+{
+  "development_features_sha256": "e81a83392478ca1e6207bab8ecb4fb47d83fe5140b36a9f0c11d5879c4895577",
+  "quarantine_sha256": "166e5218fd17c341217b460a72d74a69f0040cd0309630c3241e740b24c84efe",
+  "calibration_predictions_sha256": "ef1b796a1fee235aa5b214f0b9ad97ecbac78b2933953367316b25b99338109d",
+  "clean_base_sha256": "054529c9c31e60e1e3daf919109d2a44bb5708c9bd8f502c61b517a278aead33",
+  "guarded_candidate_sha256": "098325547307eb067fc0795bef6fe183fb0ef62e442e3f385564768ad95ae203",
+  "train_n": 622,
+  "calibration_n": 156,
+  "base": {
+    "n": 156,
+    "positive": 22,
+    "threshold": 0.7,
+    "tp": 20,
+    "fp": 10,
+    "fn": 2,
+    "tn": 124,
+    "balanced_accuracy": 0.9172320217096337,
+    "f1": 0.7692307692307693,
+    "roc_auc": 0.9280868385345998,
+    "average_precision": 0.718701661868908
+  },
+  "guarded_candidate": {
+    "n": 156,
+    "positive": 22,
+    "threshold": 0.5,
+    "tp": 20,
+    "fp": 11,
+    "fn": 2,
+    "tn": 123,
+    "balanced_accuracy": 0.9135006784260515,
+    "f1": 0.7547169811320755,
+    "roc_auc": 0.9355495251017638,
+    "average_precision": 0.7870321895307445
+  },
+  "calibration_by_origin": {
+    "cgt_CodeSmells": {
+      "base": {
+        "n": 91,
+        "positive": 1,
+        "threshold": 0.7,
+        "tp": 1,
+        "fp": 6,
+        "fn": 0,
+        "tn": 84,
+        "balanced_accuracy": 0.9666666666666667,
+        "f1": 0.25,
+        "roc_auc": 0.9666666666666667,
+        "average_precision": 0.25
+      },
+      "candidate": {
+        "n": 91,
+        "positive": 1,
+        "threshold": 0.5,
+        "tp": 1,
+        "fp": 6,
+        "fn": 0,
+        "tn": 84,
+        "balanced_accuracy": 0.9666666666666667,
+        "f1": 0.25,
+        "roc_auc": 0.9666666666666667,
+        "average_precision": 0.25
+      }
+    },
+    "cgt_Doublade": {
+      "base": {
+        "n": 13,
+        "positive": 2,
+        "threshold": 0.7,
+        "tp": 2,
+        "fp": 3,
+        "fn": 0,
+        "tn": 8,
+        "balanced_accuracy": 0.8636363636363636,
+        "f1": 0.5714285714285714,
+        "roc_auc": 0.7272727272727273,
+        "average_precision": 0.325
+      },
+      "candidate": {
+        "n": 13,
+        "positive": 2,
+        "threshold": 0.5,
+        "tp": 2,
+        "fp": 4,
+        "fn": 0,
+        "tn": 7,
+        "balanced_accuracy": 0.8181818181818181,
+        "f1": 0.5,
+        "roc_auc": 0.9090909090909091,
+        "average_precision": 0.5833333333333333
+      }
+    },
+    "foscari": {
+      "base": {
+        "n": 52,
+        "positive": 19,
+        "threshold": 0.7,
+        "tp": 17,
+        "fp": 1,
+        "fn": 2,
+        "tn": 32,
+        "balanced_accuracy": 0.9322169059011165,
+        "f1": 0.918918918918919,
+        "roc_auc": 0.9298245614035088,
+        "average_precision": 0.9210557888963459
+      },
+      "candidate": {
+        "n": 52,
+        "positive": 19,
+        "threshold": 0.5,
+        "tp": 17,
+        "fp": 1,
+        "fn": 2,
+        "tn": 32,
+        "balanced_accuracy": 0.9322169059011165,
+        "f1": 0.918918918918919,
+        "roc_auc": 0.9330143540669856,
+        "average_precision": 0.932135571686655
+      }
+    }
+  },
+  "hodlwallet_diagnostic": {
+    "source_sha256": "ffd83740d0195ea926a50832c493253cd0c5b1fd9ca6fa3041638f86a41dd531",
+    "extra_feature": 1,
+    "clean_base_score": 0.7512010335922241,
+    "guarded_candidate_score": 0.9884765537408128
+  },
+  "interpretation": "Feature and thresholds were evaluated on already inspected development; HODLWallet was studied before feature design. No blind confirmation or promotion."
+}
