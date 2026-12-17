@@ -1,0 +1,8 @@
+{
+  "novelty_audit_sha256": "9831be20fda2f0bc1694ae45358ffa50b2a3fbd9aa1ffdf1d0ec7ae009c8fadf",
+  "baseline_model_sha256": "8e4fa501c0ca1da21b99c3ef841462c8c0ec2197dafa54acdc458c3936dfe6e4",
+  "screen_sha256": "b959649a34aa2be562d814df64a15a09dc5812d56b405164c1f4e56f161b54b7",
+  "families": 2,
+  "baseline_detected_families": 1,
+  "interpretation": "Previously examined manually flagged positives; descriptive development screen only, not independent evaluation."
+}

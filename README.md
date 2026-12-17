@@ -180,7 +180,11 @@ Le [corpus InPlusLab](https://github.com/InPlusLab/ReentrancyStudy-Data) a aussi
 des sources déjà utilisées et une autre est un doublon. Il ne reste que 12
 positives candidates. L'inventaire figé est dans
 `experiments/inplus_reentrancy_v1/` ; ce petit ensemble n'est pas présenté
-comme confirmation supplémentaire.
+comme confirmation supplémentaire. Un [audit de nouveauté](docs/inplus_positifs_nouveaux_2026-12-17.md)
+réduit ces 12 sources à cinq familles de clones, dont deux seulement sans
+voisin proche dans le développement connu. Il révèle aussi un conflit de label
+sur une source quasi identique. Le modèle actuel détecte la famille positive
+`PIG_BANK` ; le statut de l'autre famille reste à confirmer.
 
 ## Appels entre fonctions
 

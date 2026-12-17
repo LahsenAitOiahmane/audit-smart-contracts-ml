@@ -1,0 +1,12 @@
+{
+  "manifest_sha256": "092507761357210f52a998e30a4a7ec338ce9e717198a427d5f6a53c959d3666",
+  "audit_sha256": "9831be20fda2f0bc1694ae45358ffa50b2a3fbd9aa1ffdf1d0ec7ae009c8fadf",
+  "manual_positive_sources": 12,
+  "positive_clone_families": 5,
+  "families_without_near_known_source": 2,
+  "sources_near_known": 3,
+  "known_mixed_sources": 779,
+  "known_salzano_sources": 2181,
+  "clone_rule": "token 8-shingle Jaccard >= 0.90; near-known retrieval uses MinHash LSH and may miss pairs",
+  "interpretation": "Exploratory development-source novelty audit, not a new held-out benchmark or proof of source-level vulnerability."
+}
