@@ -1,0 +1,18 @@
+{
+  "protocol_sha256": "6caf615861167f075c940e4ece523584a12bbf781ccad314809c00f16912a549",
+  "manual_development_sha256": "3547ae8c6cc9cc1e7f559229de8c2b3a25fa47cf4a4843ad7a81fc597cdda2e4",
+  "held_out_manifest_sha256": "c1bd65cd2d39aa31a0ac910003d0d5cd0bd038baa449cc5b1d06209478e4ef0a",
+  "prior_roles_sha256": "4d1340e32282fb642cf19e0cc3427edc387e53301e280f14d728f7b2214efe7c",
+  "manual_oof_sha256": "5e58ec830cf2726d9186229bd1758da0056eec705a5370a2c89229fc68847729",
+  "candidate_sha256": "8f0c21f38ee6fdf71fabd036353e6a563acb0b489707e9a95ae8cbe1976b0924",
+  "prior_n": 742,
+  "prior_positives": 90,
+  "manual_n": 577,
+  "manual_positives": 34,
+  "prior_roles_replaced": 37,
+  "threshold": 0.55,
+  "manual_oof_balanced_accuracy": 0.9116834579135522,
+  "manual_oof_f1": 0.5486725663716814,
+  "manual_oof_auc": 0.9168020799480012,
+  "note": "No held-out annotations opened or scores computed in this step. Threshold uses manual development out-of-fold scores; final refit may shift score calibration."
+}
