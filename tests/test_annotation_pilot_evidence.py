@@ -65,3 +65,18 @@ def test_review_forms_require_independent_complete_judgments(tmp_path):
     broken.to_csv(paths[0], index=False)
     with pytest.raises(ValueError, match='One reviewer code'):
         checker.compare(*paths, reference)
+
+
+def test_solo_triage_is_tied_to_unlabeled_queue():
+    inventory = json.loads((OUT / 'triage_inventory.json').read_text(encoding='utf-8'))
+    queue = pd.read_csv(OUT / 'review_queue.csv', dtype=str, keep_default_na=False)
+    sources = pd.read_csv(OUT / 'triage_sources.csv', dtype=str, keep_default_na=False)
+    functions = pd.read_csv(OUT / 'triage_functions.csv', dtype=str, keep_default_na=False)
+    assert inventory['queue_sha256'] == fingerprint(OUT / 'review_queue.csv')
+    assert inventory['triage_sources_sha256'] == fingerprint(OUT / 'triage_sources.csv')
+    assert inventory['triage_functions_sha256'] == fingerprint(OUT / 'triage_functions.csv')
+    assert set(sources.source_id) == set(queue.source_id)
+    assert sources.review_status.eq('unreviewed').all()
+    assert len(functions) == inventory['functions'] == 1250
+    assert int(sources.functions_with_assignment_after_call.astype(int).gt(0).sum()) == 4
+    assert int(sources.functions_with_mapping_write_after_call.astype(int).sum()) == 0

@@ -1,0 +1,10 @@
+{
+  "queue_sha256": "2622637b56cecd08b70cab6e3f438d0f6450df15d18fe96998262802920fcf9d",
+  "triage_functions_sha256": "0f9ccdb8278b4f0020c501fbc5eb6642d073ad19a01419760d50beebf3f6d5be",
+  "triage_sources_sha256": "1a8b2e65933d543d81e29c413dc08ab15d167bda29d4ccb14512e938bfb36b58",
+  "sources": 60,
+  "functions": 1250,
+  "sources_with_mapping_write_after_call": 0,
+  "sources_with_assignment_after_call": 4,
+  "interpretation": "Static lexical cues for source review only; all verdicts remain unreviewed."
+}

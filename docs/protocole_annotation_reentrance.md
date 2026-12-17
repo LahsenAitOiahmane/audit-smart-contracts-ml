@@ -1,5 +1,11 @@
 # Protocole d'annotation pour la prochaine amélioration
 
+**Situation actuelle :** la double revue ci-dessous reste un protocole de
+référence, mais aucun second relecteur n'est disponible. La
+[revue solo du pilote](revue_solo_pilote_2026-12-17.md) fournit seulement des
+preuves de triage ; elle ne produit pas de labels indépendants ni de nouveau
+benchmark. Ne pas remplir les deux formulaires avec le même avis.
+
 ## Objet
 
 Constituer des labels **indépendants des sorties du modèle et de Slither** pour
