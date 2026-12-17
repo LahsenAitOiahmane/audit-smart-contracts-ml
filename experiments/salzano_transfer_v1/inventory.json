@@ -1,0 +1,22 @@
+{
+  "protocol_sha256": "6caf615861167f075c940e4ece523584a12bbf781ccad314809c00f16912a549",
+  "annotations_sha256": "fe6592850b9e786758eb47f8df71e2c2c6fc07888e1139454ac2c2175c42ecac",
+  "held_out_manifest_sha256": "c1bd65cd2d39aa31a0ac910003d0d5cd0bd038baa449cc5b1d06209478e4ef0a",
+  "development_audit_sha256": "bc96547f50a5d61c83524d0e8d70559059d113efe8894bd1d618413ff8ec43f4",
+  "manual_development_sha256": "3547ae8c6cc9cc1e7f559229de8c2b3a25fa47cf4a4843ad7a81fc597cdda2e4",
+  "held_out_roles": {
+    "held_out": 1126,
+    "duplicate_held_out": 326,
+    "near_prior_development": 49
+  },
+  "development_reasons": {
+    "retained": 540,
+    "near_manual_development": 88,
+    "replaces_prior_clone": 37,
+    "near_held_out": 14
+  },
+  "manual_development_n": 577,
+  "manual_development_positives": 34,
+  "prior_roles_replaced": 37,
+  "note": "Held-out tags were ignored; no held-out labels or scores are in these files."
+}
