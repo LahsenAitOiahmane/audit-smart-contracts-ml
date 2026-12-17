@@ -166,6 +166,9 @@ nouveau développement ; après leur exclusion, les décisions des deux modèles
 sont identiques sur les 30 autres. Le nouveau modèle reste hors de la démo.
 Protocole et résultats : `experiments/salzano_transfer_v1/` ; analyse détaillée :
 `docs/salzano_amelioration_2026-12-17.md`.
+Pour préparer une nouvelle cohorte sans réutiliser ce test, voir
+`docs/protocole_annotation_reentrance.md` et
+`data/manual_annotation_template.csv`.
 
 Le [corpus InPlusLab](https://github.com/InPlusLab/ReentrancyStudy-Data) a aussi
 été examiné avant scoring : parmi 46 sources positives, 33 sont identiques à

@@ -1,0 +1,66 @@
+# Protocole d'annotation pour la prochaine amélioration
+
+## Objet
+
+Constituer des labels **indépendants des sorties du modèle et de Slither** pour
+une seule cible : la réentrance susceptible de modifier un état ou un solde de
+manière contraire au comportement attendu. Le label concerne un contrat
+identifié dans un fichier source, pas automatiquement tous les contrats de ce
+fichier. Les cas bénins et en lecture seule sont conservés comme sous-types
+distincts ; ils ne deviennent positifs pour la cible principale que si le
+protocole d'évaluation les inclut explicitement avant l'entraînement.
+Les anciens labels Slither, CGT, Ca' Foscari et Salzano doivent être rapprochés
+de cette définition avant leur réutilisation dans un nouveau train : leur
+nom commun « reentrancy » ne garantit pas une signification identique.
+
+## Sélection des sources
+
+1. Choisir la provenance, la période et la méthode de tirage **avant** de
+   consulter les prédictions du projet. Conserver aussi les sources écartées
+   et leur motif. Réunir des contrats de plusieurs provenances et versions.
+2. Vérifier le hash SHA-256 du fichier, l'identité du contrat cible et la
+   disponibilité des dépendances. Si le code ne permet pas un jugement
+   raisonnable, marquer `incertain` ; ne pas inventer un label négatif.
+3. Grouper les doublons exacts et les clones proches avant les partitions.
+   Garder les familles entières dans un seul rôle : `development`,
+   `calibration` ou `held_out`. Réserver le dernier rôle avant de choisir les
+   caractéristiques, le modèle et le seuil.
+
+## Revue des labels
+
+- Deux personnes examinent séparément chaque contrat, sans voir la sortie du
+  modèle. Elles consignent `positif`, `negatif` ou `incertain`, le sous-type,
+  la fonction et les lignes justifiant leur jugement.
+- `positif` : elles identifient un chemin d'appel externe et de réentrée
+  pertinent pour un effet d'état ou de solde dans le contrat cible.
+- `negatif` : aucun chemin correspondant n'est identifié dans le périmètre
+  examiné. Cela signifie « pas de réentrance constatée sous cette définition »,
+  pas une certification générale de sécurité.
+- `incertain` : dépendance manquante, contrat cible ambigu, contexte de
+  déploiement indispensable ou désaccord non résolu.
+- Les désaccords sont discutés et documentés. Une troisième revue tranche si
+  nécessaire ; sinon le cas reste `incertain` et est exclu du binaire tout en
+  restant compté dans l'inventaire.
+
+Le fichier [modèle d'annotation](../data/manual_annotation_template.csv) contient
+les colonnes à remplir. Les identifiants des relecteurs peuvent être des codes
+internes. Ne pas publier de données personnelles. Les sources et licences
+de tiers sont conservées séparément ; le dépôt versionne les métadonnées et
+les références nécessaires à la reproductibilité.
+
+## Évaluation
+
+Le développement peut enrichir volontairement la classe positive, en le
+déclarant. Le **test final** doit conserver sa méthode de sélection fixée et
+rapporter la prévalence observée. Choisir le seuil uniquement sur la
+calibration. Publier TP, FP, FN, TN, précision, rappel, F1, balanced accuracy,
+AUC, average precision et intervalles d'incertitude. Comparer le modèle
+nouveau à l'ancien sur **exactement les mêmes contrats**, puis détailler les
+erreurs par provenance et sous-type. Ne pas réutiliser le test Salzano
+`salzano_transfer_v1` pour choisir un modèle : ses résultats sont désormais
+connus.
+
+Commencer par un petit lot pilote revu en double pour vérifier que les
+annotateurs comprennent les mêmes règles. Ensuite, élargir les positifs
+réels et les négatifs comparables ; la taille finale doit permettre des
+intervalles d'incertitude suffisamment étroits pour la décision du projet.
