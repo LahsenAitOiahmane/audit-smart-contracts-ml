@@ -1,0 +1,11 @@
+{
+  "version": "annotation_pilot_v1",
+  "purpose": "prepare an unlabeled development pilot for independent double review, not a model benchmark or test set",
+  "source": "SmartBugs Wild, https://github.com/smartbugs/smartbugs-wild, sources collected in 2019; original source licenses apply and source files are not redistributed here",
+  "revision": "91ec17573d3e0f42cc7d4a6d2883b941901c26e5",
+  "contracts_tree_sha": "ebae91399ca76fa7ae37eb9c9f3ff9a5d6eae987",
+  "candidate_selection": "from all .sol blobs with 2000<=size<=30000 bytes, exclude addresses present in the Salzano manually labeled corpus, sort by SHA256('annotation-pilot-v1|' + filename), take first 160; no model score or vulnerability label used",
+  "queue_selection": "download and verify candidate blobs, exclude exact and approximate token-8-shingle Jaccard>=0.90 clones of existing mixed_source_v1 development and Salzano manually labeled sources, then choose up to 30 with a lexical external-interaction marker and 30 without, in candidate order; these are development-pilot sources, never a held-out test",
+  "annotation": "two independent reviewers use docs/protocole_annotation_reentrance.md; final labels remain blank until their review is complete",
+  "limitations": "Source files originate in an older Ethereum snapshot and may lack dependencies or compile only with older Solidity. Lexical interaction stratification enriches the pilot and does not estimate deployment prevalence. Clone retrieval is approximate."
+}

@@ -1,0 +1,10 @@
+{
+  "protocol_sha256": "b71817c617e5215417447d6728028546bbc865c625675d9b561bc40378e79816",
+  "tree_sha": "ebae91399ca76fa7ae37eb9c9f3ff9a5d6eae987",
+  "tree_entries": 47398,
+  "excluded_known_addresses": 2168,
+  "eligible_after_size_and_address_filter": 38928,
+  "candidates": 160,
+  "candidate_manifest_sha256": "b91c09fe4afd6d036add63a9f7337419531010866c4fc9e3ae81f055ef237298",
+  "note": "Unlabeled metadata only; no source text, vulnerability label or model score inspected."
+}
