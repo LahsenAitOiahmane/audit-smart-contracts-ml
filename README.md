@@ -169,6 +169,10 @@ Protocole et résultats : `experiments/salzano_transfer_v1/` ; analyse détaill�
 Pour préparer une nouvelle cohorte sans réutiliser ce test, voir
 `docs/protocole_annotation_reentrance.md` et
 `data/manual_annotation_template.csv`.
+Le premier lot pilote est préparé dans `experiments/annotation_pilot_v1/` :
+60 sources réelles sans label, deux formulaires de revue indépendants et un
+audit des clones. Ce lot sert au développement après annotation, pas à un
+nouveau score externe.
 
 Le [corpus InPlusLab](https://github.com/InPlusLab/ReentrancyStudy-Data) a aussi
 été examiné avant scoring : parmi 46 sources positives, 33 sont identiques à

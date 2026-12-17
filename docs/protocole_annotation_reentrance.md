@@ -64,3 +64,37 @@ Commencer par un petit lot pilote revu en double pour vérifier que les
 annotateurs comprennent les mêmes règles. Ensuite, élargir les positifs
 réels et les négatifs comparables ; la taille finale doit permettre des
 intervalles d'incertitude suffisamment étroits pour la décision du projet.
+
+## Premier lot prêt pour la revue
+
+Le lot `experiments/annotation_pilot_v1/` contient **60 sources SmartBugs Wild**
+sélectionnées sans label ni score du modèle : 30 présentent un marqueur lexical
+d'interaction externe et 30 n'en présentent pas. La sélection enrichit le lot
+de développement ; elle ne reflète pas la fréquence des vulnérabilités parmi
+les contrats déployés. Les fichiers sources restent chez leurs auteurs et sont
+accessibles par des liens à une révision Git fixée. Chaque source conserve sa
+licence d'origine. Le contrôle des clones, des sources connues et des exclusions
+est dans `queue_audit.csv` et `queue_inventory.json`.
+
+Donner `reviewer_1_blank.csv` à la première personne et
+`reviewer_2_blank.csv` à la seconde. Les deux fichiers contiennent les mêmes
+60 sources dans des ordres différents. Chacun remplit seulement les colonnes
+vides : `reviewer_code`, `contract_name`, `label` (`positif`, `negatif` ou
+`incertain`), `subtype`, `function_lines`, `reason`. Le second relecteur ne
+doit pas consulter la feuille du premier avant de soumettre la sienne. Un
+label positif doit citer la fonction et les lignes pertinentes ; un cas
+incertain doit expliquer ce qui empêche la décision. Les formulaires remplis
+ne sont pas des labels finaux : une résolution documentée des désaccords et
+le contrôle des dépendances suivent la double revue.
+
+Une fois les deux formulaires remplis, vérifier leur intégrité et générer la
+liste des désaccords avec :
+
+```powershell
+python scripts/77_check_review_forms.py --reviewer-one chemin/vers/reviewer_1.csv --reviewer-two chemin/vers/reviewer_2.csv
+```
+
+La commande écrit `agreement.csv` et `summary.json` dans
+`.tools/annotation_pilot_v1_review_status/`. Toute ligne incertaine ou en
+désaccord demande une adjudication documentée ; l'accord seul ne transforme
+pas les avis des relecteurs en vérité terrain.

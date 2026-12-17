@@ -1,0 +1,20 @@
+{
+  "protocol_sha256": "b71817c617e5215417447d6728028546bbc865c625675d9b561bc40378e79816",
+  "candidate_manifest_sha256": "b91c09fe4afd6d036add63a9f7337419531010866c4fc9e3ae81f055ef237298",
+  "review_queue_sha256": "2622637b56cecd08b70cab6e3f438d0f6450df15d18fe96998262802920fcf9d",
+  "queue_audit_sha256": "c1caccb0465d43d9081278117e10018f18b24ce4b63d83d2d53112cfba25f4db",
+  "known_sources_indexed": 2960,
+  "candidates": 160,
+  "selected": 60,
+  "selected_strata": {
+    "interaction": 30,
+    "comparison": 30
+  },
+  "audit_reasons": {
+    "stratum_full": 70,
+    "selected": 60,
+    "near_known_corpus": 29,
+    "near_queue_source": 1
+  },
+  "note": "No source label or model score was used. The queue is a development pilot, not an evaluation set."
+}
