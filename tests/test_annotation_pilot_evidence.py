@@ -80,3 +80,14 @@ def test_solo_triage_is_tied_to_unlabeled_queue():
     assert len(functions) == inventory['functions'] == 1250
     assert int(sources.functions_with_assignment_after_call.astype(int).gt(0).sum()) == 4
     assert int(sources.functions_with_mapping_write_after_call.astype(int).sum()) == 0
+
+
+def test_call_path_evidence_is_tied_to_same_queue():
+    inventory = json.loads((OUT / 'call_path_inventory.json').read_text(encoding='utf-8'))
+    paths = pd.read_csv(OUT / 'call_path_candidates.csv', dtype=str)
+    queue = pd.read_csv(OUT / 'review_queue.csv', dtype=str)
+    assert inventory['queue_sha256'] == fingerprint(OUT / 'review_queue.csv')
+    assert inventory['candidates_sha256'] == fingerprint(OUT / 'call_path_candidates.csv')
+    assert set(paths.source_id).issubset(set(queue.source_id))
+    assert len(paths) == inventory['candidate_pairs'] == 17
+    assert paths.source_id.nunique() == inventory['sources'] == 3

@@ -35,9 +35,32 @@ Les 60 sources restent sans vérité terrain. Les fichiers de triage servent à
 prioriser la revue et à améliorer les caractéristiques, **pas à entraîner ni
 évaluer le modèle** tant que les dépendances et les labels ne sont pas vérifiés.
 
+## Chemins passant par des fonctions locales
+
+`scripts/80_triage_wild_call_paths.py` relie, dans un même contrat, un appel
+externe direct ou contenu dans une fonction locale à une écriture d'état
+directe ou contenue dans une autre fonction locale appelée ensuite. Sur les
+60 sources, il trouve **17 couples dans 3 sources** (`call_path_candidates.csv`).
+Cette recherche ne prouve ni que les deux opérations appartiennent au même
+chemin d'exécution, ni que le callback dispose du gaz ou des droits requis.
+
+| Source | Chemin signalé | Examen |
+|---|---|---|
+| [BetterDivs](https://github.com/smartbugs/smartbugs-wild/blob/91ec17573d3e0f42cc7d4a6d2883b941901c26e5/contracts/0x2a5eba587ac7c1153c22b5f75874b75233442749.sol) | `transfer` appelle `withdraw` ligne 166, puis modifie des soldes lignes 173–178. | `withdraw` met à jour les comptes lignes 134–136 puis envoie avec `.transfer` ligne 137. La limite de gaz de cet envoi réduit le risque de callback, sans démontrer la sûreté du contrat entier. Aucun positif établi. |
+| [X2Profit](https://github.com/smartbugs/smartbugs-wild/blob/91ec17573d3e0f42cc7d4a6d2883b941901c26e5/contracts/0x4b8705b0f740f7b51d746c0f626d06b8cf25814b.sol) | `returnDeposit` appelle `_payout` ligne 184, puis `_delete` ligne 187. | `_payout` met à jour `percentWithdrawn` avant les trois `.transfer` lignes 219–221 ; `_delete` efface ensuite l'utilisateur lignes 225–229. Le chemin interfonctionnel existe, mais les paiements utilisent `.transfer` et aucune exploitation n'est démontrée. Aucun positif établi. |
+| [Multipliers](https://github.com/smartbugs/smartbugs-wild/blob/91ec17573d3e0f42cc7d4a6d2883b941901c26e5/contracts/0x40d149f29f27d5da19b580ff642283b3c5753cea.sol) | Le fallback appelle `addDeposit` et `pay`, puis contient un appel à `withdrawPrize`. | Ces appels se trouvent dans des branches exclusives (`msg.value > 0` et `msg.value == 0`, lignes 161–175). Le simple ordre textuel crée donc un faux chemin. Les autres signaux `pay` et `withdrawPrize` sont discutés plus haut. |
+
+Un quatrième fichier candidat, `HydroCoin`, a été écarté après correction du
+repérage : `super.transfer` (ligne 405) désigne l'implémentation parente, pas
+un appel externe. Ces exemples montrent qu'il faut distinguer appels internes,
+conditions, état local et état persistant avant d'utiliser ces signaux dans le
+modèle. Aucun des 17 couples ne devient automatiquement un label.
+
 ## Autre appel riche en gaz examiné
 
-Le contrat [InstaLend](https://github.com/smartbugs/smartbugs-wild/blob/91ec17573d3e0f42cc7d4a6d2883b941901c26e5/contracts/0x45d8c21dee9011f97fbcfa7ba3ab87a61014c10e.sol)
+Le contrat [InstaLend](https://github.com/smartbugs/smartbugs-wild/blob/91ec17573d3e0f42cc7d4a6d2883b941901c26e5/contracts/0x45d8c21dee9011f97fbcfa7ba3ab87a61014c10e.sol),
+présent parmi les 160 candidats initiaux mais écarté quand la strate était
+pleine, a aussi été examiné à titre de contrôle. Il
 exécute `target.call(data)` à la ligne 238, après avoir activé
 `_inLendingMode` à la ligne 228. La fonction `lend` porte le modificateur
 `notInLendingMode` (lignes 201–203 et 219–226) et remet le verrou à zéro

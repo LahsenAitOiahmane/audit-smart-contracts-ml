@@ -1,0 +1,9 @@
+{
+  "queue_sha256": "2622637b56cecd08b70cab6e3f438d0f6450df15d18fe96998262802920fcf9d",
+  "candidates_sha256": "7d0327f1282cc7f5edfc6fa0f6263f2278c90c5a80c7874723bc6b26ac705909",
+  "candidate_pairs": 17,
+  "sources": 3,
+  "helper_call_pairs": 10,
+  "helper_write_pairs": 6,
+  "interpretation": "One-hop lexical path candidates only; no control flow, gas, alias, or exploit proof."
+}
