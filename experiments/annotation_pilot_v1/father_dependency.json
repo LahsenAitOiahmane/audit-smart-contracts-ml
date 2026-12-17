@@ -1,0 +1,11 @@
+{
+  "source_url": "https://raw.githubusercontent.com/smartbugs/smartbugs-wild/91ec17573d3e0f42cc7d4a6d2883b941901c26e5/contracts/0x7cdfa222f37f5c4cce49b3bbfc415e8c911d1cd8.sol",
+  "revision": "91ec17573d3e0f42cc7d4a6d2883b941901c26e5",
+  "contracts_tree_sha": "ebae91399ca76fa7ae37eb9c9f3ff9a5d6eae987",
+  "git_blob_sha1": "d4b3e21e364b4b946695b7fef220d6a3b7c1b285",
+  "source_sha256": "0107141240cdc25378308ad0642232ac40b897a36124720f6006873de36ed234",
+  "source_bytes": 8682,
+  "multipliers_source_id": "0x40d149f29f27d5da19b580ff642283b3c5753cea",
+  "address_match": true,
+  "review_scope": "Pinned source-level dependency only; deployed bytecode and exploitability are not established."
+}
