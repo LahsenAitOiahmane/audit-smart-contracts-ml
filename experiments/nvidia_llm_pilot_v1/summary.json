@@ -1,0 +1,37 @@
+{
+  "dataset": "RSD pinned d7c9496121931cff7c55b2047d18fb048fefe2cb",
+  "sample_count": 143,
+  "model": "nvidia/nemotron-3.5-decision-8b",
+  "threshold": 0.5,
+  "llm": {
+    "tp": 30,
+    "fp": 8,
+    "fn": 41,
+    "tn": 64,
+    "precision": 0.7894736842105263,
+    "recall": 0.4225352112676056,
+    "f1": 0.5504587155963303,
+    "balanced_accuracy": 0.6557120500782472,
+    "auc": 0.7545970266040689,
+    "average_precision": 0.7444427513495389
+  },
+  "archived_mixed_source_baseline": {
+    "tp": 19,
+    "fp": 11,
+    "fn": 52,
+    "tn": 61,
+    "precision": 0.6333333333333333,
+    "recall": 0.2676056338028169,
+    "f1": 0.37623762376237624,
+    "balanced_accuracy": 0.5574139280125195,
+    "auc": 0.5761932707355242,
+    "average_precision": 0.5526990421324912
+  },
+  "llm_median_latency_s": 0.305,
+  "f1_gain_family_bootstrap_95pct": [
+    -0.06154457018066306,
+    0.40234048481471163
+  ],
+  "bootstrap_unit": "RSD scenario prefix (00 to 15); 4000 paired resamples, seed 42",
+  "limitation": "RSD was previously inspected in this project; this is a retrospective benchmark, not independent prospective validation."
+}

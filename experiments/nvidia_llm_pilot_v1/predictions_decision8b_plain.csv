@@ -1,0 +1,17 @@
+case,family,truth,model,source_sha256,prediction,line,reason,score,latency_s,prompt_tokens,completion_tokens,status
+00_Basic_ree1.sol,00_Basic,1,nvidia/nemotron-3.5-decision-8b,3b8a9a07350d4d661dfcce240b5ad70f63eae8002be67796a3cfcb133a0f64ed,vulnerable,,,0.8872045937171068,0.336,,,ok
+00_Basic_safe1.sol,00_Basic,0,nvidia/nemotron-3.5-decision-8b,b877d610cc30e3be173355639169df88f6c5bae6414cc0bf1bdbf13d12b6e6b8,safe,,,0.11920292202211755,0.325,,,ok
+01_SingleMutex_ree1.sol,01_SingleMutex,1,nvidia/nemotron-3.5-decision-8b,e89a1c21e6c33176b69ffee8559e9c6762ff0ac37fdf03e8f0bc30d545abe2ee,safe,,,0.42250463481418826,0.296,,,ok
+01_SingleMutex_safe1.sol,01_SingleMutex,0,nvidia/nemotron-3.5-decision-8b,e6103adefe09e5cec233c100a0abd697d34077091855e8410289baf3a66bd82d,safe,,,0.37754066879814546,0.284,,,ok
+02_CrossMutex_ree1.sol,02_CrossMutex,1,nvidia/nemotron-3.5-decision-8b,0850f5d7685b17ec1c154afd3d9d4bdb7781c5f6f46632d1512e66c7c078a131,safe,,,0.3629692055196168,0.321,,,ok
+02_CrossMutex_safe1.sol,02_CrossMutex,0,nvidia/nemotron-3.5-decision-8b,67a947e371c852f4a6b231b2fb5e7bd480c03c5dfe553762c64ecb3286d767b9,safe,,,0.34864513533394575,0.444,,,ok
+04_CrossMod_ree1.sol,04_CrossMod,1,nvidia/nemotron-3.5-decision-8b,eb4aee9224725a9e505fa4f0fef394e2c9967bb734b5962f2e9de98fac9e4997,safe,,,0.3629692055196168,0.343,,,ok
+04_CrossMod_safe1.sol,04_CrossMod,0,nvidia/nemotron-3.5-decision-8b,9936e81646291b55a53bf4a611f1bec355dc1821eb614a463df5a3e69b768f16,safe,,,0.06754669864792355,0.297,,,ok
+07_MixedSend_ree1.sol,07_MixedSend,1,nvidia/nemotron-3.5-decision-8b,1d46ae14fd98839745d2cbcb07c5d1073195477c69d75da54b8aca7106789ef9,safe,,,0.25683199138751883,0.332,,,ok
+07_MixedSend_safe1.sol,07_MixedSend,0,nvidia/nemotron-3.5-decision-8b,58887dc3ca65116b80974387d2c173448dc342db13cf8880cd7d04449069301e,safe,,,0.11920289698969837,0.287,,,ok
+09_ERC20_ree1.sol,09_ERC20,1,nvidia/nemotron-3.5-decision-8b,760aa8f87ff07e496300ae50fcde51c4b8c2a1b59e671a4368c2e6025e25fed9,vulnerable,,,0.6370307944803831,0.284,,,ok
+09_ERC20_safe1.sol,09_ERC20,0,nvidia/nemotron-3.5-decision-8b,fee32b9b409636e9a85c49691ab1eca080df5169b467ff3032b7fc48a0fe818c,safe,,,0.05033062689957593,0.325,,,ok
+13_Loop_ree1.sol,13_Loop,1,nvidia/nemotron-3.5-decision-8b,e17ae442aa97c4f5fc5b80e0af391e6cbe421c01ca1e1a7aa98238543e599b48,safe,,,0.32082130082460697,0.314,,,ok
+13_Loop_safe1.sol,13_Loop,0,nvidia/nemotron-3.5-decision-8b,a1394f23192bad3f5b193b57158dea8f4f788d1570440c16643b54b5e48ed0c6,vulnerable,,,0.5,0.308,,,ok
+08_MixedTransfer_ree1.sol,08_MixedTransfer,1,nvidia/nemotron-3.5-decision-8b,ec4aef0b90ae8fda2e5700bc9c2416cddf9e7cbf486803fa2cb16e003ecbdd4d,vulnerable,,,0.5467381519846138,0.313,,,ok
+08_MixedTransfer_safe1.sol,08_MixedTransfer,0,nvidia/nemotron-3.5-decision-8b,eff946060a5bd219edec90e5e0fd8ebb3159407de45ddaa224b97aeb5a1637f9,safe,,,0.33458944125318596,0.286,,,ok

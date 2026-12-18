@@ -1,5 +1,16 @@
 # Audit intelligent des Smart Contracts par ML et analyse statique
 
+## Pilote LLM hébergé (réentrance)
+
+Un essai NVIDIA NIM sans téléchargement de modèle local compare trois endpoints
+sur des scénarios Solidity vérifiés. Le plus petit modèle exploitable testé,
+Nemotron 3.5 Decision 8B, obtient **F1 0,550** sur les 143 scénarios RSD contre
+**0,376** pour le candidat ML `mixed_source_v1`, mais ne détecte que **30 des 71**
+vulnérables. RSD était déjà connu pendant le développement : le résultat reste
+expérimental et n'est pas intégré à la décision de la démo. La commande pour un
+fichier Solidity est `python scripts/89_audit_solidity_nvidia.py contrat.sol`.
+Voir [protocole et limites](docs/nvidia_llm_pilot_2026-12-18.md).
+
 ## Vérification préalable d'une interaction externe
 
 Un contrôle exploratoire retire le signal du modèle avec graphe d'appels si
