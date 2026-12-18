@@ -9,6 +9,12 @@ Decision 8B atteint au mieux **0,707** de F1 (SmartBERT OU Decision 8B), sans
 validation indépendante ni gain net suffisant pour changer la démo. Voir le
 [protocole, les résultats et la reproduction](docs/hf_specialists_comparison_2026-12-18.md).
 
+Un [contrôle externe supplémentaire sur BlockBench v2](docs/blockbench_hf_external_2026-12-18.md)
+compte 3 sources positives distinctes et 97 négatives après exclusions.
+SmartBERT signale les 3 positives et 21 négatives ; TrustChain ne signale
+aucune source. Ce lot est trop petit en positifs pour confirmer la fiabilité
+du détecteur.
+
 ## Pilote LLM hébergé (réentrance)
 
 Un essai NVIDIA NIM sans téléchargement de modèle local compare trois endpoints

@@ -1,0 +1,10 @@
+{
+  "status": "frozen before model scoring",
+  "source": "https://github.com/Block-Bench/base",
+  "revision": "ed3e52800e2b0a171a69aeb9eee95a8eb068e54a",
+  "selection": "All data/v2/datasets/gs metadata with vulnerability_type=reentrancy and all data/v2/datasets/negative metadata with is_vulnerable=false; require a .sol source and at least one named Solidity function; deduplicate exact source SHA256, retaining the lexicographically first sample id; exclude any exact source SHA256 present in tracked experiment CSVs before this cohort was prepared.",
+  "models": "Pinned SmartBERTv2 and TrustChainAI checkpoints and preprocessing from experiments/hf_specialists_v1; no retraining or threshold changes.",
+  "decisions": "Argmax reentrancy for each model; prespecified AND and OR of local model decisions. No NVIDIA request.",
+  "metrics": "TP, FP, FN, TN, recall for the positive GS sources, false-positive rate for the negative sources, precision, F1, balanced accuracy for descriptive comparison; report exact numerator and denominator. Do not claim a representative deployment F1.",
+  "limitations": "The publisher labels the 100 negative files production_audited but gives no per-file audit references. Only three unique GS reentrancy sources are expected; related findings can share code and imported dependencies may be missing. This is an external stress test, not a definitive independent reliability estimate."
+}

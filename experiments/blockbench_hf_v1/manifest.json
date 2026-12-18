@@ -1,0 +1,723 @@
+{
+  "revision": "ed3e52800e2b0a171a69aeb9eee95a8eb068e54a",
+  "cases": [
+    {
+      "id": "gs_039",
+      "subset": "gs",
+      "truth": 1,
+      "source_sha256": "48a2a8b395c0c6841b0d43e6ae5c8d7782f5ca0147a2e3852c1a16b940602544",
+      "source_path": "data/v2/datasets/gs/contracts/gs_039.sol"
+    },
+    {
+      "id": "gs_040",
+      "subset": "gs",
+      "truth": 1,
+      "source_sha256": "6856406a47395f7c6356b74b0e31ca6420ee01be579e8c5f5dcd44bc8265d804",
+      "source_path": "data/v2/datasets/gs/contracts/gs_040.sol"
+    },
+    {
+      "id": "gs_061",
+      "subset": "gs",
+      "truth": 1,
+      "source_sha256": "a3658ae2f0cf398c72ee670c22d6b7c4e1a97d8bacafc95e2af50f38cde05c8e",
+      "source_path": "data/v2/datasets/gs/contracts/gs_061.sol"
+    },
+    {
+      "id": "neg_001",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "e612ee8701d9420c8b6b6180ba179d5da80a7a052dd7668f693b9e6dc6845874",
+      "source_path": "data/v2/datasets/negative/contracts/neg_001.sol"
+    },
+    {
+      "id": "neg_002",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "659955b33d44080d775c75c276efe9498435b62424fe9ce35d04960ae96a889c",
+      "source_path": "data/v2/datasets/negative/contracts/neg_002.sol"
+    },
+    {
+      "id": "neg_003",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "2df43e47a130799486825613839008f7edf67fb489451782393454271e6807ee",
+      "source_path": "data/v2/datasets/negative/contracts/neg_003.sol"
+    },
+    {
+      "id": "neg_004",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "e6e9a1f69c5d62cd52fc315088384a72531ead3b4773008df39fb356b6c71043",
+      "source_path": "data/v2/datasets/negative/contracts/neg_004.sol"
+    },
+    {
+      "id": "neg_005",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "43aea3379824f4437d088257f10e3b9ff3054e0ca9635265e51403b78a142245",
+      "source_path": "data/v2/datasets/negative/contracts/neg_005.sol"
+    },
+    {
+      "id": "neg_006",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "b3b63d8250c189067ae7a73f49239cc2d83860fa1030b11f0fd1e35820096435",
+      "source_path": "data/v2/datasets/negative/contracts/neg_006.sol"
+    },
+    {
+      "id": "neg_007",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "06f114477488a7a4c8c725bb3cc782a35c3ad90a10d4e5976d72d368a7a1f9ce",
+      "source_path": "data/v2/datasets/negative/contracts/neg_007.sol"
+    },
+    {
+      "id": "neg_008",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "01c825b6112a0968426570fd226fd47058cd512a6d6472134c0b8060f13f1537",
+      "source_path": "data/v2/datasets/negative/contracts/neg_008.sol"
+    },
+    {
+      "id": "neg_009",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "6d555a3f26bac62f141d7db447256cf7a1653deac35a85db334f8af41bfda269",
+      "source_path": "data/v2/datasets/negative/contracts/neg_009.sol"
+    },
+    {
+      "id": "neg_010",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "2804f50d55dbb8b5bbc853d48abbb860da32e58b517319a259f8eb06dd373c94",
+      "source_path": "data/v2/datasets/negative/contracts/neg_010.sol"
+    },
+    {
+      "id": "neg_011",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "5989c54e26504246561709fd58d50a690814d1999f89a02b5e3280718e21a416",
+      "source_path": "data/v2/datasets/negative/contracts/neg_011.sol"
+    },
+    {
+      "id": "neg_012",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "53e5fbce78227d3ea1e5249048a15965d52842ffcd007b463940d4ae5129df0a",
+      "source_path": "data/v2/datasets/negative/contracts/neg_012.sol"
+    },
+    {
+      "id": "neg_013",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "7f3f3d14c29c6b21474890b867e43ed0aa3b3b5d824b7cab072675ce555cead8",
+      "source_path": "data/v2/datasets/negative/contracts/neg_013.sol"
+    },
+    {
+      "id": "neg_014",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "998610e22dbb260df20116b6be409236f63f4c8868843e111d9971ded4b06de8",
+      "source_path": "data/v2/datasets/negative/contracts/neg_014.sol"
+    },
+    {
+      "id": "neg_015",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "03ce6700d7eeb2df72517288c63727f6bc0b77dcf5dfa19e78c961527fb1220d",
+      "source_path": "data/v2/datasets/negative/contracts/neg_015.sol"
+    },
+    {
+      "id": "neg_016",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "615716bf281d28b091a7c6adfb0319824817a686bf71a8954d105c2fd9551044",
+      "source_path": "data/v2/datasets/negative/contracts/neg_016.sol"
+    },
+    {
+      "id": "neg_017",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "685bc8acd4236a9e308e241a448ca1c0294003313b0c7245b41325d48170cf2b",
+      "source_path": "data/v2/datasets/negative/contracts/neg_017.sol"
+    },
+    {
+      "id": "neg_018",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "a0773013cee63e136bb363bf4b5357c7a60f1916cb54b4ede695a679296cc45c",
+      "source_path": "data/v2/datasets/negative/contracts/neg_018.sol"
+    },
+    {
+      "id": "neg_019",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "983f66c555ad42c897f934811283f9295e474b2e16ef95de07b0a6230375bebd",
+      "source_path": "data/v2/datasets/negative/contracts/neg_019.sol"
+    },
+    {
+      "id": "neg_020",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "93d21d347a45e8143f5f752683901901f7ebb720ac64b7d3dfd160a3cb7c2409",
+      "source_path": "data/v2/datasets/negative/contracts/neg_020.sol"
+    },
+    {
+      "id": "neg_021",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "c4644a147999247a92292bd4aefdff3b49d65f00a0df17d8eff5d2009342928f",
+      "source_path": "data/v2/datasets/negative/contracts/neg_021.sol"
+    },
+    {
+      "id": "neg_022",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "6713104aab6e34695bb8d31c0306649987f3e9b8e7a38a45644961140f4b937b",
+      "source_path": "data/v2/datasets/negative/contracts/neg_022.sol"
+    },
+    {
+      "id": "neg_023",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "e12e20b8fcfc3a2416c4f9ef92692c4f3b0274729037a8b82f4c4ccce6d799cd",
+      "source_path": "data/v2/datasets/negative/contracts/neg_023.sol"
+    },
+    {
+      "id": "neg_024",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "9910b6b806b3d20ae4e2830ff92505b7fa3278b5af1b9e444e2f41a12dda3847",
+      "source_path": "data/v2/datasets/negative/contracts/neg_024.sol"
+    },
+    {
+      "id": "neg_025",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "5e7f52db5be37b8914fbb54817b5fb67ac330ac464dc9f2173d9b9d121102bb1",
+      "source_path": "data/v2/datasets/negative/contracts/neg_025.sol"
+    },
+    {
+      "id": "neg_026",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "605881f9a885ad979c4227307a7dc8fc30590710841d51895e117b8582fc45fa",
+      "source_path": "data/v2/datasets/negative/contracts/neg_026.sol"
+    },
+    {
+      "id": "neg_028",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "41d9e9869aaf7de645493aff15d2974d489a1ade919225b0e18ea4717bf113d9",
+      "source_path": "data/v2/datasets/negative/contracts/neg_028.sol"
+    },
+    {
+      "id": "neg_029",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "37e29017b642c2a48141190fe33bdf0fa8a4cc8a5c04bfb12946058e8f4a062b",
+      "source_path": "data/v2/datasets/negative/contracts/neg_029.sol"
+    },
+    {
+      "id": "neg_030",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "b013646842e5c4f3a8f5f89bf109cc13e6cabd07b43488161b801abd919279d2",
+      "source_path": "data/v2/datasets/negative/contracts/neg_030.sol"
+    },
+    {
+      "id": "neg_031",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "ac326ee98c6416f99119cd4bf13e02d1dce45f95227895752c9a7c0833b31141",
+      "source_path": "data/v2/datasets/negative/contracts/neg_031.sol"
+    },
+    {
+      "id": "neg_032",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "f60e8f6456701c0f8b0e4e09fc147b66380fde7f1f8861546a92c20376cc9540",
+      "source_path": "data/v2/datasets/negative/contracts/neg_032.sol"
+    },
+    {
+      "id": "neg_036",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "93961daac1c813c688d85a8d841d7c12362e27ddb72dd0ceeea6240af4817aea",
+      "source_path": "data/v2/datasets/negative/contracts/neg_036.sol"
+    },
+    {
+      "id": "neg_037",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "1ff0e18c6a9b2b1ef43b5849fbf0033ca60b0be9494dd2592540c016a8400436",
+      "source_path": "data/v2/datasets/negative/contracts/neg_037.sol"
+    },
+    {
+      "id": "neg_038",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "ddae87905e429c7e916da454e591acc222e182c87e96dc7ec0889476ff7b438f",
+      "source_path": "data/v2/datasets/negative/contracts/neg_038.sol"
+    },
+    {
+      "id": "neg_039",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "80db4b6d1b2ef3f1f4134cef76f90413449d9d150426409d45f3f3c729f8a9cb",
+      "source_path": "data/v2/datasets/negative/contracts/neg_039.sol"
+    },
+    {
+      "id": "neg_040",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "1ab8d228f0fd8f060da528cf2af05665cde3decbd32877a9c2073f346e7e3af8",
+      "source_path": "data/v2/datasets/negative/contracts/neg_040.sol"
+    },
+    {
+      "id": "neg_041",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "398dbebcc9917125ff0ad5fbe72ff21ae86a2bd9713400f978ad2684e3d8526e",
+      "source_path": "data/v2/datasets/negative/contracts/neg_041.sol"
+    },
+    {
+      "id": "neg_044",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "81ab9c78a8e6997e0a50c5733387e4b7195d46b03610dced64f27e9a18ca76d1",
+      "source_path": "data/v2/datasets/negative/contracts/neg_044.sol"
+    },
+    {
+      "id": "neg_045",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "2b4bcc6fb96017f7fd09527a7f3ac9939088837487f4cb62977002575994304b",
+      "source_path": "data/v2/datasets/negative/contracts/neg_045.sol"
+    },
+    {
+      "id": "neg_046",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "46d1aec62956276912cecff1f17708a465b9618d7bc1e81e6c43861d58fae7f6",
+      "source_path": "data/v2/datasets/negative/contracts/neg_046.sol"
+    },
+    {
+      "id": "neg_047",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "abbcf72ba3d2a9f2589967016156b13a9b9019f5a014f12ce7db4370efe76b68",
+      "source_path": "data/v2/datasets/negative/contracts/neg_047.sol"
+    },
+    {
+      "id": "neg_048",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "36dea939ca90f5eaaaffb2289ea63b456f265896fb103cca4acc01cd0f69339b",
+      "source_path": "data/v2/datasets/negative/contracts/neg_048.sol"
+    },
+    {
+      "id": "neg_049",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "d2670a37e18d311bd9197d8eb98d3122e2feb38fc86a1bdaf0c28a09066fd57c",
+      "source_path": "data/v2/datasets/negative/contracts/neg_049.sol"
+    },
+    {
+      "id": "neg_050",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "4288ed018ef084743291b9f7eeec1bff8b9c26d6463fed6fd1986b4848e9f50a",
+      "source_path": "data/v2/datasets/negative/contracts/neg_050.sol"
+    },
+    {
+      "id": "neg_051",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "40956937619ad2fe60136aa782641b69385472554b27ead8b011c237986bb143",
+      "source_path": "data/v2/datasets/negative/contracts/neg_051.sol"
+    },
+    {
+      "id": "neg_052",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "b19a26b31b171b2e95ea237a64519cecc7fc69213d25df0a078f43cd0ed3aa06",
+      "source_path": "data/v2/datasets/negative/contracts/neg_052.sol"
+    },
+    {
+      "id": "neg_054",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "9486415596ad2470e6ea6b2a4f65efff2d1305c41ca5b0c266042d808d683e45",
+      "source_path": "data/v2/datasets/negative/contracts/neg_054.sol"
+    },
+    {
+      "id": "neg_055",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "f4e3ec2aac5f7c2df65c6cb314365a80727a4c65e9c5af1ca0e30200bb001fa3",
+      "source_path": "data/v2/datasets/negative/contracts/neg_055.sol"
+    },
+    {
+      "id": "neg_057",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "d2e0d49f82ac2b7c653fd964507c70bfd8162155fbf511bb6fb57022377c40b0",
+      "source_path": "data/v2/datasets/negative/contracts/neg_057.sol"
+    },
+    {
+      "id": "neg_058",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "b40e4112827e0d70c564f51e5d8a6fbec703990595fa87cc2139848c9a9ed91f",
+      "source_path": "data/v2/datasets/negative/contracts/neg_058.sol"
+    },
+    {
+      "id": "neg_059",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "a0b9cd65ae2f4b0e21dba62e7f7a055f6832ec229a8b809a066bd06c01c35457",
+      "source_path": "data/v2/datasets/negative/contracts/neg_059.sol"
+    },
+    {
+      "id": "neg_060",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "8a78b9c123c2c1836af715b1cfa22843853ffff1a53be1f5220c470b4f6576ed",
+      "source_path": "data/v2/datasets/negative/contracts/neg_060.sol"
+    },
+    {
+      "id": "neg_061",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "28b10dbebc3381fef0c4ccfe241d0195888e857cd91c8e89b3d31c7d0101b1da",
+      "source_path": "data/v2/datasets/negative/contracts/neg_061.sol"
+    },
+    {
+      "id": "neg_062",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "377eb972c1391b006f9ab220a772ec58a81e2a4d49556b8c53f78dc62aa44d5d",
+      "source_path": "data/v2/datasets/negative/contracts/neg_062.sol"
+    },
+    {
+      "id": "neg_063",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "f8cc9ee3eb8faab9ea07a3148be6ce4e1588c28a7a420ad7204657cb1d79e49d",
+      "source_path": "data/v2/datasets/negative/contracts/neg_063.sol"
+    },
+    {
+      "id": "neg_064",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "7f96f78dc0e27346b881fc742171d81bad5279ae48334f6d0659716cc0bb1c33",
+      "source_path": "data/v2/datasets/negative/contracts/neg_064.sol"
+    },
+    {
+      "id": "neg_065",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "0836a586611315b99d87f9a2f27482a0a477881b0366aaf09d8e78b0bae6c158",
+      "source_path": "data/v2/datasets/negative/contracts/neg_065.sol"
+    },
+    {
+      "id": "neg_066",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "2eb4abd7d59db9edea84328fbb7a9fdb530930974f4b424b8ce24793b1cdc25f",
+      "source_path": "data/v2/datasets/negative/contracts/neg_066.sol"
+    },
+    {
+      "id": "neg_068",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "5495078ba02f9de1fceee8c140278fc0c923c2ad41bb3573f03e200562a703d0",
+      "source_path": "data/v2/datasets/negative/contracts/neg_068.sol"
+    },
+    {
+      "id": "neg_070",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "5656d2880efc3811e33a82b2d154e35b320967a18ff4398ba5bdfb22e9aa368d",
+      "source_path": "data/v2/datasets/negative/contracts/neg_070.sol"
+    },
+    {
+      "id": "neg_071",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "96f85c8077cbe0751b53adcbf31eb543be949fd9d9f57aeff8b23869fba89c70",
+      "source_path": "data/v2/datasets/negative/contracts/neg_071.sol"
+    },
+    {
+      "id": "neg_072",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "3f944190103e5a683ebad248358e705d08c716b84f5981c53d9cf53c847bbadd",
+      "source_path": "data/v2/datasets/negative/contracts/neg_072.sol"
+    },
+    {
+      "id": "neg_073",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "4c80e76b3b33ddc6e8433455e0e025d4c172252e2bb8c2e64e5395c6cefa89f6",
+      "source_path": "data/v2/datasets/negative/contracts/neg_073.sol"
+    },
+    {
+      "id": "neg_074",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "d5ee9ec54431799df97f0bdafd5c9a77885235041c08f804ced967c34b05172e",
+      "source_path": "data/v2/datasets/negative/contracts/neg_074.sol"
+    },
+    {
+      "id": "neg_075",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "62b9f2017fba29e50bbbdb50e53bc91a9b51ac7db2ad3873b623c5e254840686",
+      "source_path": "data/v2/datasets/negative/contracts/neg_075.sol"
+    },
+    {
+      "id": "neg_076",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "527f003f9d898ff8b4e50de8a5849fa2366f233b413773b03231cf54e8c5ed87",
+      "source_path": "data/v2/datasets/negative/contracts/neg_076.sol"
+    },
+    {
+      "id": "neg_077",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "8221e892fa15fa15a1c8f5bda9821071d7c218e37bb07e6c784732317d7d1cb3",
+      "source_path": "data/v2/datasets/negative/contracts/neg_077.sol"
+    },
+    {
+      "id": "neg_079",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "ec1e5de6903e968b9bdba6d307d8a84e16ba693e04db0c10b16ebe32f9db6cd0",
+      "source_path": "data/v2/datasets/negative/contracts/neg_079.sol"
+    },
+    {
+      "id": "neg_080",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "8a90ac2e66e192c3681294c746c236dabf64fb3cc390afb173a8795165257b18",
+      "source_path": "data/v2/datasets/negative/contracts/neg_080.sol"
+    },
+    {
+      "id": "neg_081",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "9505d06fd85c1706eb399761552f525604132996e4455d9a1fe44788c8bff4de",
+      "source_path": "data/v2/datasets/negative/contracts/neg_081.sol"
+    },
+    {
+      "id": "neg_083",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "2cf839f69ac3fc00166d92aa48ae70074e9ada8280a2c322eabff18b71565fc4",
+      "source_path": "data/v2/datasets/negative/contracts/neg_083.sol"
+    },
+    {
+      "id": "neg_084",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "08142b58aca69cb6b90abfebd83f83cca9e8f548173da1f69e76dd7d33aa9a2e",
+      "source_path": "data/v2/datasets/negative/contracts/neg_084.sol"
+    },
+    {
+      "id": "neg_085",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "34b4897f688125a82ce0c2d477e46dc443f52de78041afd7e7121c08a3d25162",
+      "source_path": "data/v2/datasets/negative/contracts/neg_085.sol"
+    },
+    {
+      "id": "neg_086",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "c8fccac00feb52d8cf30d7e1fd4369ea671e3dcb9ce0c4368c8e22aa843041ea",
+      "source_path": "data/v2/datasets/negative/contracts/neg_086.sol"
+    },
+    {
+      "id": "neg_087",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "3dfcef9a674442f41828fd98a093a3738b7a131251a1435fcdc735b701b9acc0",
+      "source_path": "data/v2/datasets/negative/contracts/neg_087.sol"
+    },
+    {
+      "id": "neg_088",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "15bec8fa0eaa8ac4131a136e8fd8a81e80ef3fe1713df241d91cc426b4b38c86",
+      "source_path": "data/v2/datasets/negative/contracts/neg_088.sol"
+    },
+    {
+      "id": "neg_089",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "e03b4718c2f5aa937d545e36792b80ff153d40f9225b187080486500897c0136",
+      "source_path": "data/v2/datasets/negative/contracts/neg_089.sol"
+    },
+    {
+      "id": "neg_090",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "0974c840b817ee88172ff30b1f21a56ab8710af0d402cd70d4b2f0425cd0e067",
+      "source_path": "data/v2/datasets/negative/contracts/neg_090.sol"
+    },
+    {
+      "id": "neg_091",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "8381fdd466612a2ea208c42e9743ec8536d9c7f489513c4cd66d78d2724349d2",
+      "source_path": "data/v2/datasets/negative/contracts/neg_091.sol"
+    },
+    {
+      "id": "neg_092",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "b3485b83a6f2946209a37877cac0f2c1c94c2357fdf59665a0b38dda127bcca5",
+      "source_path": "data/v2/datasets/negative/contracts/neg_092.sol"
+    },
+    {
+      "id": "neg_094",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "e4b3dcf7652b5d3ff2f5ad1f1a9b09338a6d48cbfc5d31e2f405a02079cf0ca8",
+      "source_path": "data/v2/datasets/negative/contracts/neg_094.sol"
+    },
+    {
+      "id": "neg_095",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "bad7b2ff27618fb363fc93ddec1a95d896d98fb0ed07db127909977684ac69b9",
+      "source_path": "data/v2/datasets/negative/contracts/neg_095.sol"
+    },
+    {
+      "id": "neg_096",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "10557e3d378381bc915f30140f9cf464e8dd80d5d0c19f9a788482ffc973a56d",
+      "source_path": "data/v2/datasets/negative/contracts/neg_096.sol"
+    },
+    {
+      "id": "neg_097",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "4fe1067de6c02d44db2dcce60df2d2625fd291f9ce4613120b4a36aae35b815d",
+      "source_path": "data/v2/datasets/negative/contracts/neg_097.sol"
+    },
+    {
+      "id": "neg_098",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "5f3598c9ae70cd045e356a6a0d9c501b8db07db6025a2ebc22bb9069167a7ce2",
+      "source_path": "data/v2/datasets/negative/contracts/neg_098.sol"
+    },
+    {
+      "id": "neg_099",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "662ffb5c63e77f103f5231a296ed228cb770aee01005f658cb5325216293b3a1",
+      "source_path": "data/v2/datasets/negative/contracts/neg_099.sol"
+    },
+    {
+      "id": "neg_100",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "f07468e856417892fa01f1d152dc03fca27c2d4a80f40d26ee7384a77a76f56c",
+      "source_path": "data/v2/datasets/negative/contracts/neg_100.sol"
+    },
+    {
+      "id": "neg_101",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "26bec4b742f3aa7c7523888f252de5ef9d1f79299af59967c2faaa9b79d69c50",
+      "source_path": "data/v2/datasets/negative/contracts/neg_101.sol"
+    },
+    {
+      "id": "neg_102",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "1e50aab48bf1f819ab27b55cc10b760b0e07760b16c07e52077fe33a0e7ac53f",
+      "source_path": "data/v2/datasets/negative/contracts/neg_102.sol"
+    },
+    {
+      "id": "neg_103",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "2734e4e101397effeea6bd7582206dc3d42aad1516a62653a9b6e0a8fe503dca",
+      "source_path": "data/v2/datasets/negative/contracts/neg_103.sol"
+    },
+    {
+      "id": "neg_104",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "f02dee8439c9fc32003607ac5899b38e46ce46b6e6d938fca846e7625a40c743",
+      "source_path": "data/v2/datasets/negative/contracts/neg_104.sol"
+    },
+    {
+      "id": "neg_105",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "f86170d26561eb62c55f8ddb73a19de6828319cfe5aae660b9041070f510f276",
+      "source_path": "data/v2/datasets/negative/contracts/neg_105.sol"
+    },
+    {
+      "id": "neg_106",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "f0892a186a1d83cd2c558f7c0e96057697758db7ba8541b3f331aaf30c2397ad",
+      "source_path": "data/v2/datasets/negative/contracts/neg_106.sol"
+    },
+    {
+      "id": "neg_107",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "84ea1c9459afcbd76a762d6dcd53cbfa542b6a7e278a2c6ca5be992dada7089d",
+      "source_path": "data/v2/datasets/negative/contracts/neg_107.sol"
+    },
+    {
+      "id": "neg_108",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "51423626ab7edaad80cff9903f205dc2e774343997467d2b3b740246b812a9c8",
+      "source_path": "data/v2/datasets/negative/contracts/neg_108.sol"
+    },
+    {
+      "id": "neg_109",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "6f77876861558ad379e0805fc93b2d430f36636d4a86479bb540d8ed7389c314",
+      "source_path": "data/v2/datasets/negative/contracts/neg_109.sol"
+    },
+    {
+      "id": "neg_110",
+      "subset": "negative",
+      "truth": 0,
+      "source_sha256": "2ce77e6be75dc39dcfb419ded7a6765885347fee5589ec9f2cfb42f6d38c6f68",
+      "source_path": "data/v2/datasets/negative/contracts/neg_110.sol"
+    }
+  ],
+  "exclusions": [
+    {
+      "id": "neg_053",
+      "reason": "no_named_function"
+    },
+    {
+      "id": "neg_069",
+      "reason": "no_named_function"
+    },
+    {
+      "id": "neg_078",
+      "reason": "no_named_function"
+    },
+    {
+      "id": "gs_044",
+      "reason": "duplicate_source"
+    }
+  ]
+}

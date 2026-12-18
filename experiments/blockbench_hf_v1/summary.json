@@ -1,0 +1,82 @@
+{
+  "revision": "ed3e52800e2b0a171a69aeb9eee95a8eb068e54a",
+  "positive_sources": 3,
+  "negative_sources": 97,
+  "smartbert": {
+    "tp": 3,
+    "fp": 21,
+    "fn": 0,
+    "tn": 76,
+    "positive_recall": 1.0,
+    "positive_recall_95pct_exact": [
+      0.2924017738212866,
+      1
+    ],
+    "negative_false_positive_rate": 0.21649484536082475,
+    "negative_false_positive_rate_95pct_exact": [
+      0.13928996889194534,
+      0.3116958497833515
+    ],
+    "precision": 0.125,
+    "f1_descriptive": 0.2222222222222222,
+    "balanced_accuracy": 0.8917525773195876
+  },
+  "trustchain": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "tn": 97,
+    "positive_recall": 0.0,
+    "positive_recall_95pct_exact": [
+      0,
+      0.7075982261787133
+    ],
+    "negative_false_positive_rate": 0.0,
+    "negative_false_positive_rate_95pct_exact": [
+      0,
+      0.03731563690873607
+    ],
+    "precision": 0,
+    "f1_descriptive": 0.0,
+    "balanced_accuracy": 0.5
+  },
+  "and": {
+    "tp": 0,
+    "fp": 0,
+    "fn": 3,
+    "tn": 97,
+    "positive_recall": 0.0,
+    "positive_recall_95pct_exact": [
+      0,
+      0.7075982261787133
+    ],
+    "negative_false_positive_rate": 0.0,
+    "negative_false_positive_rate_95pct_exact": [
+      0,
+      0.03731563690873607
+    ],
+    "precision": 0,
+    "f1_descriptive": 0.0,
+    "balanced_accuracy": 0.5
+  },
+  "or": {
+    "tp": 3,
+    "fp": 21,
+    "fn": 0,
+    "tn": 76,
+    "positive_recall": 1.0,
+    "positive_recall_95pct_exact": [
+      0.2924017738212866,
+      1
+    ],
+    "negative_false_positive_rate": 0.21649484536082475,
+    "negative_false_positive_rate_95pct_exact": [
+      0.13928996889194534,
+      0.3116958497833515
+    ],
+    "precision": 0.125,
+    "f1_descriptive": 0.2222222222222222,
+    "balanced_accuracy": 0.8917525773195876
+  },
+  "note": "Only a few unique positive sources and an enriched negative set. F1 is descriptive, not a deployment estimate."
+}

@@ -1,0 +1,4 @@
+id,contract,function,start_line,score_reentrancy,decision,status
+gs_039,StakingBase,_withdraw,959,0.175757751,0,ok
+gs_040,ServiceManager,create,198,0.53410238,1,ok
+gs_061,CollateralTracker,settleLiquidation,1269,0.894598126,1,ok
