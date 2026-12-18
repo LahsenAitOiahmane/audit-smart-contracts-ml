@@ -1,0 +1,17 @@
+case,family,truth,source_sha256,model,score_reentrancy,decision,predicted_focus,status,latency_s,rss_mb
+00_Basic_ree1.sol,00_Basic,1,3b8a9a07350d4d661dfcce240b5ad70f63eae8002be67796a3cfcb133a0f64ed,trustchain,0.99709022,1,reentrancy,ok,0.739,818.8
+00_Basic_safe1.sol,00_Basic,0,b877d610cc30e3be173355639169df88f6c5bae6414cc0bf1bdbf13d12b6e6b8,trustchain,0.997310042,1,reentrancy,ok,0.484,819.0
+01_SingleMutex_ree1.sol,01_SingleMutex,1,e89a1c21e6c33176b69ffee8559e9c6762ff0ac37fdf03e8f0bc30d545abe2ee,trustchain,0.98771286,1,reentrancy,ok,0.8,825.0
+01_SingleMutex_safe1.sol,01_SingleMutex,0,e6103adefe09e5cec233c100a0abd697d34077091855e8410289baf3a66bd82d,trustchain,0.99442023,1,reentrancy,ok,0.86,825.5
+02_CrossMutex_ree1.sol,02_CrossMutex,1,0850f5d7685b17ec1c154afd3d9d4bdb7781c5f6f46632d1512e66c7c078a131,trustchain,0.99223882,1,reentrancy,ok,1.178,826.5
+02_CrossMutex_safe1.sol,02_CrossMutex,0,67a947e371c852f4a6b231b2fb5e7bd480c03c5dfe553762c64ecb3286d767b9,trustchain,0.996821284,1,reentrancy,ok,0.797,829.2
+04_CrossMod_ree1.sol,04_CrossMod,1,eb4aee9224725a9e505fa4f0fef394e2c9967bb734b5962f2e9de98fac9e4997,trustchain,0.9968732,1,reentrancy,ok,1.08,830.0
+04_CrossMod_safe1.sol,04_CrossMod,0,9936e81646291b55a53bf4a611f1bec355dc1821eb614a463df5a3e69b768f16,trustchain,0.996271849,1,reentrancy,ok,1.005,830.9
+07_MixedSend_ree1.sol,07_MixedSend,1,1d46ae14fd98839745d2cbcb07c5d1073195477c69d75da54b8aca7106789ef9,trustchain,0.997075081,1,reentrancy,ok,0.709,831.6
+07_MixedSend_safe1.sol,07_MixedSend,0,58887dc3ca65116b80974387d2c173448dc342db13cf8880cd7d04449069301e,trustchain,0.997193694,1,reentrancy,ok,0.614,831.6
+09_ERC20_ree1.sol,09_ERC20,1,760aa8f87ff07e496300ae50fcde51c4b8c2a1b59e671a4368c2e6025e25fed9,trustchain,0.39779827,0,other,ok,1.174,831.1
+09_ERC20_safe1.sol,09_ERC20,0,fee32b9b409636e9a85c49691ab1eca080df5169b467ff3032b7fc48a0fe818c,trustchain,0.956599534,1,reentrancy,ok,1.36,828.8
+13_Loop_ree1.sol,13_Loop,1,e17ae442aa97c4f5fc5b80e0af391e6cbe421c01ca1e1a7aa98238543e599b48,trustchain,0.612640977,1,reentrancy,ok,0.852,827.3
+13_Loop_safe1.sol,13_Loop,0,a1394f23192bad3f5b193b57158dea8f4f788d1570440c16643b54b5e48ed0c6,trustchain,0.916059732,1,reentrancy,ok,0.729,827.9
+08_MixedTransfer_ree1.sol,08_MixedTransfer,1,ec4aef0b90ae8fda2e5700bc9c2416cddf9e7cbf486803fa2cb16e003ecbdd4d,trustchain,0.996673703,1,reentrancy,ok,0.638,827.9
+08_MixedTransfer_safe1.sol,08_MixedTransfer,0,eff946060a5bd219edec90e5e0fd8ebb3159407de45ddaa224b97aeb5a1637f9,trustchain,0.997333169,1,reentrancy,ok,0.611,823.6

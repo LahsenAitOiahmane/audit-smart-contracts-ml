@@ -1,5 +1,14 @@
 # Audit intelligent des Smart Contracts par ML et analyse statique
 
+## Comparaison de modèles spécialisés sur CPU
+
+SmartBERTv2 et TrustChainAI ont été exécutés localement sur les mêmes 143
+contrats RSD, avec moins de 1 Go de RAM chacun. Leur F1 de réentrance est
+respectivement **0,701** et **0,621**. Une fusion simple avec le pilote NVIDIA
+Decision 8B atteint au mieux **0,707** de F1 (SmartBERT OU Decision 8B), sans
+validation indépendante ni gain net suffisant pour changer la démo. Voir le
+[protocole, les résultats et la reproduction](docs/hf_specialists_comparison_2026-12-18.md).
+
 ## Pilote LLM hébergé (réentrance)
 
 Un essai NVIDIA NIM sans téléchargement de modèle local compare trois endpoints

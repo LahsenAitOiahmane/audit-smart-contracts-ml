@@ -1,0 +1,17 @@
+case,family,truth,source_sha256,model,score_reentrancy,decision,predicted_focus,status,latency_s,rss_mb
+00_Basic_ree1.sol,00_Basic,1,3b8a9a07350d4d661dfcce240b5ad70f63eae8002be67796a3cfcb133a0f64ed,smartbert,0.99813807,1,withdraw,ok,0.339,595.6
+00_Basic_safe1.sol,00_Basic,0,b877d610cc30e3be173355639169df88f6c5bae6414cc0bf1bdbf13d12b6e6b8,smartbert,0.118459538,0,withdraw,ok,0.298,601.2
+01_SingleMutex_ree1.sol,01_SingleMutex,1,e89a1c21e6c33176b69ffee8559e9c6762ff0ac37fdf03e8f0bc30d545abe2ee,smartbert,0.997734547,1,withdraw,ok,0.416,603.8
+01_SingleMutex_safe1.sol,01_SingleMutex,0,e6103adefe09e5cec233c100a0abd697d34077091855e8410289baf3a66bd82d,smartbert,0.998381615,1,withdraw,ok,0.339,605.7
+02_CrossMutex_ree1.sol,02_CrossMutex,1,0850f5d7685b17ec1c154afd3d9d4bdb7781c5f6f46632d1512e66c7c078a131,smartbert,0.998381615,1,withdraw,ok,0.6,605.7
+02_CrossMutex_safe1.sol,02_CrossMutex,0,67a947e371c852f4a6b231b2fb5e7bd480c03c5dfe553762c64ecb3286d767b9,smartbert,0.998069942,1,withdraw,ok,0.478,606.0
+04_CrossMod_ree1.sol,04_CrossMod,1,eb4aee9224725a9e505fa4f0fef394e2c9967bb734b5962f2e9de98fac9e4997,smartbert,0.998273253,1,withdraw,ok,0.483,606.4
+04_CrossMod_safe1.sol,04_CrossMod,0,9936e81646291b55a53bf4a611f1bec355dc1821eb614a463df5a3e69b768f16,smartbert,0.182810754,0,withdraw,ok,0.47,606.4
+07_MixedSend_ree1.sol,07_MixedSend,1,1d46ae14fd98839745d2cbcb07c5d1073195477c69d75da54b8aca7106789ef9,smartbert,0.998864532,1,withdraw,ok,0.364,606.6
+07_MixedSend_safe1.sol,07_MixedSend,0,58887dc3ca65116b80974387d2c173448dc342db13cf8880cd7d04449069301e,smartbert,0.966310382,1,withdraw,ok,0.336,606.6
+09_ERC20_ree1.sol,09_ERC20,1,760aa8f87ff07e496300ae50fcde51c4b8c2a1b59e671a4368c2e6025e25fed9,smartbert,0.521285117,1,donateTokens,ok,0.516,606.8
+09_ERC20_safe1.sol,09_ERC20,0,fee32b9b409636e9a85c49691ab1eca080df5169b467ff3032b7fc48a0fe818c,smartbert,0.001602926,0,transferFrom,ok,1.444,607.0
+13_Loop_ree1.sol,13_Loop,1,e17ae442aa97c4f5fc5b80e0af391e6cbe421c01ca1e1a7aa98238543e599b48,smartbert,0.994700313,1,payAll,ok,0.419,610.5
+13_Loop_safe1.sol,13_Loop,0,a1394f23192bad3f5b193b57158dea8f4f788d1570440c16643b54b5e48ed0c6,smartbert,0.25014779,0,payAll,ok,0.375,610.9
+08_MixedTransfer_ree1.sol,08_MixedTransfer,1,ec4aef0b90ae8fda2e5700bc9c2416cddf9e7cbf486803fa2cb16e003ecbdd4d,smartbert,0.999111474,1,withdraw,ok,0.285,610.9
+08_MixedTransfer_safe1.sol,08_MixedTransfer,0,eff946060a5bd219edec90e5e0fd8ebb3159407de45ddaa224b97aeb5a1637f9,smartbert,0.992028296,1,withdraw,ok,0.288,610.9

@@ -1,0 +1,17 @@
+case,family,truth,source_sha256,model,score_reentrancy,decision,predicted_focus,status,latency_s,rss_mb
+00_BasicFold_ree1.sol,00_BasicFold,1,c83c55de04112e15d8fe184668b1dfa7aecaac0495354c95fefb9b05c9e7f087,trustchain,0.996389389,1,reentrancy,ok,0.66,819.4
+00_BasicFold_safe1.sol,00_BasicFold,0,c6891dded0ccd4d78b2ef324bb33bdc6f91a1ddb4be792c797d0f54bd4a0138e,trustchain,0.997428,1,reentrancy,ok,0.51,819.4
+00_BasicNoChecks_ree1.sol,00_BasicNoChecks,1,c1d6d051057d9a47ed7533895f204fe38a09519be8f83aa20a8493b3009e5e4b,trustchain,0.995792031,1,reentrancy,ok,0.482,819.5
+00_BasicNoChecks_safe1.sol,00_BasicNoChecks,0,3b458c937ec56402bc02f3475eb0dc109a6a886bf6a0eca0e142fca0786e554d,trustchain,0.996890008,1,reentrancy,ok,0.49,817.3
+03_SingleMod_ree1.sol,03_SingleMod,1,e0dc119d6725e412fe578837d3d5b678f35ab1ada4ec0dc593612267eab99d92,trustchain,0.992439151,1,reentrancy,ok,0.884,825.4
+03_SingleMod_safe1.sol,03_SingleMod,0,36b8890e240e706ade24a07ecbbe149847bb0059627309ada83c69549822deae,trustchain,0.99657464,1,reentrancy,ok,0.758,827.2
+09_ERC20Staking_ree1.sol,09_ERC20Staking,1,67d3002405e317b9d41097f84e3b3cf73fba851f1c36b3b7083cc4d4073d35ee,trustchain,0.651548088,1,reentrancy,ok,1.259,834.1
+09_ERC20Staking_safe1.sol,09_ERC20Staking,0,db0b7f98ee86ba29331d7d1fa446705489780fa3b3e6c05fa0dc87541bcb2876,trustchain,0.864161611,1,reentrancy,ok,1.165,827.0
+09_ERC20OnlyOnce_ree1.sol,09_ERC20OnlyOnce,1,90da5ee855552144a333121b98b00b6d9a05135a5e0f859ff744016dd8538cec,trustchain,0.303634942,0,other,ok,0.945,829.2
+09_ERC20OnlyOnce_safe1.sol,09_ERC20OnlyOnce,0,e437207a32e5658669acaaf9d3684539e76ead610217f155d0d5618a960561a3,trustchain,0.048940744,0,other,ok,1.305,832.2
+12_OnlyOwner_ree1.sol,12_OnlyOwner,1,420f7a3f6d176d414b6fd50c8a0c1377595c27a56f12900d9a7f2db7025e33cc,trustchain,0.015150072,0,other,ok,1.335,827.1
+12_OnlyOwner_safe1.sol,12_OnlyOwner,0,6ccfc491a843d4703289d22a63242da73b3550e7a4f3d3fc382ca58f261624b3,trustchain,0.003729054,0,other,ok,1.431,827.1
+13_LoopCrossMutex_ree1.sol,13_LoopCrossMutex,1,8bf79ed172d3192684edce4de0cfadf8b7b5ea526cb658d55f5856e8be5ccdb0,trustchain,0.966157138,1,reentrancy,ok,1.09,831.7
+13_LoopCrossMutex_safe1.sol,13_LoopCrossMutex,0,fb3098aa70736dac51338923a9ebba4109ba29dbedbcfcb946b77da0cb7d039e,trustchain,0.987949491,1,reentrancy,ok,1.079,831.4
+15_ReadOnlyStaticcall_ree1.sol,15_ReadOnlyStaticcall,1,c009f04702e19fad2588d73c6e285d5c0cb964d531de3d62c762dcb58d1bee32,trustchain,0.006223534,0,other,ok,1.299,827.4
+15_ReadOnlyStaticcall_safe1.sol,15_ReadOnlyStaticcall,0,dcdc8f39a3d23e141302d4406b03360b831a9b453a914687ca1ad59d6654cda3,trustchain,0.002189366,0,other,ok,1.294,827.5

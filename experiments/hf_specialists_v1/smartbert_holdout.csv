@@ -1,0 +1,17 @@
+case,family,truth,source_sha256,model,score_reentrancy,decision,predicted_focus,status,latency_s,rss_mb
+00_BasicFold_ree1.sol,00_BasicFold,1,c83c55de04112e15d8fe184668b1dfa7aecaac0495354c95fefb9b05c9e7f087,smartbert,0.445075661,0,withdraw,ok,0.383,593.6
+00_BasicFold_safe1.sol,00_BasicFold,0,c6891dded0ccd4d78b2ef324bb33bdc6f91a1ddb4be792c797d0f54bd4a0138e,smartbert,0.005599129,0,pay,ok,0.333,596.1
+00_BasicNoChecks_ree1.sol,00_BasicNoChecks,1,c1d6d051057d9a47ed7533895f204fe38a09519be8f83aa20a8493b3009e5e4b,smartbert,0.994499803,1,withdrawAll,ok,0.231,597.7
+00_BasicNoChecks_safe1.sol,00_BasicNoChecks,0,3b458c937ec56402bc02f3475eb0dc109a6a886bf6a0eca0e142fca0786e554d,smartbert,0.282444477,0,withdrawAll,ok,0.206,598.2
+03_SingleMod_ree1.sol,03_SingleMod,1,e0dc119d6725e412fe578837d3d5b678f35ab1ada4ec0dc593612267eab99d92,smartbert,0.998273253,1,withdraw,ok,0.241,599.7
+03_SingleMod_safe1.sol,03_SingleMod,0,36b8890e240e706ade24a07ecbbe149847bb0059627309ada83c69549822deae,smartbert,0.998273253,1,withdraw,ok,0.322,599.7
+09_ERC20Staking_ree1.sol,09_ERC20Staking,1,67d3002405e317b9d41097f84e3b3cf73fba851f1c36b3b7083cc4d4073d35ee,smartbert,0.94357723,1,unstake,ok,0.796,602.6
+09_ERC20Staking_safe1.sol,09_ERC20Staking,0,db0b7f98ee86ba29331d7d1fa446705489780fa3b3e6c05fa0dc87541bcb2876,smartbert,0.732108235,1,unstake,ok,1.444,602.9
+09_ERC20OnlyOnce_ree1.sol,09_ERC20OnlyOnce,1,90da5ee855552144a333121b98b00b6d9a05135a5e0f859ff744016dd8538cec,smartbert,0.215393767,0,donateTokens,ok,0.514,603.0
+09_ERC20OnlyOnce_safe1.sol,09_ERC20OnlyOnce,0,e437207a32e5658669acaaf9d3684539e76ead610217f155d0d5618a960561a3,smartbert,0.078946486,0,donateTokens,ok,0.602,603.5
+12_OnlyOwner_ree1.sol,12_OnlyOwner,1,420f7a3f6d176d414b6fd50c8a0c1377595c27a56f12900d9a7f2db7025e33cc,smartbert,0.404686421,0,payAll,ok,0.452,603.6
+12_OnlyOwner_safe1.sol,12_OnlyOwner,0,6ccfc491a843d4703289d22a63242da73b3550e7a4f3d3fc382ca58f261624b3,smartbert,0.296870112,0,payAll,ok,0.508,603.7
+13_LoopCrossMutex_ree1.sol,13_LoopCrossMutex,1,8bf79ed172d3192684edce4de0cfadf8b7b5ea526cb658d55f5856e8be5ccdb0,smartbert,0.997676551,1,payAll,ok,0.6,612.1
+13_LoopCrossMutex_safe1.sol,13_LoopCrossMutex,0,fb3098aa70736dac51338923a9ebba4109ba29dbedbcfcb946b77da0cb7d039e,smartbert,0.981761813,1,payAll,ok,0.851,612.1
+15_ReadOnlyStaticcall_ree1.sol,15_ReadOnlyStaticcall,1,c009f04702e19fad2588d73c6e285d5c0cb964d531de3d62c762dcb58d1bee32,smartbert,0.941712379,1,work,ok,0.91,615.5
+15_ReadOnlyStaticcall_safe1.sol,15_ReadOnlyStaticcall,0,dcdc8f39a3d23e141302d4406b03360b831a9b453a914687ca1ad59d6654cda3,smartbert,0.201741889,0,withdraw,ok,0.943,616.0
