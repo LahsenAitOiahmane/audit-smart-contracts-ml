@@ -1,5 +1,15 @@
 # Audit intelligent des Smart Contracts par ML et analyse statique
 
+## Démonstration locale sur code Solidity
+
+La [stratégie retenue](docs/strategie_hybride_pour_demo_2026-12-18.md) combine
+SmartBERTv2 et un filtre statique d'interaction externe. Elle s'exécute sur
+CPU avec `python scripts/97_audit_solidity_hybrid.py contrat.sol` ou
+`python -m streamlit run app_hybrid.py` après installation de
+`requirements-hybrid.txt` et téléchargement du checkpoint SmartBERT.
+Il s'agit d'un triage expérimental, avec F1 **0,709** sur RSD ; aucun score
+F1 **0,85** n'a été établi sur un test externe inédit.
+
 ## Comparaison de modèles spécialisés sur CPU
 
 SmartBERTv2 et TrustChainAI ont été exécutés localement sur les mêmes 143

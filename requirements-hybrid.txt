@@ -1,0 +1,12 @@
+# Démo source SmartBERTv2 + analyse statique, sans GPU ni LLM hébergé.
+numpy>=1.26,<3
+streamlit>=1.40
+onnxruntime==1.32.0
+tokenizers==0.22.2
+jsbeautifier==2.0.3
+tree-sitter==0.25.2
+tree-sitter-solidity==1.2.13
+psutil>=7.0
+requests>=2.31
+joblib>=1.3
+scikit-learn==1.9.1

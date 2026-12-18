@@ -1,0 +1,49 @@
+{
+  "status": "retrospective_strategy_selection_not_independent_validation",
+  "decision_rule": "SmartBERT argmax reentrancy on any named function AND source-level call_graph gate v2 has any external interaction",
+  "rsd": {
+    "smartbert": {
+      "tp": 61,
+      "fp": 42,
+      "fn": 10,
+      "tn": 30,
+      "precision": 0.5922330097087378,
+      "recall": 0.8591549295774648,
+      "f1": 0.7011494252873564,
+      "balanced_accuracy": 0.6379107981220657
+    },
+    "hybrid": {
+      "tp": 61,
+      "fp": 40,
+      "fn": 10,
+      "tn": 32,
+      "precision": 0.6039603960396039,
+      "recall": 0.8591549295774648,
+      "f1": 0.7093023255813954,
+      "balanced_accuracy": 0.6517996870109546
+    }
+  },
+  "blockbench_v2": {
+    "smartbert": {
+      "tp": 3,
+      "fp": 21,
+      "fn": 0,
+      "tn": 76,
+      "precision": 0.125,
+      "recall": 1.0,
+      "f1_descriptive": 0.2222222222222222,
+      "false_positive_rate": 0.21649484536082475
+    },
+    "hybrid": {
+      "tp": 3,
+      "fp": 15,
+      "fn": 0,
+      "tn": 82,
+      "precision": 0.16666666666666666,
+      "recall": 1.0,
+      "f1_descriptive": 0.2857142857142857,
+      "false_positive_rate": 0.15463917525773196
+    }
+  },
+  "promotion": "experimental source-code triage only; neither cohort is a fresh test of this selected rule"
+}

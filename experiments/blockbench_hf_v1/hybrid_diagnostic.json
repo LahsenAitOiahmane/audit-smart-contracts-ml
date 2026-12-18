@@ -1,0 +1,67 @@
+{
+  "status": "post_hoc_diagnostic_on_previously_scored_cohort",
+  "model_sha256": "1747bd6c8766a82ac61860c77dc1de8e0ed40882db3aac4d86a1318191b55385",
+  "threshold": 0.45,
+  "results": {
+    "smartbert": {
+      "tp": 3,
+      "fp": 21,
+      "fn": 0,
+      "tn": 76,
+      "precision": 0.125,
+      "recall": 1.0,
+      "f1_descriptive": 0.2222222222222222,
+      "false_positive_rate": 0.21649484536082475
+    },
+    "static": {
+      "tp": 3,
+      "fp": 94,
+      "fn": 0,
+      "tn": 3,
+      "precision": 0.030927835051546393,
+      "recall": 1.0,
+      "f1_descriptive": 0.06,
+      "false_positive_rate": 0.9690721649484536
+    },
+    "smartbert_and_static": {
+      "tp": 3,
+      "fp": 20,
+      "fn": 0,
+      "tn": 77,
+      "precision": 0.13043478260869565,
+      "recall": 1.0,
+      "f1_descriptive": 0.23076923076923078,
+      "false_positive_rate": 0.20618556701030927
+    },
+    "smartbert_or_static": {
+      "tp": 3,
+      "fp": 95,
+      "fn": 0,
+      "tn": 2,
+      "precision": 0.030612244897959183,
+      "recall": 1.0,
+      "f1_descriptive": 0.0594059405940594,
+      "false_positive_rate": 0.979381443298969
+    },
+    "smartbert_and_v2": {
+      "tp": 3,
+      "fp": 15,
+      "fn": 0,
+      "tn": 82,
+      "precision": 0.16666666666666666,
+      "recall": 1.0,
+      "f1_descriptive": 0.2857142857142857,
+      "false_positive_rate": 0.15463917525773196
+    },
+    "smartbert_and_v3": {
+      "tp": 3,
+      "fp": 19,
+      "fn": 0,
+      "tn": 78,
+      "precision": 0.13636363636363635,
+      "recall": 1.0,
+      "f1_descriptive": 0.24,
+      "false_positive_rate": 0.1958762886597938
+    }
+  }
+}
