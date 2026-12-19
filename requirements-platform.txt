@@ -1,0 +1,3 @@
+# Plateforme locale : détection CPU, stockage SQLite, explication OpenAI optionnelle.
+-r requirements-hybrid.txt
+openai==3.74.1

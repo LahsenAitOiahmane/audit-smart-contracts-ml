@@ -1,5 +1,18 @@
 # Audit intelligent des Smart Contracts par ML et analyse statique
 
+## Plateforme locale
+
+La [plateforme web](app_platform.py) réunit connexion locale, analyse de code
+Solidity, tableau de bord, historique SQLite, export JSON et chat lié à une
+analyse. Le [guide de lancement](docs/plateforme_locale_2026-12-19.md) explique
+l'installation ; le [rapport final](docs/rapport_final_complet.md) distingue les
+modèles entraînés dans le projet du checkpoint SmartBERTv2 évalué ensuite.
+Après installation de `requirements-platform.txt` et téléchargement de
+SmartBERT, lancer `python -m streamlit run app_platform.py --server.address localhost`.
+Une clé `OPENAI_API_KEY` dans `.env` active uniquement l'explication et le
+chat ; la détection CPU reste locale. Aucun appel OpenAI réel n'a été validé
+sur cette machine faute de clé.
+
 ## Démonstration locale sur code Solidity
 
 La [stratégie retenue](docs/strategie_hybride_pour_demo_2026-12-18.md) combine

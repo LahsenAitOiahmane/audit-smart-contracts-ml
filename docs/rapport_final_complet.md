@@ -2,13 +2,18 @@
 
 **Projet universitaire** — effectif et noms à compléter par l'équipe ; A et B désignent des blocs de travail
 **Dataset** : v2, 11 497 contrats uniques, seed 42
-**Mise à jour** : 17 décembre 2026
+**Mise à jour** : 19 décembre 2026
 **Dépôt** : https://github.com/MAITO465/audit-smart-contracts-ml
 
 > Ce document assemble les deux parties du projet. Chaque chiffre provient d'un fichier versionné
 > (`baselines/`, `predictions/`, `data/`, `static/`). Les tableaux restent à rapprocher de ces fichiers lors de chaque révision.
 > Les limites méthodologiques (labels circulaires Slither, troncature des séquences, fuite de
 > `n_reentrance`) sont explicitées dans les deux parties et rappelées en conclusion.
+
+**Lecture de la version actuelle :** les parties I et II retracent les premiers
+entraînements. La **partie III**, ajoutée après les validations externes,
+décrit le détecteur retenu pour la démo et distingue notre Bi-LSTM entraîné
+dans le projet du checkpoint SmartBERTv2 publié par ses auteurs.
 
 ---
 
@@ -1321,3 +1326,131 @@ python scripts/71_score_salzano_holdout.py
 python scripts/72_salzano_threshold_diagnostic.py
 python scripts/73_salzano_prior_corpora_check.py
 ```
+
+---
+
+# Partie III — Modèle retenu, validation externe et plateforme locale
+
+## 1. Ce que nous avons entraîné nous-mêmes
+
+Le projet a entraîné des **modèles propres** sur les données du module :
+Random Forest, XGBoost et SVM à partir de n-grammes d'opcodes, puis un
+Bi-LSTM sur les séquences d'opcodes. Il a également testé une fusion du
+Bi-LSTM avec des caractéristiques statiques. Ces modèles sont distincts des
+checkpoints Hugging Face évalués plus tard.
+
+Le corpus v2 contient **11 497 contrats uniques**, répartis en 8 047
+contrats d'entraînement, 1 150 de validation et 2 300 de test, sans contrat
+identique dans plusieurs partitions. Les labels `reentrance`, `arithm`,
+`unchecked` et `access_control` sont dérivés de sorties Slither : cette
+origine rend le test interne utile pour la reproductibilité, mais ne
+constitue pas une vérité indépendante sur l'exploitabilité.
+
+Le Bi-LSTM binaire a un embedding de 64 dimensions, une couche bidirectionnelle
+de taille cachée 96 par direction, un dropout de 0,3, un pooling moyen et
+maximal, puis une sortie binaire. Il voit **256 opcodes** par contrat après
+échantillonnage uniforme ; la plupart des séquences sont plus longues. Les
+paramètres ont été ajustés pendant trois epochs sur CPU avec AdamW
+(`lr=0,001`, `weight_decay=0,0001`), batch 64, `BCEWithLogitsLoss` pondérée
+et clipping du gradient à 1,0. Le seuil vient de la validation, pas du test.
+Dans l'expérience initiale, il atteint F1 **0,752** sur le test interne ;
+XGBoost atteint **0,906** sur la même cible et le même test. La variante
+multi-label possède cinq sorties indépendantes, dont les résultats par classe
+sont détaillés en partie II.
+
+La validation plus stricte v4 a répété l'entraînement pour les seeds
+**7, 21 et 42**, avec séparation par groupes de contrats proches et rôles
+distincts pour l'entraînement, le choix de modèle, la calibration et le
+test. Sur **2 585 exemples de test** et 1 037 groupes, le F1 moyen du
+Bi-LSTM est **0,808** ; la fusion avec les trois caractéristiques statiques
+hors réentrance donne **0,803**. Le gain de la fusion n'est pas robuste entre
+les seeds. Les fichiers de référence sont
+`experiments/validation_v4/protocol.json` et
+`experiments/validation_v4/multi_seed_summary.json`. Le corpus original
+distinct de 15 000 contrats utilisé pour apprendre l'Op2Vec de l'article
+n'est pas publié ; sa reproduction intégrale n'a pas été affirmée.
+
+## 2. Pourquoi un modèle spécialisé supplémentaire
+
+Les bons scores internes sur labels Slither ne se transposent pas de façon
+fiable aux contrats externes. Pour améliorer le **triage sur code Solidity**,
+nous avons téléchargé et évalué le checkpoint
+[SmartBERTv2](https://huggingface.co/FrancoMorales1/SmartBERTv2-Vulnerability-Detection),
+déjà pré-entraîné et ajusté par ses auteurs. **Nous n'avons pas entraîné ni
+réentraîné SmartBERTv2.** Il classe chaque fonction dans cinq classes,
+dont « Re-entrancy » et « Safe ». Nous retirons les commentaires, formatons
+la fonction comme décrit par sa carte, limitons l'entrée à 510 tokens et
+utilisons le modèle ONNX sur CPU. Une source est signalée si au moins une
+fonction reçoit la classe réentrance.
+
+Le checkpoint [TrustChainAI](https://huggingface.co/emekaphilians/trustchainai-codebert)
+a aussi été testé comme comparateur. Il lit le début du contrat dans une
+fenêtre de 512 tokens et n'a pas été retenu : sur trois grandes sources
+positives BlockBench, les fonctions annotées commencent bien après cette
+fenêtre. Le pilote NVIDIA Decision 8B est un autre comparateur archivé ;
+il n'est pas nécessaire à la plateforme locale.
+
+## 3. Analyse statique ajoutée à SmartBERTv2
+
+La décision expérimentale de la démonstration est : **alerte SmartBERT ET
+interaction externe plausible repérée par `call_graph_gate_v2` dans la
+source**. Le filtre repère un appel direct, une création de contrat, un
+callback typé ou un helper local menant à une interaction externe. Il est
+approximatif et opère au niveau du fichier : il peut confirmer une alerte
+pour une autre fonction que celle signalée par SmartBERT. La plateforme
+affiche donc séparément le score du modèle, la fonction la mieux classée et
+les fonctions d'interaction externe. Une alerte reste une demande d'audit
+humain, pas une preuve de faille.
+
+| Cohorte | SmartBERT seul | SmartBERT + filtre statique | Limite majeure |
+| --- | --- | --- | --- |
+| RSD, 71 positifs / 72 négatifs | 61 TP, 42 FP, F1 **0,701** | 61 TP, 40 FP, F1 **0,709** | Cohorte déjà consultée pendant le projet. |
+| BlockBench v2, 3 sources positives / 97 négatives | 3 TP, 21 FP, F1 descriptif **0,222** | 3 TP, 15 FP, F1 descriptif **0,286** | Trois positifs seulement ; labels négatifs sans référence d'audit par fichier. |
+
+Ces résultats ont servi à choisir la règle : ils ne sont pas une validation
+indépendante de la règle choisie. Sur BlockBench, SmartBERT reconnaît 3/3
+**fichiers** positifs, mais une vérification postérieure des fonctions
+annotées n'en classe que 2/3 comme réentrantes. Aucun score externe F1
+**0,85** n'a été démontré. Protocoles, hashes et prédictions figurent dans
+`experiments/hf_specialists_v1/`, `experiments/blockbench_hf_v1/` et
+`experiments/hybrid_strategy_v1/`.
+
+## 4. Plateforme et LLM explicatif
+
+`app_platform.py` est une plateforme locale : création de comptes,
+connexion, tableau de bord, dépôt ou collage de code `.sol`, analyse CPU,
+historique SQLite, export JSON, explication et chat attaché à une analyse.
+Le code source, les résultats et les messages sont conservés dans
+`.tools/audit_platform.sqlite`, ignoré par Git. Les mots de passe sont
+salés et hachés avec PBKDF2-HMAC-SHA256 ; les requêtes SQL sont paramétrées.
+Il s'agit d'un prototype académique pour accès local, pas d'un service
+multi-utilisateur exposé à Internet.
+
+Le module OpenAI est **optionnel** et intervient **après** la détection.
+Le modèle par défaut est `gpt-6-luna`, configurable par `OPENAI_MODEL`.
+Une action explicite envoie à la Responses API le résultat, des extraits
+limités de fonctions pertinentes et jusqu'à trois passages retrouvés par
+recherche lexicale dans la documentation versionnée du projet ;
+`store=False` est utilisé. Ce RAG local léger ne nécessite ni embeddings
+ni base vectorielle. Le LLM
+explique les observations et répond aux questions, mais ne modifie pas la
+classification. Sans `OPENAI_API_KEY`, l'analyse, l'historique et l'export
+fonctionnent ; les boutons d'explication et de chat indiquent la
+configuration manquante. L'intégration OpenAI a été vérifiée avec un client
+simulé ; **aucun appel réel ni qualité d'explication en ligne n'est validé**
+à ce stade, car aucune clé OpenAI n'est configurée sur la machine.
+
+## 5. Reproduction de la plateforme
+
+```powershell
+python -m pip install -r requirements-platform.txt
+python scripts/91_fetch_hf_specialists.py smartbert
+python -m streamlit run app_platform.py --server.address localhost
+```
+
+Au premier lancement, créer le compte local dans l'interface. Pour activer
+les explications et le chat, définir `OPENAI_API_KEY` dans l'environnement
+ou dans le fichier `.env` non versionné. Le modèle SmartBERT occupe environ
+498 Mo sur disque et son processus est resté sous 1 Go de RAM lors des
+benchmarks. Les grosses données d'entraînement supprimées ne sont pas
+nécessaires à l'inférence de la plateforme.
