@@ -1,0 +1,216 @@
+"""Local FastAPI service for the Next.js audit platform."""
+
+import hashlib
+import hmac
+import importlib.util
+import secrets
+import time
+from functools import lru_cache
+from pathlib import Path
+
+from fastapi import Cookie, Depends, FastAPI, HTTPException, Response
+from pydantic import BaseModel, Field
+
+from scripts_b.audit_explainer import answer_question, api_key, explain
+from scripts_b.audit_platform_store import AuditStore
+
+
+ROOT = Path(__file__).resolve().parent
+COOKIE = "sc_audit_session"
+SESSION_AGE = 7 * 24 * 60 * 60
+SPEC = importlib.util.spec_from_file_location("hybrid_source", ROOT / "scripts/97_audit_solidity_hybrid.py")
+hybrid = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(hybrid)
+app = FastAPI(title="Smart Contract Audit API", version="1.0.0")
+
+
+class Credentials(BaseModel):
+    username: str
+    password: str
+
+
+class AuditInput(BaseModel):
+    filename: str = "code_colle.sol"
+    source: str = Field(min_length=1, max_length=1_000_000)
+
+
+class QuestionInput(BaseModel):
+    question: str = Field(min_length=1, max_length=2000)
+
+
+@lru_cache
+def store():
+    return AuditStore()
+
+
+@lru_cache
+def predictor():
+    return hybrid.specialists.smartbert()
+
+
+@lru_cache
+def session_secret():
+    path = ROOT / ".tools/platform_session_secret"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with path.open("x", encoding="ascii") as handle:
+            handle.write(secrets.token_hex(32))
+    except FileExistsError:
+        pass
+    return path.read_text(encoding="ascii").strip().encode("ascii")
+
+
+def sign_session(user_id: int):
+    payload = f"{user_id}.{int(time.time())}"
+    digest = hmac.new(session_secret(), payload.encode(), hashlib.sha256).hexdigest()
+    return f"{payload}.{digest}"
+
+
+def current_user(sc_audit_session: str | None = Cookie(default=None), db: AuditStore = Depends(store)):
+    try:
+        user_id, issued, digest = (sc_audit_session or "").split(".")
+        payload = f"{int(user_id)}.{int(issued)}"
+        expected = hmac.new(session_secret(), payload.encode(), hashlib.sha256).hexdigest()
+        now = time.time()
+        if not hmac.compare_digest(digest, expected) or not 0 <= now - int(issued) <= SESSION_AGE:
+            raise ValueError("invalid session")
+        user = db.get_user(int(user_id))
+        if user:
+            return user
+    except (TypeError, ValueError, AttributeError):
+        pass
+    raise HTTPException(status_code=401, detail="Connectez-vous pour accéder à cette page.")
+
+
+def set_session(response: Response, user_id: int):
+    response.set_cookie(COOKIE, sign_session(user_id), max_age=SESSION_AGE,
+                        httponly=True, samesite="strict", path="/", secure=False)
+
+
+def detail_or_404(db: AuditStore, user_id: int, audit_id: str):
+    audit = db.get_audit(user_id, audit_id)
+    if audit is None:
+        raise HTTPException(status_code=404, detail="Analyse introuvable.")
+    audit.pop("result_json", None)
+    return audit
+
+
+@app.get("/api/health")
+def health():
+    return {"status": "ok"}
+
+
+@app.get("/api/auth/status")
+def auth_status(db: AuditStore = Depends(store)):
+    return {"has_users": db.has_users(), "llm_available": bool(api_key())}
+
+
+@app.post("/api/auth/register")
+def register(body: Credentials, response: Response, db: AuditStore = Depends(store)):
+    try:
+        user_id = db.register_user(body.username, body.password)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    set_session(response, user_id)
+    return {"id": user_id, "username": body.username.strip()}
+
+
+@app.post("/api/auth/login")
+def login(body: Credentials, response: Response, db: AuditStore = Depends(store)):
+    user = db.authenticate(body.username, body.password)
+    if user is None:
+        raise HTTPException(status_code=401, detail="Identifiant ou mot de passe incorrect.")
+    set_session(response, user["id"])
+    return user
+
+
+@app.post("/api/auth/logout")
+def logout(response: Response):
+    response.delete_cookie(COOKIE, path="/")
+    return {"status": "ok"}
+
+
+@app.get("/api/auth/me")
+def me(user: dict = Depends(current_user)):
+    return user
+
+
+@app.get("/api/models")
+def models(user: dict = Depends(current_user)):
+    return {
+        "active": ["SmartBERTv2 (préentraîné par des tiers)", "Filtre statique d'interaction externe"],
+        "scope": "Réentrance uniquement",
+        "trained_in_project": ["Random Forest", "XGBoost", "SVM", "Bi-LSTM"],
+        "note": "Les modèles entraînés dans le projet sont évalués dans le rapport, mais ne participent pas à cette prédiction.",
+    }
+
+
+@app.get("/api/audits")
+def list_audits(user: dict = Depends(current_user), db: AuditStore = Depends(store)):
+    return [{key: value for key, value in audit.items() if key != "result_json"}
+            for audit in db.list_audits(user["id"])]
+
+
+@app.post("/api/audits", status_code=201)
+def create_audit(body: AuditInput, user: dict = Depends(current_user), db: AuditStore = Depends(store)):
+    if not body.source.strip():
+        raise HTTPException(status_code=400, detail="Ajoutez du code Solidity.")
+    raw = body.source.encode("utf-8")
+    if len(raw) > 1_000_000:
+        raise HTTPException(status_code=413, detail="Le code dépasse la limite de 1 Mo.")
+    try:
+        result = hybrid.analyze(raw, predictor=predictor())
+    except (ValueError, UnicodeError) as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except (OSError, RuntimeError) as exc:
+        raise HTTPException(status_code=503, detail=f"Modèle indisponible : {exc}") from exc
+    audit_id = db.add_audit(user["id"], body.filename, body.source, result)
+    return detail_or_404(db, user["id"], audit_id)
+
+
+@app.get("/api/audits/{audit_id}")
+def get_audit(audit_id: str, user: dict = Depends(current_user), db: AuditStore = Depends(store)):
+    audit = detail_or_404(db, user["id"], audit_id)
+    audit["messages"] = db.list_messages(user["id"], audit_id)
+    return audit
+
+
+@app.delete("/api/audits/{audit_id}")
+def delete_audit(audit_id: str, user: dict = Depends(current_user), db: AuditStore = Depends(store)):
+    if not db.delete_audit(user["id"], audit_id):
+        raise HTTPException(status_code=404, detail="Analyse introuvable.")
+    return {"status": "deleted"}
+
+
+@app.post("/api/audits/{audit_id}/explain")
+def explain_audit(audit_id: str, user: dict = Depends(current_user), db: AuditStore = Depends(store)):
+    audit = detail_or_404(db, user["id"], audit_id)
+    if not api_key():
+        raise HTTPException(status_code=503, detail="Configurez OPENAI_API_KEY pour activer l'explication.")
+    try:
+        text = explain(audit)
+    except (RuntimeError, OSError) as exc:
+        raise HTTPException(status_code=502, detail=f"Explication indisponible : {exc}") from exc
+    db.set_explanation(user["id"], audit_id, text)
+    return {"explanation": text}
+
+
+@app.get("/api/audits/{audit_id}/messages")
+def messages(audit_id: str, user: dict = Depends(current_user), db: AuditStore = Depends(store)):
+    detail_or_404(db, user["id"], audit_id)
+    return db.list_messages(user["id"], audit_id)
+
+
+@app.post("/api/audits/{audit_id}/messages")
+def ask(audit_id: str, body: QuestionInput, user: dict = Depends(current_user), db: AuditStore = Depends(store)):
+    audit = detail_or_404(db, user["id"], audit_id)
+    if not api_key():
+        raise HTTPException(status_code=503, detail="Configurez OPENAI_API_KEY pour activer le chat.")
+    history = db.list_messages(user["id"], audit_id)
+    try:
+        answer = answer_question(audit, body.question, history)
+    except (RuntimeError, OSError, ValueError) as exc:
+        raise HTTPException(status_code=502, detail=f"Réponse indisponible : {exc}") from exc
+    db.add_message(user["id"], audit_id, "user", body.question)
+    db.add_message(user["id"], audit_id, "assistant", answer)
+    return {"answer": answer}

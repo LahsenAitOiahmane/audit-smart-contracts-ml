@@ -1,17 +1,19 @@
 # Audit intelligent des Smart Contracts par ML et analyse statique
 
-## Plateforme locale
+## Plateforme Next.js + FastAPI
 
-La [plateforme web](app_platform.py) réunit connexion locale, analyse de code
-Solidity, tableau de bord, historique SQLite, export JSON et chat lié à une
-analyse. Le [guide de lancement](docs/plateforme_locale_2026-12-19.md) explique
-l'installation ; le [rapport final](docs/rapport_final_complet.md) distingue les
-modèles entraînés dans le projet du checkpoint SmartBERTv2 évalué ensuite.
-Après installation de `requirements-platform.txt` et téléchargement de
-SmartBERT, lancer `python -m streamlit run app_platform.py --server.address localhost`.
-Une clé `OPENAI_API_KEY` dans `.env` active uniquement l'explication et le
-chat ; la détection CPU reste locale. Aucun appel OpenAI réel n'a été validé
-sur cette machine faute de clé.
+Le [site Next.js](web/app/page.tsx) utilise l'[API FastAPI](api_platform.py)
+pour la connexion locale, l'analyse de code Solidity, le tableau de bord,
+l'historique SQLite, l'export JSON et le chat lié à une analyse. Le
+[guide de lancement](docs/plateforme_next_fastapi.md) donne les commandes
+pour démarrer les deux serveurs. Le [rapport final](docs/rapport_final_complet.md)
+distingue les modèles entraînés dans le projet du checkpoint SmartBERTv2
+utilisé par la plateforme. L'ancienne interface [Streamlit](app_platform.py)
+reste disponible comme prototype.
+
+La détection CPU est locale. Une clé `OPENAI_API_KEY` dans `.env` active
+uniquement l'explication et le chat ; aucun appel OpenAI réel n'a encore été
+validé sur cette machine faute de clé.
 
 ## Démonstration locale sur code Solidity
 

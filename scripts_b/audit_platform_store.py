@@ -92,6 +92,11 @@ class AuditStore:
             digest, row["password_hash"]
         ) else None
 
+    def get_user(self, user_id: int):
+        with self._connect() as db:
+            row = db.execute("SELECT id, username FROM users WHERE id=?", (user_id,)).fetchone()
+        return dict(row) if row else None
+
     def add_audit(self, user_id: int, filename: str, source: str, result: dict):
         audit_id = uuid.uuid4().hex
         safe_name = Path(filename).name[:120] or "contrat.sol"

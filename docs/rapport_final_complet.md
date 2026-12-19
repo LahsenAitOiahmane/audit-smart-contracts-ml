@@ -1417,9 +1417,14 @@ annotées n'en classe que 2/3 comme réentrantes. Aucun score externe F1
 
 ## 4. Plateforme et LLM explicatif
 
-`app_platform.py` est une plateforme locale : création de comptes,
-connexion, tableau de bord, dépôt ou collage de code `.sol`, analyse CPU,
-historique SQLite, export JSON, explication et chat attaché à une analyse.
+La plateforme principale est composée d'un site Next.js (`web/`) et d'une
+API FastAPI (`api_platform.py`). Elle permet la création de comptes,
+la connexion, un tableau de bord, le dépôt ou collage de code `.sol`,
+l'analyse CPU, l'historique SQLite, l'export JSON, l'explication et le chat
+attaché à une analyse. Le frontend communique avec l'API par un proxy
+Next.js sur la même origine ; la session est signée et conservée dans un
+cookie HTTP-only. L'ancienne interface `app_platform.py` reste un prototype
+Streamlit utilisable séparément.
 Le code source, les résultats et les messages sont conservés dans
 `.tools/audit_platform.sqlite`, ignoré par Git. Les mots de passe sont
 salés et hachés avec PBKDF2-HMAC-SHA256 ; les requêtes SQL sont paramétrées.
@@ -1443,10 +1448,24 @@ simulé ; **aucun appel réel ni qualité d'explication en ligne n'est validé**
 ## 5. Reproduction de la plateforme
 
 ```powershell
-python -m pip install -r requirements-platform.txt
+python -m pip install -r requirements-api.txt
 python scripts/91_fetch_hf_specialists.py smartbert
-python -m streamlit run app_platform.py --server.address localhost
+python -m uvicorn api_platform:app --host 127.0.0.1 --port 8000
 ```
+
+Dans un second terminal :
+
+```powershell
+cd web
+npm ci
+npm run dev
+```
+
+Ouvrir `http://127.0.0.1:3000`. Le guide complet se trouve dans
+`docs/plateforme_next_fastapi.md`. L'API et le site ont été testés de
+bout en bout avec un vrai checkpoint SmartBERTv2 sur un contrat Solidity de
+réentrance ; le résultat était « À examiner ». Ce contrôle est un essai
+fonctionnel, pas une nouvelle mesure de précision.
 
 Au premier lancement, créer le compte local dans l'interface. Pour activer
 les explications et le chat, définir `OPENAI_API_KEY` dans l'environnement

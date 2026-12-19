@@ -36,6 +36,9 @@ static/json/*
 *.log
 .DS_Store
 Thumbs.db
+node_modules/
+.next/
+*.tsbuildinfo
 
 # Modèles lourds
 models/*.pt

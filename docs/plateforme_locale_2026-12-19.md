@@ -1,4 +1,8 @@
-# Plateforme web locale — guide de lancement
+# Ancien prototype Streamlit — guide de lancement
+
+La plateforme principale Next.js + FastAPI est décrite dans
+[`plateforme_next_fastapi.md`](plateforme_next_fastapi.md). Ce guide conserve
+les commandes de l'interface Streamlit précédente.
 
 ## Démarrer
 
