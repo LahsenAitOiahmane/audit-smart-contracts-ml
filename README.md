@@ -3,7 +3,7 @@
 ## Plateforme Next.js + FastAPI
 
 Le [site Next.js](web/app/page.tsx) utilise l'[API FastAPI](api_platform.py)
-pour la connexion locale, l'analyse de code Solidity, le tableau de bord,
+pour la connexion locale, l'analyse de code Solidity, le fil de conversation,
 l'historique SQLite, l'export JSON et le chat lié à une analyse. Le
 [guide de lancement](docs/plateforme_next_fastapi.md) donne les commandes
 pour démarrer les deux serveurs. Le [rapport final](docs/rapport_final_complet.md)

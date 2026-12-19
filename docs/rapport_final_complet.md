@@ -1419,7 +1419,7 @@ annotées n'en classe que 2/3 comme réentrantes. Aucun score externe F1
 
 La plateforme principale est composée d'un site Next.js (`web/`) et d'une
 API FastAPI (`api_platform.py`). Elle permet la création de comptes,
-la connexion, un tableau de bord, le dépôt ou collage de code `.sol`,
+la connexion, un fil d'audit, le dépôt ou collage de code `.sol`,
 l'analyse CPU, l'historique SQLite, l'export JSON, l'explication et le chat
 attaché à une analyse. Le frontend communique avec l'API par un proxy
 Next.js sur la même origine ; la session est signée et conservée dans un
@@ -1457,6 +1457,14 @@ sans exposition statique repérée ; l'autre cas ambigu donne une alerte. Ces
 résultats exposent les limites du filtre et du score et ne constituent pas un
 benchmark indépendant. Le tableau et les sources sont dans
 `test_contracts/README.md`.
+
+Le parcours principal est un fil de conversation. « Nouvel audit » ouvre
+un fil vide ; le dépôt du contrat affiche l'attente puis le résultat du
+détecteur. Les échanges de chaque contrat restent accessibles dans
+l'historique latéral. L'explication NVIDIA ouvre ensuite le chat : le message
+saisi apparaît aussitôt à droite, un indicateur d'attente à gauche, puis la
+réponse. Un simple salut demande une réponse brève liée au contrat plutôt
+qu'une nouvelle fiche d'audit.
 
 Avant chaque explication NVIDIA, le site affiche les données envoyées et
 demande une confirmation ; le chat exige un accord avant l'envoi de la

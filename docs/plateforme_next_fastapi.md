@@ -32,19 +32,27 @@ la session. L'API peut être consultée directement sur
 
 ## Fonctionnement
 
-- **Nouvelle analyse** accepte un fichier `.sol` ou du code collé, limité à
+- **Nouvel audit** ouvre une conversation vide. Déposer un `.sol`, coller du
+  code ou choisir un exemple lance l'analyse et affiche d'abord l'attente,
+  puis le résultat dans ce même fil. L'historique des fils est à gauche sur
+  PC et dans un tiroir sur mobile. Le profil et les paramètres sont en bas.
+- **Expliquer avec NVIDIA** apparaît sous le résultat. Un dialogue détaille
+  les données transmises avant l'appel. Une fois l'explication reçue, le
+  compositeur du fil accepte les questions. Le message de l'utilisateur
+  apparaît immédiatement à droite ; l'attente et la réponse sont à gauche.
+- Le compositeur accepte un fichier `.sol` ou du code collé, limité à
   1 Mo. L'API exécute SmartBERTv2 ONNX sur CPU et le filtre statique
-  d'interaction externe ; elle enregistre le résultat. Six cartes de
-  démonstration chargent les fichiers de `test_contracts/` ; leurs étiquettes
+  d'interaction externe ; elle enregistre le résultat. Six exemples
+  chargent les fichiers de `test_contracts/` ; leurs étiquettes
   décrivent la lecture humaine et non une vérité garantie par le modèle.
-- **Historique** affiche les fonctions examinées, les indices, le code
-  conservé localement, l'export JSON et la suppression.
-- **Assistant** répond sur une analyse enregistrée. **Méthode** précise que
+- Le fil affiche les fonctions examinées, les indices, le code conservé
+  localement, l'export JSON et la suppression.
+- L'assistant répond sur l'analyse enregistrée. **Méthode** précise que
   Random Forest, XGBoost, SVM et Bi-LSTM ont été entraînés dans le projet
   mais ne participent pas à cette inférence. Le détecteur actif traite
   uniquement les signaux de réentrance.
 - Le site utilise shadcn/ui et les jetons de `web/DESIGN.md`. Il adapte la
-  navigation, les panneaux et le chat aux écrans PC, tablette et mobile.
+  conversation, l'historique et le compositeur aux écrans PC, tablette et mobile.
 - Les comptes, contrats, résultats et messages sont enregistrés dans
   `.tools/audit_platform.sqlite`, ignoré par Git. `AUDIT_PLATFORM_DB`
   permet de changer ce chemin avant le démarrage de l'API.

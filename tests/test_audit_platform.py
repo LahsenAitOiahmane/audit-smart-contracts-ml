@@ -63,3 +63,13 @@ def test_llm_explains_but_does_not_change_detector_decision():
         assert payload["audit"]["result"]["triage"] == "review"
         assert len(payload["project_documentation"]) <= 3
         assert all(item["source"].startswith("docs/") for item in payload["project_documentation"])
+
+
+def test_simple_greeting_requests_short_contextual_reply():
+    calls = FakeNvidia()
+    audit = {"filename": "simple.sol", "result": sample_result(), "source_text": "contract C {}"}
+    answer_question(audit, "hi", send=calls.send)
+    task = json.loads(calls.calls[0]["messages"][1]["content"])["task"]
+    assert "deux phrases courtes" in task
+    assert "Pas de rapport ni de tableau" in task
+    assert calls.calls[0]["max_tokens"] == 160

@@ -39,38 +39,41 @@ jamais la signification.
 - Boutons : hauteur 40 px, coins 9 px. Focus visible : contour de 2 px
   `#23644D` avec décalage de 2 px.
 
-## Composition
+## Composition — conversation d'audit
 
-PC : navigation latérale compacte, zone principale avec titre et contenu.
-Dans l'historique, liste à gauche et dossier d'audit à droite. L'analyse
-et le chat occupent une colonne large et lisible.
+PC : barre latérale de 280 px avec « Nouvel audit », recherche locale,
+historique des contrats, méthode, paramètres et profil en pied. Le centre
+est un fil unique de 760 px maximum, sans grille de cartes ni tableau de
+bord. Le compositeur reste en bas. Les messages de l'utilisateur sont à
+droite ; ceux de l'analyseur et de NVIDIA sont à gauche.
 
 ```text
 ┌───────────┬────────────────────────────────────────────┐
-│ navigation│ titre + action                             │
+│ historique│ titre du contrat                            │
+│ + profil  ├────────────────────────────────────────────┤
+│           │ fil : dépôt → analyse → résultat → LLM     │
 │           ├────────────────────────────────────────────┤
-│           │ indices et contenu                         │
-│           │                                             │
+│           │ compositeur fixé au bas                    │
 └───────────┴────────────────────────────────────────────┘
 ```
 
-Tablette : navigation horizontale en haut, contenu sur une colonne.
-Mobile : navigation horizontale défilante, aucun défilement horizontal
-de la page ; panneaux empilés. Le code et les messages défilent dans
-leurs propres conteneurs.
+Tablette et mobile : historique dans un tiroir ouvrable depuis l'en-tête ;
+fil et compositeur occupent la largeur. Aucun défilement horizontal de la
+page ; code et longs messages défilent dans leurs propres conteneurs.
 
 ## Interaction et contenu
 
-1. L'écran de résultat donne d'abord la décision, son périmètre, les indices
-   concrets et les limites. Le score SmartBERT est un score de classe,
-   jamais une probabilité de sûreté.
-2. L'action d'explication ouvre un dialogue décrivant précisément les
-   informations envoyées à NVIDIA ; l'utilisateur confirme l'envoi.
-3. Le chat commence par un accueil lié au contrat sélectionné, son état et
-   son score. Trois questions suggérées aident à démarrer. Les réponses
-   Markdown ont des titres, listes, liens et code lisibles.
-4. Les mouvements servent à confirmer une action ou ouvrir un détail.
-   Pas d'animation permanente ni de défilement forcé.
+1. « Nouvel audit » ouvre un fil vide. Le compositeur propose un fichier
+   `.sol`, du code collé ou un des six exemples. L'envoi affiche aussitôt
+   la pièce jointe à droite et un état d'analyse animé à gauche.
+2. Le résultat apparaît dans le même fil : décision, score de classe,
+   indices statiques et limites. Le score n'est jamais une probabilité de
+   sûreté. « Expliquer » ouvre le dialogue d'envoi NVIDIA.
+3. Après une explication, le compositeur devient un champ de question.
+   Le message saisi apparaît immédiatement à droite et un indicateur
+   d'attente apparaît à gauche jusqu'à la réponse Markdown.
+4. Les animations ne concernent que les attentes réelles. Respecter
+   `prefers-reduced-motion` et annoncer les états avec `aria-live`.
 
 ## Revue visuelle
 

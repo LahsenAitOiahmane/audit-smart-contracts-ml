@@ -78,7 +78,7 @@ def _send(payload, key):
     return content.strip()
 
 
-def _request(audit, task, history=None, send=None):
+def _request(audit, task, history=None, send=None, max_tokens=800):
     key = api_key()
     if send is None and not key:
         raise RuntimeError("NVIDIA_API_KEY n'est pas configurée.")
@@ -96,7 +96,7 @@ def _request(audit, task, history=None, send=None):
             {"role": "user", "content": json.dumps(context, ensure_ascii=False)},
         ],
         "temperature": 0.2,
-        "max_tokens": 800,
+        "max_tokens": max_tokens,
         "stream": False,
         "chat_template_kwargs": {"enable_thinking": False},
     }
@@ -114,4 +114,11 @@ def explain(audit, send=None):
 def answer_question(audit, question, history=None, send=None):
     if not question.strip() or len(question) > 2000:
         raise ValueError("La question doit contenir entre 1 et 2 000 caractères.")
-    return _request(audit, question.strip(), history=history, send=send)
+    task = question.strip()
+    greeting = bool(re.fullmatch(r"(?:hi|hello|hey|bonjour|salut|bonsoir|coucou)[!.?\s]*", task, re.I))
+    if greeting:
+        task += ("\nRéponds seulement en deux phrases courtes : salue l'utilisateur, "
+                 "cite le nom de son contrat et le triage affiché, puis propose "
+                 "d'expliquer le score ou les fonctions. Pas de rapport ni de tableau.")
+    return _request(audit, task, history=history, send=send,
+                    max_tokens=160 if greeting else 800)
