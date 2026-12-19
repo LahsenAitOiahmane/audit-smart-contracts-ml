@@ -3,6 +3,7 @@
 import hashlib
 import hmac
 import importlib.util
+import json
 import os
 import secrets
 import time
@@ -145,6 +146,18 @@ def models(user: dict = Depends(current_user)):
         "trained_in_project": ["Random Forest", "XGBoost", "SVM", "Bi-LSTM"],
         "note": "Les modèles entraînés dans le projet sont évalués dans le rapport, mais ne participent pas à cette prédiction.",
     }
+
+
+@app.get("/api/examples")
+def examples(user: dict = Depends(current_user)):
+    folder = ROOT / "test_contracts"
+    manifest = json.loads((folder / "cases.json").read_text(encoding="utf-8"))
+    return [
+        {"filename": item["file"], "human_label": item["human_label"],
+         "summary": item["summary"], "observed_triage": item["observed_triage"],
+         "source": (folder / item["file"]).read_text(encoding="utf-8")}
+        for item in manifest
+    ]
 
 
 @app.get("/api/audits")

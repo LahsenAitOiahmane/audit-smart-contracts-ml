@@ -34,13 +34,17 @@ la session. L'API peut être consultée directement sur
 
 - **Nouvelle analyse** accepte un fichier `.sol` ou du code collé, limité à
   1 Mo. L'API exécute SmartBERTv2 ONNX sur CPU et le filtre statique
-  d'interaction externe ; elle enregistre le résultat.
+  d'interaction externe ; elle enregistre le résultat. Six cartes de
+  démonstration chargent les fichiers de `test_contracts/` ; leurs étiquettes
+  décrivent la lecture humaine et non une vérité garantie par le modèle.
 - **Historique** affiche les fonctions examinées, les indices, le code
   conservé localement, l'export JSON et la suppression.
 - **Assistant** répond sur une analyse enregistrée. **Méthode** précise que
   Random Forest, XGBoost, SVM et Bi-LSTM ont été entraînés dans le projet
   mais ne participent pas à cette inférence. Le détecteur actif traite
   uniquement les signaux de réentrance.
+- Le site utilise shadcn/ui et les jetons de `web/DESIGN.md`. Il adapte la
+  navigation, les panneaux et le chat aux écrans PC, tablette et mobile.
 - Les comptes, contrats, résultats et messages sont enregistrés dans
   `.tools/audit_platform.sqlite`, ignoré par Git. `AUDIT_PLATFORM_DB`
   permet de changer ce chemin avant le démarrage de l'API.
@@ -65,6 +69,14 @@ documentation locale. Le code complet reste enregistré localement ; seul
 l'extrait retenu part lors d'une action explicite. Le modèle utilise
 `https://integrate.api.nvidia.com/v1/chat/completions`. Sans clé, la
 détection, le tableau de bord, l'historique et l'export restent utilisables.
+Avant l'explication, un dialogue énumère le nom du fichier, le triage, le
+score, les fonctions, les extraits et les passages documentaires transmis.
+L'utilisateur peut annuler. Dans le chat, une case d'accord est requise avant
+chaque envoi de question et d'extraits. L'accueil cite le contrat sélectionné,
+son triage et son score. Les réponses sont affichées comme Markdown structuré
+(titres, listes, code et liens) ; le prompt d'explication demande les rubriques
+« Résultat observé », « Indices dans le code », « Limites et incertitudes » et
+« Vérifications conseillées ».
 Un appel réel sur un **contrat synthétique**, sans données de l'utilisateur,
 a validé l'endpoint. L'explication peut se tromper et ne change pas la
 classification. La disponibilité et les conditions de l'endpoint NVIDIA
@@ -81,3 +93,10 @@ mobile a été contrôlé sans débordement horizontal. Pour `neg_110.sol`,
 la plateforme a observé un score SmartBERT de classe réentrance de 0,013
 et aucune interaction externe statique, d'où « Aucune alerte ». Ce score
 n'est pas une probabilité de sûreté.
+
+Les six exemples ont été exécutés avec le vrai checkpoint. Les deux cas
+positifs sont signalés et le cas CEI reçoit « Aucune alerte ». Le cas protégé
+par verrou reçoit pourtant « À examiner » avec un score 0,998 : c'est une
+fausse alerte pour le chemin décrit. Les deux cas ambigus restent à analyser
+humainement. Le tableau détaillé figure dans `test_contracts/README.md` ;
+ce petit lot n'est pas une mesure de précision statistique.

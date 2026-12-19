@@ -1447,6 +1447,25 @@ des explications sur les contrats réels de l'utilisateur n'a pas été
 évaluée.** Une réponse NVIDIA ne constitue pas une seconde validation de
 la détection.
 
+La nouvelle interface utilise shadcn/ui et des jetons visuels documentés dans
+`web/DESIGN.md`. Le dossier `test_contracts/` fournit six cas de démonstration
+chargés depuis le site : deux positifs, deux négatifs pour leur chemin décrit
+et deux ambigus. Le triage signale les deux positifs et laisse sans alerte le
+cas CEI. Il signale aussi le contrat protégé par verrou (score de classe
+0,998), une fausse alerte dans ce contexte. Le hook externe donne un signal
+sans exposition statique repérée ; l'autre cas ambigu donne une alerte. Ces
+résultats exposent les limites du filtre et du score et ne constituent pas un
+benchmark indépendant. Le tableau et les sources sont dans
+`test_contracts/README.md`.
+
+Avant chaque explication NVIDIA, le site affiche les données envoyées et
+demande une confirmation ; le chat exige un accord avant l'envoi de la
+question et des extraits. Il accueille l'utilisateur avec le nom du contrat,
+le triage et le score. Les réponses Markdown sont rendues en titres, listes
+et blocs de code. Le prompt d'explication impose quatre rubriques : résultat,
+indices, limites et vérifications humaines. Cette présentation aide à lire
+l'analyse, sans transformer le LLM en preuve de vulnérabilité.
+
 ## 5. Reproduction de la plateforme
 
 ```powershell

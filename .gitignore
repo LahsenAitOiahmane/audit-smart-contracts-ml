@@ -39,6 +39,7 @@ Thumbs.db
 node_modules/
 .next/
 .next_preview/
+.next_design/
 *.tsbuildinfo
 
 # Modèles lourds

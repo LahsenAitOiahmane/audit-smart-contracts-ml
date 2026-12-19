@@ -16,6 +16,12 @@ l'explication et le chat avec Nemotron 3.5 Lightning. Un appel réel sur un
 contrat synthétique a validé l'accès à l'endpoint NVIDIA. Ces réponses
 expliquent le résultat, sans changer la classification.
 
+Le dossier [test_contracts](test_contracts/README.md) contient six contrats
+Solidity courts (positifs, négatifs et ambigus) et leurs résultats réellement
+observés. Dans **Nouvelle analyse**, leurs cartes chargent le code dans
+l'éditeur. L'interface utilise [shadcn/ui](web/DESIGN.md), avec un dialogue
+avant l'envoi d'extraits à NVIDIA et un chat Markdown contextualisé.
+
 ## Démonstration locale sur code Solidity
 
 La [stratégie retenue](docs/strategie_hybride_pour_demo_2026-12-18.md) combine

@@ -50,6 +50,11 @@ def test_llm_explains_but_does_not_change_detector_decision():
     assert "revue" in explain(audit, send=calls.send)
     assert "revue" in answer_question(audit, "Que signifie ce signal ?", send=calls.send)
     assert len(calls.calls) == 2
+    explanation_task = json.loads(calls.calls[0]["messages"][1]["content"])["task"]
+    assert all(heading in explanation_task for heading in (
+        "## Résultat observé", "## Indices dans le code",
+        "## Limites et incertitudes", "## Vérifications conseillées",
+    ))
     for request in calls.calls:
         assert request["model"] == "nvidia/nemotron-3.5-lightning-30b-a3b"
         assert request["max_tokens"] == 800

@@ -43,6 +43,10 @@ def test_api_auth_audit_ownership_and_model_provenance(tmp_path, monkeypatch):
             info = alice.get("/api/models").json()
             assert "SmartBERTv2" in info["active"][0]
             assert "XGBoost" in info["trained_in_project"]
+            examples = alice.get("/api/examples").json()
+            assert len(examples) == 6
+            assert examples[0]["source"].startswith("// SPDX-License-Identifier")
+            assert examples[3]["human_label"] == "Négatif"
             assert alice.delete(f"/api/audits/{audit_id}").status_code == 200
             assert alice.get(f"/api/audits/{audit_id}").status_code == 404
             alice.post("/api/auth/logout")

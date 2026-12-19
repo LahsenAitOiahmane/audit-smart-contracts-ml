@@ -21,7 +21,9 @@ INSTRUCTIONS = (
     "une preuve de sûreté : examine les indices disponibles et signale ce qui reste incertain. "
     "Distingue observation, hypothèse et limite. Cite seulement les fonctions et lignes "
     "présentes dans les données. Si tu utilises la documentation locale, nomme son fichier. "
-    "Ne change pas la décision du détecteur et ne prétends pas avoir exécuté le contrat."
+    "Ne change pas la décision du détecteur et ne prétends pas avoir exécuté le contrat. "
+    "Réponds en Markdown lisible : titres courts, paragraphes brefs, listes si utiles, "
+    "code entre accents graves. Évite les salutations génériques et les longues répétitions."
 )
 
 
@@ -102,7 +104,10 @@ def _request(audit, task, history=None, send=None):
 
 
 def explain(audit, send=None):
-    return _request(audit, "Explique le résultat, les indices concrets et les limites en 3 courts paragraphes.",
+    return _request(audit, "Rédige une fiche d'audit en français avec exactement quatre sections Markdown : "
+                    "## Résultat observé, ## Indices dans le code, ## Limites et incertitudes, "
+                    "## Vérifications conseillées. Mentionne le score de classe et le filtre statique, "
+                    "puis précise que ce n'est pas une probabilité de sûreté. Reste bref et concret.",
                     send=send)
 
 

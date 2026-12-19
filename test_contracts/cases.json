@@ -1,0 +1,8 @@
+[
+  {"file":"01_vault_reentrant.sol","human_label":"Positif","summary":"Envoi d'Ether avant remise du solde à zéro.","observed_triage":"review"},
+  {"file":"02_refund_reentrant.sol","human_label":"Positif","summary":"Remboursement envoyé avant remise du crédit à zéro.","observed_triage":"review"},
+  {"file":"03_vault_cei.sol","human_label":"Négatif","summary":"Le solde est remis à zéro avant l'appel externe.","observed_triage":"no_alert"},
+  {"file":"04_vault_locked.sol","human_label":"Négatif","summary":"Le verrou empêche un rappel de withdraw ; fausse alerte observée.","observed_triage":"review"},
+  {"file":"05_external_hook_uncertain.sol","human_label":"À revoir","summary":"Le hook peut rappeler le contrat, mais le bénéfice d'une attaque n'est pas démontré.","observed_triage":"model_signal_without_static_exposure"},
+  {"file":"06_external_call_no_balance.sol","human_label":"À revoir","summary":"Appel externe avant écriture d'état sans perte de fonds démontrée ; alerte expérimentale.","observed_triage":"review"}
+]
