@@ -58,9 +58,9 @@ def show_audit(audit, user_id):
         st.markdown("#### Explication")
         st.write(audit["explanation"])
     elif api_key():
-        st.caption("L'explication envoie au service OpenAI le résultat et des extraits de fonctions. "
-                   "L'analyse locale ne le fait pas. L'API OpenAI peut être facturée séparément.")
-        if st.button("Expliquer avec OpenAI", key=f"explain_{audit['id']}"):
+        st.caption("L'explication envoie à NVIDIA le résultat et des extraits de fonctions. "
+                   "L'analyse locale ne le fait pas.")
+        if st.button("Expliquer avec NVIDIA", key=f"explain_{audit['id']}"):
             try:
                 with st.spinner("Rédaction de l'explication…"):
                     text = explain(audit)
@@ -69,7 +69,7 @@ def show_audit(audit, user_id):
             except Exception as exc:
                 st.error(f"Explication indisponible : {exc}")
     else:
-        st.info("Pour ajouter une explication LLM, configurez OPENAI_API_KEY dans .env ou dans l'environnement.")
+        st.info("Pour ajouter une explication LLM, configurez NVIDIA_API_KEY dans .env ou dans l'environnement.")
     export = {
         "filename": audit["filename"], "created_at": audit["created_at"],
         "source_sha256": audit["source_sha256"], "source": audit["source_text"],
@@ -211,7 +211,7 @@ def chat(user_id):
         with st.chat_message(item["role"]):
             st.write(item["body"])
     if not api_key():
-        st.info("Ajoutez OPENAI_API_KEY pour activer le chat. Les analyses locales restent disponibles.")
+        st.info("Ajoutez NVIDIA_API_KEY pour activer le chat. Les analyses locales restent disponibles.")
     question = st.chat_input("Posez une question sur ce contrat", disabled=not api_key())
     if question:
         try:

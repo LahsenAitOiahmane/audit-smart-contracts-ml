@@ -3,6 +3,7 @@
 import hashlib
 import hmac
 import importlib.util
+import os
 import secrets
 import time
 from functools import lru_cache
@@ -11,7 +12,7 @@ from pathlib import Path
 from fastapi import Cookie, Depends, FastAPI, HTTPException, Response
 from pydantic import BaseModel, Field
 
-from scripts_b.audit_explainer import answer_question, api_key, explain
+from scripts_b.audit_explainer import DEFAULT_MODEL, answer_question, api_key, explain
 from scripts_b.audit_platform_store import AuditStore
 
 
@@ -102,7 +103,8 @@ def health():
 
 @app.get("/api/auth/status")
 def auth_status(db: AuditStore = Depends(store)):
-    return {"has_users": db.has_users(), "llm_available": bool(api_key())}
+    return {"has_users": db.has_users(), "llm_available": bool(api_key()),
+            "llm_provider": "NVIDIA", "llm_model": os.getenv("NVIDIA_CHAT_MODEL", DEFAULT_MODEL)}
 
 
 @app.post("/api/auth/register")
@@ -186,7 +188,7 @@ def delete_audit(audit_id: str, user: dict = Depends(current_user), db: AuditSto
 def explain_audit(audit_id: str, user: dict = Depends(current_user), db: AuditStore = Depends(store)):
     audit = detail_or_404(db, user["id"], audit_id)
     if not api_key():
-        raise HTTPException(status_code=503, detail="Configurez OPENAI_API_KEY pour activer l'explication.")
+        raise HTTPException(status_code=503, detail="Configurez NVIDIA_API_KEY pour activer l'explication.")
     try:
         text = explain(audit)
     except (RuntimeError, OSError) as exc:
@@ -205,7 +207,7 @@ def messages(audit_id: str, user: dict = Depends(current_user), db: AuditStore =
 def ask(audit_id: str, body: QuestionInput, user: dict = Depends(current_user), db: AuditStore = Depends(store)):
     audit = detail_or_404(db, user["id"], audit_id)
     if not api_key():
-        raise HTTPException(status_code=503, detail="Configurez OPENAI_API_KEY pour activer le chat.")
+        raise HTTPException(status_code=503, detail="Configurez NVIDIA_API_KEY pour activer le chat.")
     history = db.list_messages(user["id"], audit_id)
     try:
         answer = answer_question(audit, body.question, history)

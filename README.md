@@ -11,9 +11,10 @@ distingue les modèles entraînés dans le projet du checkpoint SmartBERTv2
 utilisé par la plateforme. L'ancienne interface [Streamlit](app_platform.py)
 reste disponible comme prototype.
 
-La détection CPU est locale. Une clé `OPENAI_API_KEY` dans `.env` active
-uniquement l'explication et le chat ; aucun appel OpenAI réel n'a encore été
-validé sur cette machine faute de clé.
+La détection CPU est locale. La clé `NVIDIA_API_KEY` dans `.env` active
+l'explication et le chat avec Nemotron 3.5 Lightning. Un appel réel sur un
+contrat synthétique a validé l'accès à l'endpoint NVIDIA. Ces réponses
+expliquent le résultat, sans changer la classification.
 
 ## Démonstration locale sur code Solidity
 

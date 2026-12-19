@@ -1431,19 +1431,21 @@ salés et hachés avec PBKDF2-HMAC-SHA256 ; les requêtes SQL sont paramétrées
 Il s'agit d'un prototype académique pour accès local, pas d'un service
 multi-utilisateur exposé à Internet.
 
-Le module OpenAI est **optionnel** et intervient **après** la détection.
-Le modèle par défaut est `gpt-6-luna`, configurable par `OPENAI_MODEL`.
-Une action explicite envoie à la Responses API le résultat, des extraits
+Le module NVIDIA est **optionnel** et intervient **après** la détection.
+Le modèle par défaut est `nvidia/nemotron-3.5-lightning-30b-a3b`,
+configurable par `NVIDIA_CHAT_MODEL`.
+Une action explicite envoie à l'API NVIDIA Chat Completions le résultat, des extraits
 limités de fonctions pertinentes et jusqu'à trois passages retrouvés par
-recherche lexicale dans la documentation versionnée du projet ;
-`store=False` est utilisé. Ce RAG local léger ne nécessite ni embeddings
-ni base vectorielle. Le LLM
+recherche lexicale dans la documentation versionnée du projet. Ce RAG local
+léger ne nécessite ni embeddings ni base vectorielle. Le LLM
 explique les observations et répond aux questions, mais ne modifie pas la
-classification. Sans `OPENAI_API_KEY`, l'analyse, l'historique et l'export
+classification. Sans `NVIDIA_API_KEY`, l'analyse, l'historique et l'export
 fonctionnent ; les boutons d'explication et de chat indiquent la
-configuration manquante. L'intégration OpenAI a été vérifiée avec un client
-simulé ; **aucun appel réel ni qualité d'explication en ligne n'est validé**
-à ce stade, car aucune clé OpenAI n'est configurée sur la machine.
+configuration manquante. L'intégration a été vérifiée avec un transport
+simulé et par un appel NVIDIA réel sur un contrat synthétique. **La qualité
+des explications sur les contrats réels de l'utilisateur n'a pas été
+évaluée.** Une réponse NVIDIA ne constitue pas une seconde validation de
+la détection.
 
 ## 5. Reproduction de la plateforme
 
@@ -1468,7 +1470,7 @@ réentrance ; le résultat était « À examiner ». Ce contrôle est un essai
 fonctionnel, pas une nouvelle mesure de précision.
 
 Au premier lancement, créer le compte local dans l'interface. Pour activer
-les explications et le chat, définir `OPENAI_API_KEY` dans l'environnement
+les explications et le chat, définir `NVIDIA_API_KEY` dans l'environnement
 ou dans le fichier `.env` non versionné. Le modèle SmartBERT occupe environ
 498 Mo sur disque et son processus est resté sous 1 Go de RAM lors des
 benchmarks. Les grosses données d'entraînement supprimées ne sont pas

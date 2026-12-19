@@ -50,21 +50,25 @@ avec PBKDF2 ; les sessions sont signées et envoyées dans un cookie HTTP-only.
 L'ensemble est conçu pour un usage **local** sur `127.0.0.1`, sans exposition
 publique ni gestion d'utilisateurs à grande échelle.
 
-## Explication OpenAI optionnelle
+## Explication NVIDIA optionnelle
 
 Ajouter dans le `.env` non versionné à la racine :
 
 ```text
-OPENAI_API_KEY=votre_cle_ici
-OPENAI_MODEL=gpt-6-luna
+NVIDIA_API_KEY=votre_cle_ici
+NVIDIA_CHAT_MODEL=nvidia/nemotron-3.5-lightning-30b-a3b
 ```
 
-Redémarrer l'API. L'explication et le chat envoient le résultat, quelques
-extraits de code pertinents et au plus trois passages de la documentation
-locale, avec `store=False`. Le code complet reste enregistré localement.
-L'API OpenAI peut être facturée séparément. Sans clé, la détection, le
-tableau de bord, l'historique et l'export restent utilisables. Aucun appel
-OpenAI réel n'a encore été validé dans cet environnement.
+Redémarrer l'API. L'explication et le chat envoient à NVIDIA le résultat,
+quelques extraits de code pertinents et au plus trois passages de la
+documentation locale. Le code complet reste enregistré localement ; seul
+l'extrait retenu part lors d'une action explicite. Le modèle utilise
+`https://integrate.api.nvidia.com/v1/chat/completions`. Sans clé, la
+détection, le tableau de bord, l'historique et l'export restent utilisables.
+Un appel réel sur un **contrat synthétique**, sans données de l'utilisateur,
+a validé l'endpoint. L'explication peut se tromper et ne change pas la
+classification. La disponibilité et les conditions de l'endpoint NVIDIA
+peuvent évoluer.
 
 ## Vérifications
 
@@ -73,4 +77,7 @@ analyses par compte et les routes FastAPI. `npm run lint` et `npm run build`
 vérifient le site. Un parcours Playwright local a créé un compte de test,
 analysé un contrat de réentrance avec le vrai checkpoint, affiché le résultat
 « À examiner », puis ouvert l'historique, l'assistant et la méthode. L'écran
-mobile a été contrôlé sans débordement horizontal.
+mobile a été contrôlé sans débordement horizontal. Pour `neg_110.sol`,
+la plateforme a observé un score SmartBERT de classe réentrance de 0,013
+et aucune interaction externe statique, d'où « Aucune alerte ». Ce score
+n'est pas une probabilité de sûreté.

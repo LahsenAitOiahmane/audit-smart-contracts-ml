@@ -8,6 +8,7 @@ import re
 import secrets
 import sqlite3
 import uuid
+from contextlib import contextmanager
 from pathlib import Path
 
 
@@ -49,11 +50,19 @@ class AuditStore:
                 );
             """)
 
+    @contextmanager
     def _connect(self):
         db = sqlite3.connect(self.path, timeout=10)
         db.row_factory = sqlite3.Row
         db.execute("PRAGMA foreign_keys=ON")
-        return db
+        try:
+            yield db
+            db.commit()
+        except Exception:
+            db.rollback()
+            raise
+        finally:
+            db.close()
 
     def has_users(self):
         with self._connect() as db:

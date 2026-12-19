@@ -38,6 +38,7 @@ static/json/*
 Thumbs.db
 node_modules/
 .next/
+.next_preview/
 *.tsbuildinfo
 
 # Modèles lourds

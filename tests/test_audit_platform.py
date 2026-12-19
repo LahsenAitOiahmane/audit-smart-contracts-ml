@@ -1,7 +1,6 @@
 """Local account ownership, persistence, and optional LLM request shape."""
 
 import json
-from types import SimpleNamespace
 
 from scripts_b.audit_explainer import answer_question, explain
 from scripts_b.audit_platform_store import AuditStore
@@ -35,28 +34,27 @@ def test_account_audit_history_and_chat_are_local_and_scoped(tmp_path):
     assert db.list_messages(uid, aid) == []
 
 
-class FakeResponses:
+class FakeNvidia:
     def __init__(self):
         self.calls = []
 
-    def create(self, **kwargs):
-        self.calls.append(kwargs)
-        return SimpleNamespace(output_text="Le signal nécessite une revue du code.")
+    def send(self, payload, key):
+        self.calls.append(payload)
+        return "Le signal nécessite une revue du code."
 
 
 def test_llm_explains_but_does_not_change_detector_decision():
-    calls = FakeResponses()
-    client = SimpleNamespace(responses=calls)
+    calls = FakeNvidia()
     audit = {"filename": "contrat.sol", "result": sample_result(),
              "source_text": "contract C { function withdraw() external { msg.sender.call(''); } }"}
-    assert "revue" in explain(audit, client=client)
-    assert "revue" in answer_question(audit, "Que signifie ce signal ?", client=client)
+    assert "revue" in explain(audit, send=calls.send)
+    assert "revue" in answer_question(audit, "Que signifie ce signal ?", send=calls.send)
     assert len(calls.calls) == 2
     for request in calls.calls:
-        assert request["store"] is False
-        assert request["max_output_tokens"] == 800
-        assert "Ne change pas la décision" in request["instructions"]
-        payload = json.loads(request["input"])
+        assert request["model"] == "nvidia/nemotron-3.5-lightning-30b-a3b"
+        assert request["max_tokens"] == 800
+        assert "Ne change pas la décision" in request["messages"][0]["content"]
+        payload = json.loads(request["messages"][1]["content"])
         assert payload["audit"]["result"]["triage"] == "review"
         assert len(payload["project_documentation"]) <= 3
         assert all(item["source"].startswith("docs/") for item in payload["project_documentation"])

@@ -38,28 +38,23 @@ Le compte est protégé par un mot de passe salé et haché. Ce mécanisme est
 destiné à un usage **sur la machine locale** ; il ne constitue pas un
 service d'authentification pour un déploiement public.
 
-## Activer OpenAI pour l'explication et le chat
+## Activer NVIDIA pour l'explication et le chat
 
 Ajouter dans le fichier `.env` non versionné :
 
 ```text
-OPENAI_API_KEY=votre_cle_ici
-OPENAI_MODEL=gpt-6-luna
+NVIDIA_API_KEY=votre_cle_ici
+NVIDIA_CHAT_MODEL=nvidia/nemotron-3.5-lightning-30b-a3b
 ```
 
-Une variable d'environnement `OPENAI_API_KEY` peut aussi être utilisée.
-Sans clé, l'analyse et l'historique fonctionnent ; les réponses OpenAI
-restent indisponibles. L'API est facturée séparément du compte ChatGPT
-([guide officiel](https://developers.openai.com/api/docs/quickstart)).
-`gpt-6-luna` est le modèle efficace indiqué pour les tâches ciblées et à
-volume élevé dans le [catalogue officiel](https://developers.openai.com/api/docs/models).
-Le modèle est configurable, sans changement du détecteur.
+Une variable d'environnement `NVIDIA_API_KEY` peut aussi être utilisée.
+Sans clé, l'analyse et l'historique fonctionnent ; les réponses NVIDIA
+restent indisponibles. Le modèle est configurable, sans changement du détecteur.
 
 Le code source complet est enregistré **localement** dans SQLite. Il n'est
 envoyé ni pendant la détection ni pendant la connexion. Une action
-« Expliquer avec OpenAI » ou une question dans le chat transmet le résultat
-et quelques extraits pertinents du code ; l'appel Responses API passe
-`store=False`. Le LLM peut mal interpréter ces éléments : son texte est une
+« Expliquer avec NVIDIA » ou une question dans le chat transmet le résultat
+et quelques extraits pertinents du code. Le LLM peut mal interpréter ces éléments : son texte est une
 explication, pas une preuve ni une nouvelle classification.
 
 ## Vérification réalisée
@@ -69,6 +64,5 @@ explication, pas une preuve ni une nouvelle classification.
   avec `streamlit.testing.v1.AppTest` sans exception.
 - Le stockage SQLite et l'isolement des analyses par identifiant utilisateur
   sont couverts par des tests.
-- La construction de l'appel OpenAI, notamment `store=False`, a été testée
-  avec un client simulé. **Aucun appel réel à OpenAI n'a été effectué** :
-  aucune clé OpenAI n'est configurée dans cet environnement.
+- La construction de l'appel NVIDIA a été testée avec un transport simulé.
+  Un appel réel sur un contrat synthétique a confirmé l'accès au modèle.
