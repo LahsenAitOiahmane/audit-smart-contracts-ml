@@ -1459,16 +1459,19 @@ benchmark indépendant. Le tableau et les sources sont dans
 `test_contracts/README.md`.
 
 Le parcours principal est un fil de conversation. « Nouvel audit » ouvre
-un fil vide ; le dépôt du contrat affiche l'attente puis le résultat du
+un fil vide, sans saisie de message ; le dépôt d'un `.sol` affiche l'attente puis le résultat du
 détecteur. Les échanges de chaque contrat restent accessibles dans
 l'historique latéral. L'explication NVIDIA ouvre ensuite le chat : le message
 saisi apparaît aussitôt à droite, un indicateur d'attente à gauche, puis la
 réponse. Un simple salut demande une réponse brève liée au contrat plutôt
 qu'une nouvelle fiche d'audit.
+Un PDF texte contenant du code Solidity peut aussi être importé : le texte
+extrait est montré et modifiable avant toute analyse. Un PDF image sans texte
+extractible n'est pas pris en charge.
 
 Avant chaque explication NVIDIA, le site affiche les données envoyées et
-demande une confirmation ; le chat exige un accord avant l'envoi de la
-question et des extraits. Il accueille l'utilisateur avec le nom du contrat,
+demande un accord pour l'explication et les questions suivantes. Les questions
+et l'historique récent sont transmis comme messages de conversation. Il accueille l'utilisateur avec le nom du contrat,
 le triage et le score. Les réponses Markdown sont rendues en titres, listes
 et blocs de code. Le prompt d'explication impose quatre rubriques : résultat,
 indices, limites et vérifications humaines. Cette présentation aide à lire

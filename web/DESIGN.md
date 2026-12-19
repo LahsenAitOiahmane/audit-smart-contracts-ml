@@ -63,15 +63,20 @@ page ; code et longs messages défilent dans leurs propres conteneurs.
 
 ## Interaction et contenu
 
-1. « Nouvel audit » ouvre un fil vide. Le compositeur propose un fichier
-   `.sol`, du code collé ou un des six exemples. L'envoi affiche aussitôt
-   la pièce jointe à droite et un état d'analyse animé à gauche.
+1. « Nouvel audit » ouvre un fil vide qui tient dans la fenêtre, sans
+   défilement. Le champ de message est désactivé ; l'importation d'un contrat
+   `.sol` ou les six démonstrations lancent l'analyse. Un PDF contenant du
+   Solidity passe d'abord par un aperçu du texte extrait, modifiable avant
+   analyse. Le contrat apparaît à droite et l'attente à gauche.
 2. Le résultat apparaît dans le même fil : décision, score de classe,
    indices statiques et limites. Le score n'est jamais une probabilité de
-   sûreté. « Expliquer » ouvre le dialogue d'envoi NVIDIA.
-3. Après une explication, le compositeur devient un champ de question.
-   Le message saisi apparaît immédiatement à droite et un indicateur
-   d'attente apparaît à gauche jusqu'à la réponse Markdown.
+   sûreté. « Expliquer » ouvre le dialogue d'envoi NVIDIA, avec une case
+   d'accord requise. Le fil montre « Explique ce contrat » à droite.
+3. Après une explication, le compositeur devient un champ de question sans
+   nouvelle case d'accord. Le message saisi apparaît immédiatement à droite
+   et un indicateur d'attente apparaît à gauche jusqu'à la réponse Markdown.
+   Une action de copie est disponible sous chaque message au survol et au
+   focus clavier. Le chat répond directement à la question reçue.
 4. Les animations ne concernent que les attentes réelles. Respecter
    `prefers-reduced-motion` et annoncer les états avec `aria-live`.
 

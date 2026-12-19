@@ -22,8 +22,16 @@ INSTRUCTIONS = (
     "Distingue observation, hypothèse et limite. Cite seulement les fonctions et lignes "
     "présentes dans les données. Si tu utilises la documentation locale, nomme son fichier. "
     "Ne change pas la décision du détecteur et ne prétends pas avoir exécuté le contrat. "
-    "Réponds en Markdown lisible : titres courts, paragraphes brefs, listes si utiles, "
-    "code entre accents graves. Évite les salutations génériques et les longues répétitions."
+    "Réponds en Markdown lisible avec des paragraphes brefs et du code entre accents graves. "
+    "Évite les longues répétitions."
+)
+CHAT_INSTRUCTIONS = (
+    "Tu es dans une conversation en cours. Réponds directement et uniquement à la dernière "
+    "question de l'utilisateur. Ne répète pas la fiche d'audit et ne recommence pas une "
+    "explication complète à chaque message. Utilise l'historique pour comprendre les reprises. "
+    "Pour une simple salutation, réponds en deux phrases courtes : salue, cite le contrat "
+    "et son triage, puis demande ce que la personne veut éclaircir. Pas de titre ni de tableau. "
+    "Pour une question technique, cite les éléments utiles du code et signale les incertitudes."
 )
 
 
@@ -78,23 +86,29 @@ def _send(payload, key):
     return content.strip()
 
 
-def _request(audit, task, history=None, send=None, max_tokens=800):
+def _request(audit, task, history=None, send=None, max_tokens=800, chat=False, greeting=False):
     key = api_key()
     if send is None and not key:
         raise RuntimeError("NVIDIA_API_KEY n'est pas configurée.")
     context = {
-        "task": task,
+        "task": "Contexte de l'audit pour la question suivante." if chat else task,
         "audit": {"filename": audit["filename"], "result": audit["result"]},
         "relevant_source_excerpts": source_excerpt(audit, task),
-        "recent_dialogue": (history or [])[-6:],
-        "project_documentation": retrieve(task),
+        "recent_dialogue": [] if chat else (history or [])[-6:],
+        "project_documentation": [] if greeting else retrieve(task),
     }
+    messages = [
+        {"role": "system", "content": INSTRUCTIONS + (" " + CHAT_INSTRUCTIONS if chat else "")},
+        {"role": "user", "content": json.dumps(context, ensure_ascii=False)},
+    ]
+    if chat:
+        messages.extend({"role": item["role"], "content": item["body"]}
+                        for item in (history or [])[-6:]
+                        if item.get("role") in ("user", "assistant") and item.get("body"))
+        messages.append({"role": "user", "content": task})
     payload = {
         "model": os.getenv("NVIDIA_CHAT_MODEL", DEFAULT_MODEL),
-        "messages": [
-            {"role": "system", "content": INSTRUCTIONS},
-            {"role": "user", "content": json.dumps(context, ensure_ascii=False)},
-        ],
+        "messages": messages,
         "temperature": 0.2,
         "max_tokens": max_tokens,
         "stream": False,
@@ -116,9 +130,5 @@ def answer_question(audit, question, history=None, send=None):
         raise ValueError("La question doit contenir entre 1 et 2 000 caractères.")
     task = question.strip()
     greeting = bool(re.fullmatch(r"(?:hi|hello|hey|bonjour|salut|bonsoir|coucou)[!.?\s]*", task, re.I))
-    if greeting:
-        task += ("\nRéponds seulement en deux phrases courtes : salue l'utilisateur, "
-                 "cite le nom de son contrat et le triage affiché, puis propose "
-                 "d'expliquer le score ou les fonctions. Pas de rapport ni de tableau.")
     return _request(audit, task, history=history, send=send,
-                    max_tokens=160 if greeting else 800)
+                    max_tokens=160 if greeting else 800, chat=True, greeting=greeting)

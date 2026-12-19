@@ -21,6 +21,8 @@ Solidity courts (positifs, négatifs et ambigus) et leurs résultats réellement
 observés. Dans **Nouvelle analyse**, leurs cartes chargent le code dans
 l'éditeur. L'interface utilise [shadcn/ui](web/DESIGN.md), avec un dialogue
 avant l'envoi d'extraits à NVIDIA et un chat Markdown contextualisé.
+Un PDF texte contenant du code Solidity peut aussi être importé : le code
+extrait est montré pour vérification avant le triage local.
 
 ## Démonstration locale sur code Solidity
 

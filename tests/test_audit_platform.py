@@ -63,13 +63,29 @@ def test_llm_explains_but_does_not_change_detector_decision():
         assert payload["audit"]["result"]["triage"] == "review"
         assert len(payload["project_documentation"]) <= 3
         assert all(item["source"].startswith("docs/") for item in payload["project_documentation"])
+    assert calls.calls[1]["messages"][-1] == {
+        "role": "user", "content": "Que signifie ce signal ?"}
+    assert "Ne répète pas la fiche d'audit" in calls.calls[1]["messages"][0]["content"]
 
 
 def test_simple_greeting_requests_short_contextual_reply():
     calls = FakeNvidia()
     audit = {"filename": "simple.sol", "result": sample_result(), "source_text": "contract C {}"}
     answer_question(audit, "hi", send=calls.send)
-    task = json.loads(calls.calls[0]["messages"][1]["content"])["task"]
-    assert "deux phrases courtes" in task
-    assert "Pas de rapport ni de tableau" in task
+    assert calls.calls[0]["messages"][-1] == {"role": "user", "content": "hi"}
+    assert "deux phrases courtes" in calls.calls[0]["messages"][0]["content"]
+    assert json.loads(calls.calls[0]["messages"][1]["content"])["project_documentation"] == []
     assert calls.calls[0]["max_tokens"] == 160
+
+
+def test_chat_history_is_sent_as_conversation():
+    calls = FakeNvidia()
+    audit = {"filename": "simple.sol", "result": sample_result(), "source_text": "contract C {}"}
+    history = [{"role": "user", "body": "Que signifie le score ?"},
+               {"role": "assistant", "body": "C'est un score de classe."}]
+    answer_question(audit, "Et la fonction withdraw ?", history=history, send=calls.send)
+    assert calls.calls[0]["messages"][-3:] == [
+        {"role": "user", "content": "Que signifie le score ?"},
+        {"role": "assistant", "content": "C'est un score de classe."},
+        {"role": "user", "content": "Et la fonction withdraw ?"},
+    ]

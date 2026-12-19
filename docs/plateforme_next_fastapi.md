@@ -32,16 +32,21 @@ la session. L'API peut être consultée directement sur
 
 ## Fonctionnement
 
-- **Nouvel audit** ouvre une conversation vide. Déposer un `.sol`, coller du
-  code ou choisir un exemple lance l'analyse et affiche d'abord l'attente,
+- **Nouvel audit** ouvre une conversation vide. Le champ de message reste
+  désactivé ; déposer un `.sol` ou choisir un exemple lance l'analyse et affiche d'abord l'attente,
   puis le résultat dans ce même fil. L'historique des fils est à gauche sur
   PC et dans un tiroir sur mobile. Le profil et les paramètres sont en bas.
+- Un PDF texte contenant du Solidity (2 Mo et 20 pages au maximum) est lu
+  localement. L'application affiche le code extrait dans un dialogue éditable :
+  l'utilisateur le vérifie avant de lancer l'analyse. Un PDF scanné sans texte
+  extractible doit être converti en `.sol` ; aucun OCR n'est appliqué.
 - **Expliquer avec NVIDIA** apparaît sous le résultat. Un dialogue détaille
-  les données transmises avant l'appel. Une fois l'explication reçue, le
+  les données transmises et demande l'accord avant l'appel. Le fil affiche
+  « Explique ce contrat » à droite. Une fois l'explication reçue, le
   compositeur du fil accepte les questions. Le message de l'utilisateur
   apparaît immédiatement à droite ; l'attente et la réponse sont à gauche.
-- Le compositeur accepte un fichier `.sol` ou du code collé, limité à
-  1 Mo. L'API exécute SmartBERTv2 ONNX sur CPU et le filtre statique
+- Le compositeur accepte un fichier `.sol`, limité à
+  1 Mo, ou le PDF décrit ci-dessus. L'API exécute SmartBERTv2 ONNX sur CPU et le filtre statique
   d'interaction externe ; elle enregistre le résultat. Six exemples
   chargent les fichiers de `test_contracts/` ; leurs étiquettes
   décrivent la lecture humaine et non une vérité garantie par le modèle.
@@ -76,12 +81,15 @@ quelques extraits de code pertinents et au plus trois passages de la
 documentation locale. Le code complet reste enregistré localement ; seul
 l'extrait retenu part lors d'une action explicite. Le modèle utilise
 `https://integrate.api.nvidia.com/v1/chat/completions`. Sans clé, la
-détection, le tableau de bord, l'historique et l'export restent utilisables.
+détection, l'historique et l'export restent utilisables.
 Avant l'explication, un dialogue énumère le nom du fichier, le triage, le
 score, les fonctions, les extraits et les passages documentaires transmis.
-L'utilisateur peut annuler. Dans le chat, une case d'accord est requise avant
-chaque envoi de question et d'extraits. L'accueil cite le contrat sélectionné,
-son triage et son score. Les réponses sont affichées comme Markdown structuré
+L'utilisateur peut annuler. L'accord est donné une fois dans ce dialogue pour
+l'explication et les questions suivantes sur ce contrat. Les questions sont
+envoyées comme de vrais messages de conversation à NVIDIA avec le contexte et
+l'historique récent ; l'assistant répond à la dernière question au lieu de
+réécrire la fiche d'audit. Les messages des deux côtés peuvent être copiés.
+Les réponses sont affichées comme Markdown structuré
 (titres, listes, code et liens) ; le prompt d'explication demande les rubriques
 « Résultat observé », « Indices dans le code », « Limites et incertitudes » et
 « Vérifications conseillées ».

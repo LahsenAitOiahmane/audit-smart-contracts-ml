@@ -42,6 +42,8 @@ node_modules/
 .next_design/
 .next_conversation/
 .next_conversation_final/
+.next_consent/
+.next_pdf/
 *.tsbuildinfo
 
 # Modèles lourds

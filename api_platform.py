@@ -1,16 +1,22 @@
 """Local FastAPI service for the Next.js audit platform."""
 
+import base64
+import binascii
 import hashlib
 import hmac
 import importlib.util
+import io
 import json
 import os
+import re
 import secrets
 import time
 from functools import lru_cache
 from pathlib import Path
 
 from fastapi import Cookie, Depends, FastAPI, HTTPException, Response
+from pypdf import PdfReader
+from pypdf.errors import PdfReadError
 from pydantic import BaseModel, Field
 
 from scripts_b.audit_explainer import DEFAULT_MODEL, answer_question, api_key, explain
@@ -34,6 +40,11 @@ class Credentials(BaseModel):
 class AuditInput(BaseModel):
     filename: str = "code_colle.sol"
     source: str = Field(min_length=1, max_length=1_000_000)
+
+
+class PdfInput(BaseModel):
+    filename: str
+    data_base64: str = Field(min_length=1, max_length=2_800_000)
 
 
 class QuestionInput(BaseModel):
@@ -158,6 +169,38 @@ def examples(user: dict = Depends(current_user)):
          "source": (folder / item["file"]).read_text(encoding="utf-8")}
         for item in manifest
     ]
+
+
+@app.post("/api/pdf/extract")
+def extract_pdf(body: PdfInput, user: dict = Depends(current_user)):
+    if not body.filename.lower().endswith(".pdf"):
+        raise HTTPException(status_code=400, detail="Choisissez un fichier PDF.")
+    try:
+        raw = base64.b64decode(body.data_base64, validate=True)
+    except (binascii.Error, ValueError) as exc:
+        raise HTTPException(status_code=400, detail="PDF encodé invalide.") from exc
+    if len(raw) > 2_000_000:
+        raise HTTPException(status_code=413, detail="Le PDF dépasse la limite de 2 Mo.")
+    if not raw.startswith(b"%PDF-"):
+        raise HTTPException(status_code=400, detail="Le fichier n'est pas un PDF valide.")
+    try:
+        reader = PdfReader(io.BytesIO(raw), strict=False)
+        if reader.is_encrypted:
+            raise HTTPException(status_code=422, detail="Le PDF est chiffré. Exportez le code en .sol.")
+        if len(reader.pages) > 20:
+            raise HTTPException(status_code=413, detail="Le PDF dépasse 20 pages.")
+        text = "\n".join(page.extract_text(extraction_mode="layout") or "" for page in reader.pages)
+    except (PdfReadError, ValueError, TypeError, OSError) as exc:
+        raise HTTPException(status_code=422, detail="Impossible de lire le texte du PDF.") from exc
+    text = text.replace("\u00a0", " ").replace("\r\n", "\n")
+    start = re.search(r"\bpragma\s+solidity\b|\b(?:contract|interface|library)\s+[A-Za-z_]\w*\b", text)
+    if not start or "{" not in text[start.start():] or "}" not in text[start.start():]:
+        raise HTTPException(status_code=422, detail="Aucun code Solidity extractible. Pour un PDF scanné, fournissez un fichier .sol.")
+    source = text[start.start():text.rfind("}") + 1].strip()
+    if len(source.encode("utf-8")) > 1_000_000:
+        raise HTTPException(status_code=413, detail="Le code extrait dépasse 1 Mo.")
+    return {"source": source, "suggested_filename": body.filename[:-4] + ".sol",
+            "pages": len(reader.pages)}
 
 
 @app.get("/api/audits")

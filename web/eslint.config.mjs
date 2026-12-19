@@ -5,5 +5,5 @@ import nextTs from "eslint-config-next/typescript";
 export default defineConfig([
   ...nextVitals,
   ...nextTs,
-  globalIgnores([".next/**", ".next_preview/**", ".next_design/**", ".next_conversation/**", ".next_conversation_final/**", "out/**", "build/**", "next-env.d.ts"]),
+  globalIgnores([".next/**", ".next_preview/**", ".next_design/**", ".next_conversation/**", ".next_conversation_final/**", ".next_consent/**", ".next_pdf/**", "out/**", "build/**", "next-env.d.ts"]),
 ]);
