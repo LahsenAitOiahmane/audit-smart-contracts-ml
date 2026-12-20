@@ -37,11 +37,14 @@ la session. L'API peut être consultée directement sur
   puis le résultat dans ce même fil. L'historique des fils est à gauche sur
   PC et dans un tiroir sur mobile. Le pied de la barre latérale contient
   **Méthode** et un menu de compte (Profil, Paramètres, Déconnexion).
+- Sur PC, la séparation de la barre latérale se tire pour régler sa largeur
+  entre 220 et 440 px. Une traction sous 160 px la replie ; le bouton de
+  l'en-tête la rouvre. Le séparateur est aussi utilisable au clavier.
 - Un PDF texte contenant du Solidity (2 Mo et 20 pages au maximum) est lu
   localement. L'application affiche le code extrait dans un dialogue éditable :
   l'utilisateur le vérifie avant de lancer l'analyse. Un PDF scanné sans texte
   extractible doit être converti en `.sol` ; aucun OCR n'est appliqué.
-- **Expliquer avec NVIDIA** apparaît sous le résultat. Un dialogue détaille
+- **Demander une explication** apparaît sous le résultat. Un dialogue détaille
   les données transmises et demande l'accord avant l'appel. Le fil affiche
   « Explique ce contrat » à droite. Une fois l'explication reçue, le
   compositeur du fil accepte les questions. Le message de l'utilisateur
@@ -53,12 +56,14 @@ la session. L'API peut être consultée directement sur
   décrivent la lecture humaine et non une vérité garantie par le modèle.
 - Le fil affiche les fonctions examinées, les indices, le code conservé
   localement, l'export JSON et la suppression.
-- L'assistant répond sur l'analyse enregistrée. **Méthode** précise que
+- L'assistant répond sur l'analyse enregistrée. Les demandes hors sujet ou
+  visant un autre compte, audit ou contrat sont refusées avant tout appel au
+  service externe. **Méthode** précise que
   Random Forest, XGBoost, SVM et Bi-LSTM ont été entraînés dans le projet
   mais ne participent pas à cette inférence. Le détecteur actif traite
   uniquement les signaux de réentrance.
 - Français, anglais et arabe sont disponibles à la connexion et dans les
-  paramètres. L'arabe utilise une mise en page RTL. L'explication NVIDIA
+  paramètres. L'arabe utilise une mise en page RTL. L'explication de l'assistant
   suit la langue choisie ; chaque réponse du chat suit la langue de la
   dernière question, même si l'interface utilise une autre langue.
 - Dans **Profil**, l'utilisateur peut changer son identifiant, son mot de
@@ -85,19 +90,21 @@ NVIDIA_API_KEY=votre_cle_ici
 NVIDIA_CHAT_MODEL=nvidia/nemotron-3.5-lightning-30b-a3b
 ```
 
-Redémarrer l'API. L'explication et le chat envoient à NVIDIA le résultat,
-quelques extraits de code pertinents et au plus trois passages de la
-documentation locale. Le code complet reste enregistré localement ; seul
-l'extrait retenu part lors d'une action explicite. Le modèle utilise
+Redémarrer l'API. L'explication et le chat envoient au service externe le
+résultat du contrat actif et au plus quatre extraits de code pertinents.
+Aucun autre audit, message d'un autre audit ou donnée de compte n'entre dans
+la requête. Le code complet reste enregistré localement ; seuls les extraits
+retenus partent lors d'une action explicite. Le modèle utilise
 `https://integrate.api.nvidia.com/v1/chat/completions`. Sans clé, la
 détection, l'historique et l'export restent utilisables.
-Avant l'explication, un dialogue énumère le nom du fichier, le triage, le
-score, les fonctions, les extraits et les passages documentaires transmis.
+Avant l'explication, un dialogue décrit le triage, le score et les extraits
+transmis, ainsi que la transmission à un service externe.
 L'utilisateur peut annuler. L'accord est donné une fois dans ce dialogue pour
-l'explication et les questions suivantes sur ce contrat. Les questions sont
-envoyées comme de vrais messages de conversation à NVIDIA avec le contexte et
-l'historique récent ; l'assistant répond à la dernière question au lieu de
+l'explication et les questions suivantes sur ce contrat. Les questions dans
+le périmètre sont envoyées avec le contexte de cet audit et au plus six
+messages récents de ce même audit ; l'assistant répond à la dernière question au lieu de
 réécrire la fiche d'audit. Les messages des deux côtés peuvent être copiés.
+L'interface ne publie ni le fournisseur ni le nom du modèle de génération.
 Les réponses sont affichées comme Markdown structuré
 (titres, listes, code et liens) ; le prompt d'explication demande les rubriques
 « Résultat observé », « Indices dans le code », « Limites et incertitudes » et

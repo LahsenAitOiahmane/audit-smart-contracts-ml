@@ -7,7 +7,6 @@ import hmac
 import importlib.util
 import io
 import json
-import os
 import re
 import secrets
 import time
@@ -19,7 +18,7 @@ from pypdf import PdfReader
 from pypdf.errors import PdfReadError
 from pydantic import BaseModel, Field
 
-from scripts_b.audit_explainer import DEFAULT_MODEL, answer_question, api_key, explain
+from scripts_b.audit_explainer import answer_question, api_key, explain
 from scripts_b.audit_platform_store import AuditStore
 
 
@@ -128,8 +127,7 @@ def health():
 
 @app.get("/api/auth/status")
 def auth_status(db: AuditStore = Depends(store)):
-    return {"has_users": db.has_users(), "llm_available": bool(api_key()),
-            "llm_provider": "NVIDIA", "llm_model": os.getenv("NVIDIA_CHAT_MODEL", DEFAULT_MODEL)}
+    return {"has_users": db.has_users(), "assistant_available": bool(api_key())}
 
 
 @app.post("/api/auth/register")
@@ -279,11 +277,11 @@ def delete_audit(audit_id: str, user: dict = Depends(current_user), db: AuditSto
 def explain_audit(audit_id: str, body: ExplanationInput | None = None, user: dict = Depends(current_user), db: AuditStore = Depends(store)):
     audit = detail_or_404(db, user["id"], audit_id)
     if not api_key():
-        raise HTTPException(status_code=503, detail="Configurez NVIDIA_API_KEY pour activer l'explication.")
+        raise HTTPException(status_code=503, detail="Assistant indisponible. Configurez le service dans l'API.")
     try:
         text = explain(audit, language=body.language if body else "fr")
     except (RuntimeError, OSError) as exc:
-        raise HTTPException(status_code=502, detail=f"Explication indisponible : {exc}") from exc
+        raise HTTPException(status_code=502, detail="Explication temporairement indisponible.") from exc
     db.set_explanation(user["id"], audit_id, text)
     return {"explanation": text}
 
@@ -298,12 +296,14 @@ def messages(audit_id: str, user: dict = Depends(current_user), db: AuditStore =
 def ask(audit_id: str, body: QuestionInput, user: dict = Depends(current_user), db: AuditStore = Depends(store)):
     audit = detail_or_404(db, user["id"], audit_id)
     if not api_key():
-        raise HTTPException(status_code=503, detail="Configurez NVIDIA_API_KEY pour activer le chat.")
+        raise HTTPException(status_code=503, detail="Assistant indisponible. Configurez le service dans l'API.")
+    if not audit["explanation"]:
+        raise HTTPException(status_code=409, detail="Demandez d'abord l'explication de cet audit.")
     history = db.list_messages(user["id"], audit_id)
     try:
         answer = answer_question(audit, body.question, history)
     except (RuntimeError, OSError, ValueError) as exc:
-        raise HTTPException(status_code=502, detail=f"Réponse indisponible : {exc}") from exc
+        raise HTTPException(status_code=502, detail="Réponse temporairement indisponible.") from exc
     db.add_message(user["id"], audit_id, "user", body.question)
     db.add_message(user["id"], audit_id, "assistant", answer)
     return {"answer": answer}

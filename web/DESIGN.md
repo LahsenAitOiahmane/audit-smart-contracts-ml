@@ -46,7 +46,13 @@ historique des contrats et méthode. Le profil en pied ouvre un menu
 Profil, Paramètres et Déconnexion. Le centre
 est un fil unique de 760 px maximum, sans grille de cartes ni tableau de
 bord. Le compositeur reste en bas. Les messages de l'utilisateur sont à
-droite ; ceux de l'analyseur et de NVIDIA sont à gauche.
+droite ; ceux de l'analyseur et de l'assistant sont à gauche.
+
+Sur PC, la limite de la barre latérale se tire à la souris de 220 à 440 px.
+Une traction sous 160 px la replie ; le bouton du haut la rouvre à la
+dernière largeur utilisée. Le séparateur est aussi utilisable au clavier.
+Sur mobile, le bouton conserve le tiroir existant et le redimensionnement
+est désactivé.
 
 ```text
 ┌───────────┬────────────────────────────────────────────┐
@@ -67,9 +73,15 @@ page ; code et longs messages défilent dans leurs propres conteneurs.
 L'interface est disponible en français, anglais et arabe. La langue du
 compte est enregistrée ; l'arabe utilise une direction RTL. Les messages
 du chat restent séparés entre utilisateur à droite et assistant à gauche.
-Le modèle NVIDIA répond dans la langue de la dernière question, même si
+L'assistant répond dans la langue de la dernière question, même si
 la langue de l'interface est différente. L'explication initiale suit la
 langue choisie dans les paramètres.
+
+L'interface nomme seulement « Assistant d'audit » et ne montre pas le
+fournisseur ou le modèle de génération. Le consentement indique que des
+extraits pertinents sont transmis à un service externe. Les échanges
+restent liés à un seul audit ; les demandes hors périmètre et celles
+d'accès à d'autres audits reçoivent une réponse courte.
 
 Le profil permet de changer l'identifiant, le mot de passe (avec mot de
 passe actuel) et l'avatar parmi cinq portraits intégrés ou l'initiale.
@@ -83,7 +95,7 @@ ou le compte après confirmation. La méthode reste accessible par dialogue.
    analyse. Le contrat apparaît à droite et l'attente à gauche.
 2. Le résultat apparaît dans le même fil : décision, score de classe,
    indices statiques et limites. Le score n'est jamais une probabilité de
-   sûreté. « Expliquer » ouvre le dialogue d'envoi NVIDIA, avec une case
+   sûreté. « Expliquer » ouvre le dialogue de consentement au service externe, avec une case
    d'accord requise. Le fil montre « Explique ce contrat » à droite.
 3. Après une explication, le compositeur devient un champ de question sans
    nouvelle case d'accord. Le message saisi apparaît immédiatement à droite
@@ -97,4 +109,4 @@ ou le compte après confirmation. La méthode reste accessible par dialogue.
 
 Captures à 1440 × 900, 768 × 1024 et 390 × 844. Contrôler l'absence de
 débordement, le contraste, les états vides, l'historique, la lecture du
-Markdown et l'ouverture du dialogue NVIDIA. Respecter `prefers-reduced-motion`.
+Markdown et l'ouverture du dialogue de consentement. Respecter `prefers-reduced-motion`.

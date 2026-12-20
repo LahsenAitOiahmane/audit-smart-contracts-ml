@@ -323,7 +323,7 @@ h1, h2, h3 { letter-spacing: -0.035em; color: var(--ink); }
 .explanation-empty svg { color: var(--action); }
 .detail-actions { display: flex; gap: 9px; margin-top: 27px; }
 
-/* Markdown from NVIDIA, rendered as text and safe links */
+/* Assistant Markdown, rendered as text and safe links */
 .markdown-body { overflow-wrap: anywhere; color: var(--ink); font-size: 13px; line-height: 1.75; max-width: 76ch; }
 .markdown-body > * + * { margin-top: 12px; }
 .markdown-body h1, .markdown-body h2 { font-size: 16px; font-weight: 700; line-height: 1.45; margin-top: 17px; }
@@ -691,3 +691,16 @@ html[dir="rtl"] .result-code,html[dir="rtl"] .pdf-source-preview { direction:ltr
 html[dir="rtl"] .history-search input { text-align:right; }
 @media (max-width:850px) { html[dir="rtl"] .conversation-sidebar { left:auto; right:0; transform:translateX(105%); } html[dir="rtl"] .conversation-sidebar.sidebar-open { transform:translateX(0); } }
 .profile-error { margin:0; color:#a0463c; font-size:12px; }
+/* Desktop history width control */
+@media (min-width: 851px) {
+  .conversation-shell { position: relative; grid-template-columns: var(--sidebar-width, 280px) minmax(0, 1fr); transition: grid-template-columns .18s ease; }
+  .conversation-shell.sidebar-resizing { transition: none; user-select: none; cursor: col-resize; }
+  .conversation-sidebar { overflow: hidden; }
+  .conversation-shell.sidebar-collapsed .conversation-sidebar { visibility: hidden; pointer-events: none; padding-inline: 0; border: 0; }
+  .sidebar-close, .menu-button { display: inline-flex; }
+  .sidebar-resize-handle { position: absolute; z-index: 12; inset-block: 0; inset-inline-start: calc(var(--sidebar-width, 280px) - 5px); width: 10px; cursor: col-resize; touch-action: none; }
+  .sidebar-resize-handle::after { content: ""; position: absolute; top: 0; bottom: 0; inset-inline-start: 4px; width: 2px; background: transparent; transition: background .15s ease; }
+  .sidebar-resize-handle:hover::after, .sidebar-resize-handle:focus-visible::after, .sidebar-resizing .sidebar-resize-handle::after { background: #719d7b; }
+  html[dir="rtl"] .conversation-sidebar { border-right: 0; border-left: 1px solid #e5e9e3; }
+}
+@media (max-width: 850px) { .sidebar-resize-handle { display: none; } }

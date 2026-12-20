@@ -1,6 +1,6 @@
 "use client";
 
-import { ChangeEvent, FormEvent, useEffect, useRef, useState } from "react";
+import { ChangeEvent, CSSProperties, FormEvent, PointerEvent as ReactPointerEvent, KeyboardEvent as ReactKeyboardEvent, useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import {
@@ -69,7 +69,7 @@ function Avatar({ avatar, name }: { avatar: string; name: string }) {
 function Waiting({ kind, language }: { kind: "pdf" | "analysis" | "explanation" | "answer"; language: Language }) {
   const tr = (value: string) => translate(language, value);
   const title = kind === "pdf" ? tr("Lecture du PDF") : kind === "analysis" ? tr("Examen du contrat") : kind === "explanation" ? tr("Rédaction de l’explication") : tr("L’assistant réfléchit");
-  const detail = kind === "pdf" ? tr("Extraction du texte Solidity avant vérification") : kind === "analysis" ? tr("Lecture des fonctions · SmartBERTv2 · interactions externes") : kind === "explanation" ? tr("NVIDIA prépare une lecture du résultat") : tr("NVIDIA prépare sa réponse");
+  const detail = kind === "pdf" ? tr("Extraction du texte Solidity avant vérification") : kind === "analysis" ? tr("Lecture des fonctions · SmartBERTv2 · interactions externes") : kind === "explanation" ? tr("L’assistant prépare l’explication") : tr("L’assistant prépare sa réponse");
   return <div className="thread-entry assistant-entry" role="status" aria-live="polite"><div className="assistant-avatar"><LoaderCircle size={17} className="spin-icon" /></div><div className="thread-content"><div className="entry-author">SC Audit</div><div className="waiting-title">{title}<span className="thinking-dots"><i /><i /><i /></span></div><p className="waiting-detail">{detail}</p></div></div>;
 }
 
@@ -78,7 +78,7 @@ export default function Home() {
   const [user, setUser] = useState<User | null>(null);
   const [hasUsers, setHasUsers] = useState(false);
   const [llmAvailable, setLlmAvailable] = useState(false);
-  const [llmModel, setLlmModel] = useState("");
+
   const [authMode, setAuthMode] = useState<"login" | "register">("login");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -95,6 +95,9 @@ export default function Home() {
   const [search, setSearch] = useState("");
   const [showExamples, setShowExamples] = useState(false);
   const [sidebarOpen, setSidebarOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
+  const [sidebarWidth, setSidebarWidth] = useState(280);
+  const [resizingSidebar, setResizingSidebar] = useState(false);
   const [explainOpen, setExplainOpen] = useState(false);
   const [settingsOpen, setSettingsOpen] = useState(false);
   const [sourceOpen, setSourceOpen] = useState(false);
@@ -119,15 +122,17 @@ export default function Home() {
   const threadEnd = useRef<HTMLDivElement>(null);
   const threadScroll = useRef<HTMLDivElement>(null);
   const accountAnchor = useRef<HTMLDivElement>(null);
+  const resizeActive = useRef(false);
+  const lastSidebarWidth = useRef(280);
 
   useEffect(() => {
     (async () => {
       try {
-        const status = await api<{ has_users: boolean; llm_available: boolean; llm_model: string }>("/auth/status");
+        const status = await api<{ has_users: boolean; assistant_available: boolean }>("/auth/status");
         const saved = localStorage.getItem("sc_audit_language");
         if (saved === "fr" || saved === "en" || saved === "ar") setLanguage(saved);
         setLanguageReady(true);
-        setHasUsers(status.has_users); setLlmAvailable(status.llm_available); setLlmModel(status.llm_model);
+        setHasUsers(status.has_users); setLlmAvailable(status.assistant_available);
         if (!status.has_users) setAuthMode("register");
         const me = await api<User>("/auth/me").catch(() => null);
         if (me) { setUser(me); setLanguage(me.language || "fr"); }
@@ -161,6 +166,52 @@ export default function Home() {
     document.addEventListener("keydown", close);
     return () => { document.removeEventListener("click", close); document.removeEventListener("keydown", close); };
   }, [accountMenuOpen]);
+
+  function resizeWidth(clientX: number) {
+    return document.documentElement.dir === "rtl" ? window.innerWidth - clientX : clientX;
+  }
+  function maxSidebarWidth() { return Math.min(440, window.innerWidth - 480); }
+  function beginSidebarResize(event: ReactPointerEvent<HTMLDivElement>) {
+    if (window.innerWidth <= 850) return;
+    resizeActive.current = true;
+    setResizingSidebar(true);
+    event.currentTarget.setPointerCapture(event.pointerId);
+    event.preventDefault();
+  }
+  function moveSidebarResize(event: ReactPointerEvent<HTMLDivElement>) {
+    if (!resizeActive.current) return;
+    setSidebarWidth(Math.max(52, Math.min(maxSidebarWidth(), resizeWidth(event.clientX))));
+  }
+  function endSidebarResize(event: ReactPointerEvent<HTMLDivElement>) {
+    if (!resizeActive.current) return;
+    resizeActive.current = false;
+    setResizingSidebar(false);
+    const width = resizeWidth(event.clientX);
+    if (width < 160) { setSidebarCollapsed(true); setSidebarWidth(lastSidebarWidth.current); }
+    else {
+      const next = Math.max(220, Math.min(maxSidebarWidth(), width));
+      lastSidebarWidth.current = next; setSidebarWidth(next);
+    }
+  }
+  function cancelSidebarResize() {
+    resizeActive.current = false;
+    setResizingSidebar(false);
+    setSidebarWidth(lastSidebarWidth.current);
+  }
+  function resizeSidebarWithKeyboard(event: ReactKeyboardEvent<HTMLDivElement>) {
+    const rtl = document.documentElement.dir === "rtl";
+    const delta = event.key === "ArrowRight" ? (rtl ? -16 : 16) : event.key === "ArrowLeft" ? (rtl ? 16 : -16) : 0;
+    if (delta) {
+      event.preventDefault();
+      const next = Math.max(220, Math.min(maxSidebarWidth(), sidebarWidth + delta));
+      lastSidebarWidth.current = next; setSidebarWidth(next);
+    } else if (event.key === "Home") { event.preventDefault(); setSidebarCollapsed(true); }
+    else if (event.key === "End") { event.preventDefault(); const next = maxSidebarWidth(); lastSidebarWidth.current = next; setSidebarWidth(next); }
+  }
+  function toggleSidebar() {
+    if (window.innerWidth <= 850) setSidebarOpen((open) => !open);
+    else setSidebarCollapsed((collapsed) => !collapsed);
+  }
 
   async function auth(event: FormEvent<HTMLFormElement>) {
     event.preventDefault(); setError(""); setBusyAuth(true);
@@ -302,7 +353,7 @@ export default function Home() {
   if (!user) return <main className="auth-layout">
     <section className="auth-intro"><div className="auth-brand">SC Audit</div>
       <div><span className="eyebrow">{tr("Atelier académique")}</span><h1>{tr("Lire le contrat.")}<br />{tr("Examiner les preuves.")}</h1>
-        <p>{tr("Analyse locale de la réentrance, historique d’audit et assistant NVIDIA pour comprendre les résultats.")}</p>
+        <p>{tr("Analyse locale de la réentrance, historique d’audit et assistant pour comprendre les résultats.")}</p>
         <div className="auth-code"><span>function withdraw() external</span><span>{tr("signal du modèle")}</span><span>{tr("interaction externe")}</span><span>{tr("revue humaine")}</span></div>
       </div><p className="auth-foot">SmartBERTv2 · {tr("analyse statique")} · Solidity</p></section>
     <section className="auth-form-side"><div className="auth-card"><div className="auth-card-content">
@@ -322,10 +373,10 @@ export default function Home() {
 
   const filtered = audits.filter((audit) => audit.filename.toLowerCase().includes(search.toLowerCase()));
   const canChat = Boolean(selected?.explanation && llmAvailable);
-  return <div className="conversation-shell">
+  return <div className={`conversation-shell ${sidebarCollapsed ? "sidebar-collapsed" : ""} ${resizingSidebar ? "sidebar-resizing" : ""}`} style={{ "--sidebar-width": sidebarCollapsed ? "0px" : `${sidebarWidth}px` } as CSSProperties}>
     {sidebarOpen && <button className="sidebar-backdrop" aria-label={tr("Fermer l’historique")} onClick={() => setSidebarOpen(false)} />}
-    <aside className={`conversation-sidebar ${sidebarOpen ? "sidebar-open" : ""}`}>
-      <div className="sidebar-top"><div className="sidebar-identity"><strong>SC Audit</strong><span>{tr("Espace de travail")}</span></div><Button variant="ghost" size="icon" className="sidebar-close" aria-label={tr("Fermer")} onClick={() => setSidebarOpen(false)}><X size={17} /></Button></div>
+    <aside id="audit-sidebar" className={`conversation-sidebar ${sidebarOpen ? "sidebar-open" : ""}`}>
+      <div className="sidebar-top"><div className="sidebar-identity"><strong>SC Audit</strong><span>{tr("Espace de travail")}</span></div><Button variant="ghost" size="icon" className="sidebar-close" aria-label={tr("Fermer l’historique")} onClick={() => { if (window.innerWidth <= 850) setSidebarOpen(false); else setSidebarCollapsed(true); }}><X size={17} /></Button></div>
       <Button className="new-audit-button" onClick={newAudit} disabled={phase !== "idle" || pdfLoading}><Plus size={18} /> {tr("Nouvel audit")}</Button>
       <label className="history-search"><Search size={16} /><Input aria-label={tr("Rechercher dans l’historique")} placeholder={tr("Rechercher un contrat")} value={search} onChange={(event) => setSearch(event.target.value)} /></label>
       <div className="history-heading">{tr("Vos audits")} <span>{audits.length}</span></div>
@@ -334,9 +385,10 @@ export default function Home() {
       </nav>
       <div className="sidebar-bottom"><button onClick={() => setMethodOpen(true)}><BookOpen size={17} /> {tr("Méthode")}</button><div className="account-anchor" ref={accountAnchor}><button className="profile-button" aria-expanded={accountMenuOpen} onClick={() => setAccountMenuOpen(!accountMenuOpen)}><Avatar avatar={user.avatar} name={user.username} /><span><strong>{user.username}</strong><small>{tr("Compte local")}</small></span><ChevronDown size={15} /></button>{accountMenuOpen && <div className="account-menu" role="menu"><button role="menuitem" onClick={() => { setProfileName(user.username); setProfileAvatar(user.avatar); setProfileError(""); setProfileOpen(true); setAccountMenuOpen(false); }}><UserRound size={16} />{tr("Profil")}</button><button role="menuitem" onClick={() => { setSettingsOpen(true); setAccountMenuOpen(false); }}><Settings2 size={16} />{tr("Paramètres")}</button><button role="menuitem" onClick={logout}><LogOut size={16} />{tr("Se déconnecter")}</button></div>}</div></div>
     </aside>
+    {!sidebarCollapsed && <div className="sidebar-resize-handle" role="separator" aria-label={tr("Redimensionner l’historique")} aria-controls="audit-sidebar" aria-orientation="vertical" aria-valuemin={52} aria-valuemax={maxSidebarWidth()} aria-valuenow={sidebarWidth} tabIndex={0} onPointerDown={beginSidebarResize} onPointerMove={moveSidebarResize} onPointerUp={endSidebarResize} onPointerCancel={cancelSidebarResize} onKeyDown={resizeSidebarWithKeyboard} />}
 
     <section className="conversation-main">
-      <header className="conversation-header"><Button variant="ghost" size="icon" className="menu-button" aria-label={tr("Ouvrir l’historique")} onClick={() => setSidebarOpen(true)}><Menu size={20} /></Button><div className="header-title"><strong>{selected?.filename || tr("Nouvel audit")}</strong><span>{selected ? tr("Conversation d’audit") : tr("Prêt pour un contrat Solidity")}</span></div><span className="local-chip"><span /> {tr("Analyse locale")}</span>{selected && <div className="header-actions"><Button variant="ghost" size="icon" aria-label={tr("Exporter JSON")} onClick={exportAudit}><Download size={17} /></Button><Button variant="ghost" size="icon" aria-label={tr("Supprimer l’audit")} onClick={removeAudit}><Trash2 size={17} /></Button></div>}</header>
+      <header className="conversation-header"><Button variant="ghost" size="icon" className="menu-button" aria-label={tr("Afficher ou masquer l’historique")} aria-controls="audit-sidebar" onClick={toggleSidebar}><Menu size={20} /></Button><div className="header-title"><strong>{selected?.filename || tr("Nouvel audit")}</strong><span>{selected ? tr("Conversation d’audit") : tr("Prêt pour un contrat Solidity")}</span></div><span className="local-chip"><span /> {tr("Analyse locale")}</span>{selected && <div className="header-actions"><Button variant="ghost" size="icon" aria-label={tr("Exporter JSON")} onClick={exportAudit}><Download size={17} /></Button><Button variant="ghost" size="icon" aria-label={tr("Supprimer l’audit")} onClick={removeAudit}><Trash2 size={17} /></Button></div>}</header>
       {error && <div className="thread-error" role="alert"><CircleAlert size={17} /><span>{tr(error)}</span><button aria-label={tr("Fermer l’erreur")} onClick={() => setError("")}><X size={16} /></button></div>}
       <div className="thread-scroll" ref={threadScroll}>
         <div className={`thread-inner ${!selected && phase === "idle" && !pdfLoading ? "thread-empty" : ""}`}>
@@ -344,11 +396,11 @@ export default function Home() {
           {pdfLoading && <Waiting kind="pdf" language={language} />}
           {(selected || pendingFile) && <div className="thread-entry user-entry"><div className="thread-content"><div className="upload-bubble"><FileCode2 size={19} /><span><strong>{selected?.filename || pendingFile}</strong><small>{tr("Contrat Solidity envoyé pour analyse")}</small></span><Check size={16} /></div></div></div>}
           {phase === "analyzing" && <Waiting kind="analysis" language={language} />}
-          {selected && <><div className="thread-entry assistant-entry"><div className="assistant-avatar"><span className="assistant-monogram">SC</span></div><div className="thread-content"><div className="entry-author">SC Audit <span>{tr("Analyse locale")}</span></div><div className="result-message"><div className="result-lead"><div className={`result-icon state-${selected.result.triage}`}>{selected.result.triage === "no_alert" ? <CircleCheck size={22} /> : <CircleAlert size={22} />}</div><div><small>{tr("Résultat de l’analyse")}</small><h2>{tr(labels[selected.result.triage])}</h2></div></div><p>{stateText(selected.result, language)}</p><div className="result-facts"><div><span>{tr("Score de classe")}</span><strong>{score(selected.result)}</strong></div><div><span>{tr("Fonctions lues")}</span><strong>{selected.result.named_functions ?? "—"}</strong></div><div><span>{tr("Interaction externe")}</span><strong>{selected.result.static?.external_interaction_found ? tr("Repérée") : tr("Non repérée")}</strong></div></div><div className="result-foot"><p>{tr("Ce score n’est pas une probabilité de sûreté. Le détecteur cherche uniquement la réentrance et une revue humaine reste nécessaire.")}</p><Button variant="ghost" size="sm" onClick={() => setSourceOpen(!sourceOpen)}><Code2 size={15} /> {sourceOpen ? tr("Masquer le code") : tr("Voir le code")} <ChevronDown size={14} /></Button>{sourceOpen && <pre className="result-code"><code>{selected.source_text}</code></pre>}</div></div>{!selected.explanation && <div className="explain-next"><p>{tr("Vous voulez comprendre ce résultat et poser des questions ?")}</p><Button onClick={openExplain} disabled={!llmAvailable || phase !== "idle"}><Sparkles size={16} /> {tr("Expliquer avec NVIDIA")}</Button>{!llmAvailable && <small>{tr("Ajoutez NVIDIA_API_KEY pour activer l’explication.")}</small>}</div>}</div></div>
+          {selected && <><div className="thread-entry assistant-entry"><div className="assistant-avatar"><span className="assistant-monogram">SC</span></div><div className="thread-content"><div className="entry-author">SC Audit <span>{tr("Analyse locale")}</span></div><div className="result-message"><div className="result-lead"><div className={`result-icon state-${selected.result.triage}`}>{selected.result.triage === "no_alert" ? <CircleCheck size={22} /> : <CircleAlert size={22} />}</div><div><small>{tr("Résultat de l’analyse")}</small><h2>{tr(labels[selected.result.triage])}</h2></div></div><p>{stateText(selected.result, language)}</p><div className="result-facts"><div><span>{tr("Score de classe")}</span><strong>{score(selected.result)}</strong></div><div><span>{tr("Fonctions lues")}</span><strong>{selected.result.named_functions ?? "—"}</strong></div><div><span>{tr("Interaction externe")}</span><strong>{selected.result.static?.external_interaction_found ? tr("Repérée") : tr("Non repérée")}</strong></div></div><div className="result-foot"><p>{tr("Ce score n’est pas une probabilité de sûreté. Le détecteur cherche uniquement la réentrance et une revue humaine reste nécessaire.")}</p><Button variant="ghost" size="sm" onClick={() => setSourceOpen(!sourceOpen)}><Code2 size={15} /> {sourceOpen ? tr("Masquer le code") : tr("Voir le code")} <ChevronDown size={14} /></Button>{sourceOpen && <pre className="result-code"><code>{selected.source_text}</code></pre>}</div></div>{!selected.explanation && <div className="explain-next"><p>{tr("Vous voulez comprendre ce résultat et poser des questions ?")}</p><Button onClick={openExplain} disabled={!llmAvailable || phase !== "idle"}><Sparkles size={16} /> {tr("Demander une explication")}</Button>{!llmAvailable && <small>{tr("L’assistant est indisponible pour le moment.")}</small>}</div>}</div></div>
             {(phase === "explaining" || selected.explanation) && <div className="thread-entry user-entry"><div className="thread-content"><div className="user-bubble" dir="auto">{tr("Explique ce contrat")}</div><button className="copy-message" aria-label={tr("Copier la demande d’explication")} onClick={() => copyMessage("explain-request", "Explique ce contrat")}><Copy size={13} />{copiedId === "explain-request" ? tr("Copié") : tr("Copier")}</button></div></div>}
             {phase === "explaining" && <Waiting kind="explanation" language={language} />}
-            {selected.explanation && <div className="thread-entry assistant-entry"><div className="assistant-avatar llm-avatar"><Sparkles size={17} /></div><div className="thread-content"><div className="entry-author">Assistant NVIDIA <span>{tr("Explication")}</span></div><Markdown text={selected.explanation} /><button className="copy-message" aria-label={tr("Copier l’explication NVIDIA")} onClick={() => copyMessage("explanation", selected.explanation || "")}><Copy size={13} />{copiedId === "explanation" ? tr("Copié") : tr("Copier")}</button></div></div>}
-            {selected.messages.map((message, index) => message.role === "user" ? <div className="thread-entry user-entry" key={index}><div className="thread-content"><div className="user-bubble" dir="auto">{message.body}</div><button className="copy-message" aria-label={`${tr("Copier votre message")} ${index + 1}`} onClick={() => copyMessage(`message-${index}`, message.body)}><Copy size={13} />{copiedId === `message-${index}` ? tr("Copié") : tr("Copier")}</button></div></div> : <div className="thread-entry assistant-entry" key={index}><div className="assistant-avatar llm-avatar"><Sparkles size={17} /></div><div className="thread-content"><div className="entry-author">Assistant NVIDIA</div><Markdown text={message.body} /><button className="copy-message" aria-label={`${tr("Copier la réponse")} ${index + 1}`} onClick={() => copyMessage(`message-${index}`, message.body)}><Copy size={13} />{copiedId === `message-${index}` ? tr("Copié") : tr("Copier")}</button></div></div>)}
+            {selected.explanation && <div className="thread-entry assistant-entry"><div className="assistant-avatar llm-avatar"><Sparkles size={17} /></div><div className="thread-content"><div className="entry-author">{tr("Assistant d’audit")} <span>{tr("Explication")}</span></div><Markdown text={selected.explanation} /><button className="copy-message" aria-label={tr("Copier l’explication")} onClick={() => copyMessage("explanation", selected.explanation || "")}><Copy size={13} />{copiedId === "explanation" ? tr("Copié") : tr("Copier")}</button></div></div>}
+            {selected.messages.map((message, index) => message.role === "user" ? <div className="thread-entry user-entry" key={index}><div className="thread-content"><div className="user-bubble" dir="auto">{message.body}</div><button className="copy-message" aria-label={`${tr("Copier votre message")} ${index + 1}`} onClick={() => copyMessage(`message-${index}`, message.body)}><Copy size={13} />{copiedId === `message-${index}` ? tr("Copié") : tr("Copier")}</button></div></div> : <div className="thread-entry assistant-entry" key={index}><div className="assistant-avatar llm-avatar"><Sparkles size={17} /></div><div className="thread-content"><div className="entry-author">{tr("Assistant d’audit")}</div><Markdown text={message.body} /><button className="copy-message" aria-label={`${tr("Copier la réponse")} ${index + 1}`} onClick={() => copyMessage(`message-${index}`, message.body)}><Copy size={13} />{copiedId === `message-${index}` ? tr("Copié") : tr("Copier")}</button></div></div>)}
             {pendingQuestion && <div className="thread-entry user-entry"><div className="thread-content"><div className="user-bubble" dir="auto">{pendingQuestion}</div><button className="copy-message" aria-label={tr("Copier votre message en cours")} onClick={() => copyMessage("pending", pendingQuestion)}><Copy size={13} />{copiedId === "pending" ? tr("Copié") : tr("Copier")}</button></div></div>}
             {phase === "answering" && <Waiting kind="answer" language={language} />}
           </>}
@@ -359,13 +411,13 @@ export default function Home() {
         {selected && !selected.explanation && <div className="composer-gate"><Sparkles size={16} /><span>{tr("Demandez l’explication pour ouvrir la conversation avec l’assistant.")}</span><Button size="sm" variant="outline" onClick={openExplain} disabled={!llmAvailable || phase !== "idle"}>{tr("Expliquer")}</Button></div>}
         <form className="chat-composer" onSubmit={submitDraft}><Textarea dir="auto" aria-label={tr("Votre message")} placeholder={!selected ? tr("Ajoutez un contrat .sol ou PDF pour commencer…") : selected.explanation ? tr("Posez votre question sur ce résultat…") : tr("L’explication doit être demandée avant le chat.")} value={question} onChange={(event) => setQuestion(event.target.value)} disabled={phase !== "idle" || !selected?.explanation} maxLength={2000} rows={2} onKeyDown={(event) => { if (selected && event.key === "Enter" && !event.shiftKey) { event.preventDefault(); event.currentTarget.form?.requestSubmit(); } }} /><div className="composer-tools"><div className="composer-left"><Button type="button" variant="ghost" size="icon" aria-label={tr("Ajouter un contrat Solidity")} onClick={() => fileInput.current?.click()} disabled={phase !== "idle" || pdfLoading || Boolean(selected)}><Paperclip size={18} /></Button><input ref={fileInput} type="file" accept=".sol,.pdf,application/pdf" onChange={pickFile} className="sr-only" aria-label={tr("Importer un fichier Solidity ou PDF")} />{!selected && <Button type="button" variant="ghost" size="sm" onClick={() => setShowExamples(!showExamples)} disabled={pdfLoading}><FileCode2 size={16} /> {tr("Exemples")} <ChevronDown size={14} /></Button>}</div><Button type="submit" size="icon" className="send-button" aria-label={tr("Envoyer le message")} disabled={phase !== "idle" || !canChat || !question.trim()}><ArrowUp size={18} /></Button></div></form>
         {showExamples && !selected && <div className="composer-examples">{examples.map((example) => <button key={example.filename} onClick={() => startAudit(example.filename, example.source)}>{example.filename}<span>{tr(example.human_label)}</span></button>)}</div>}
-        <p className="composer-caption">{selected ? tr("Les réponses NVIDIA peuvent contenir des erreurs. La décision du détecteur reste inchangée.") : tr("SmartBERTv2 + filtre statique · Réentrance uniquement · .sol 1 Mo / PDF 2 Mo")}</p>
+        <p className="composer-caption">{selected ? tr("Les réponses de l’assistant peuvent contenir des erreurs. La décision du détecteur reste inchangée.") : tr("SmartBERTv2 + filtre statique · Réentrance uniquement · .sol 1 Mo / PDF 2 Mo")}</p>
       </div></div>
     </section>
 
-    <Dialog open={explainOpen} onOpenChange={(open) => { setExplainOpen(open); if (!open) setExplainConsent(false); }}><DialogContent className="explain-dialog"><DialogHeader><DialogTitle>{tr("Avant de demander l’explication")}</DialogTitle><DialogDescription>{tr("NVIDIA recevra les éléments suivants pour")} {selected?.filename}.</DialogDescription></DialogHeader><div className="send-summary"><div><Check size={16} /><span>{tr("Le triage, le score et les indices statiques")}</span></div><div><Check size={16} /><span>{tr("Au plus quatre extraits pertinents, pas le fichier complet")}</span></div><div><Check size={16} /><span>{tr("Jusqu’à trois passages de la documentation locale")}</span></div></div><p className="dialog-warning">{tr("L’explication peut se tromper et ne modifie pas la classification.")}</p><label className="explain-consent"><Checkbox checked={explainConsent} onCheckedChange={(value) => setExplainConsent(value === true)} /><span>{tr("J’accepte que ces données du contrat soient envoyées à NVIDIA pour cette explication et les questions suivantes.")}</span></label><DialogFooter><DialogClose render={<Button variant="outline" />}>{tr("Annuler")}</DialogClose><Button onClick={explainResult} disabled={phase !== "idle" || !explainConsent}><Sparkles size={16} /> {tr("Envoyer et expliquer")}</Button></DialogFooter></DialogContent></Dialog>
+    <Dialog open={explainOpen} onOpenChange={(open) => { setExplainOpen(open); if (!open) setExplainConsent(false); }}><DialogContent className="explain-dialog"><DialogHeader><DialogTitle>{tr("Avant de demander l’explication")}</DialogTitle><DialogDescription>{tr("Un service externe recevra les éléments suivants pour")} {selected?.filename}.</DialogDescription></DialogHeader><div className="send-summary"><div><Check size={16} /><span>{tr("Le triage, le score et les indices statiques")}</span></div><div><Check size={16} /><span>{tr("Au plus quatre extraits pertinents, pas le fichier complet")}</span></div><div><Check size={16} /><span>{tr("Aucun autre audit ni donnée de compte")}</span></div></div><p className="dialog-warning">{tr("L’explication peut se tromper et ne modifie pas la classification.")}</p><label className="explain-consent"><Checkbox checked={explainConsent} onCheckedChange={(value) => setExplainConsent(value === true)} /><span>{tr("J’accepte l’envoi de ces données du contrat à un service externe pour cette explication et les questions suivantes.")}</span></label><DialogFooter><DialogClose render={<Button variant="outline" />}>{tr("Annuler")}</DialogClose><Button onClick={explainResult} disabled={phase !== "idle" || !explainConsent}><Sparkles size={16} /> {tr("Envoyer et expliquer")}</Button></DialogFooter></DialogContent></Dialog>
     <Dialog open={pdfOpen} onOpenChange={setPdfOpen}><DialogContent className="pdf-dialog"><DialogHeader><DialogTitle>{tr("Vérifier le code extrait du PDF")}</DialogTitle><DialogDescription>{pdfPages} {tr(pdfPages > 1 ? "pages lues" : "page lue")} · {tr("Le PDF reste local. Vérifiez et corrigez le code Solidity avant l’analyse.")}</DialogDescription></DialogHeader><div className="pdf-preview-meta"><FileCode2 size={16} />{pdfFilename}</div><Textarea aria-label={tr("Code Solidity extrait du PDF")} className="pdf-source-preview" value={pdfSource} onChange={(event) => setPdfSource(event.target.value)} maxLength={1_000_000} /><p className="dialog-warning">{tr("L’extraction de texte peut déplacer des lignes ou ajouter des en-têtes. Seul le code affiché ici sera analysé.")}</p><DialogFooter><DialogClose render={<Button variant="outline" />}>{tr("Annuler")}</DialogClose><Button onClick={() => { setPdfOpen(false); void startAudit(pdfFilename, pdfSource); }} disabled={!pdfSource.trim()}><Code2 size={16} /> {tr("Analyser ce code")}</Button></DialogFooter></DialogContent></Dialog>
-    <Dialog open={methodOpen} onOpenChange={setMethodOpen}><DialogContent className="settings-dialog"><DialogHeader><DialogTitle>{tr("Méthode d’analyse")}</DialogTitle><DialogDescription>{tr("Réentrance uniquement")}</DialogDescription></DialogHeader><div className="settings-section method-copy"><p>{tr("methodIntro")}</p><ol><li>{tr("methodStep1")}</li><li>{tr("methodStep2")}</li><li>{tr("methodStep3")}</li><li>{tr("methodStep4")}</li></ol><p>{tr("methodLimits")}</p><div className="settings-line"><span>{tr("Détection active")}</span><strong>SmartBERTv2 + {tr("analyse statique")}</strong></div><div className="settings-line"><span>{tr("Assistant")}</span><strong>{llmAvailable ? llmModel : tr("Clé NVIDIA non configurée")}</strong></div></div><DialogFooter><DialogClose render={<Button />}>{tr("Fermer")}</DialogClose></DialogFooter></DialogContent></Dialog>
+    <Dialog open={methodOpen} onOpenChange={setMethodOpen}><DialogContent className="settings-dialog"><DialogHeader><DialogTitle>{tr("Méthode d’analyse")}</DialogTitle><DialogDescription>{tr("Réentrance uniquement")}</DialogDescription></DialogHeader><div className="settings-section method-copy"><p>{tr("methodIntro")}</p><ol><li>{tr("methodStep1")}</li><li>{tr("methodStep2")}</li><li>{tr("methodStep3")}</li><li>{tr("methodStep4")}</li></ol><p>{tr("methodLimits")}</p><div className="settings-line"><span>{tr("Détection active")}</span><strong>SmartBERTv2 + {tr("analyse statique")}</strong></div><div className="settings-line"><span>{tr("Assistant")}</span><strong>{llmAvailable ? tr("Disponible") : tr("Indisponible")}</strong></div></div><DialogFooter><DialogClose render={<Button />}>{tr("Fermer")}</DialogClose></DialogFooter></DialogContent></Dialog>
     <Dialog open={profileOpen} onOpenChange={setProfileOpen}><DialogContent className="settings-dialog"><DialogHeader><DialogTitle>{tr("Profil")}</DialogTitle><DialogDescription>{tr("Choisissez un avatar prédéfini ou votre initiale.")}</DialogDescription></DialogHeader><form className="profile-form" onSubmit={saveProfile}><label>{tr("Nom d’utilisateur")}<Input value={profileName} onChange={(event) => setProfileName(event.target.value)} minLength={3} maxLength={32} required /></label><div><span className="field-label">{tr("Avatar")}</span><div className="avatar-options">{["initial", "avatar1", "avatar2", "avatar3", "avatar4", "avatar5"].map((choice) => <button key={choice} type="button" className={profileAvatar === choice ? "selected" : ""} aria-label={choice === "initial" ? tr("Initiale") : `${tr("Avatar")} ${choice.slice(-1)}`} aria-pressed={profileAvatar === choice} onClick={() => setProfileAvatar(choice)}><Avatar avatar={choice} name={profileName || user.username} /></button>)}</div></div><label>{tr("Mot de passe actuel")}<Input type="password" autoComplete="current-password" value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} /></label><label>{tr("Nouveau mot de passe")}<Input type="password" autoComplete="new-password" minLength={newPassword ? 12 : undefined} value={newPassword} onChange={(event) => setNewPassword(event.target.value)} /></label>{profileError && <p className="profile-error" role="alert">{tr(profileError)}</p>}<DialogFooter><DialogClose render={<Button type="button" variant="outline" />}>{tr("Annuler")}</DialogClose><Button type="submit">{tr("Enregistrer")}</Button></DialogFooter></form></DialogContent></Dialog>
     <Dialog open={settingsOpen} onOpenChange={setSettingsOpen}><DialogContent className="settings-dialog"><DialogHeader><DialogTitle>{tr("Paramètres")}</DialogTitle><DialogDescription>{tr("Compte local")}</DialogDescription></DialogHeader><div className="settings-section"><div className="settings-line"><span>{tr("Langue")}</span></div><div className="language-picker">{languages.map((item) => <button key={item.code} className={language === item.code ? "active" : ""} onClick={() => changeLanguage(item.code)}>{item.name}</button>)}</div><div className="settings-danger"><Button variant="outline" onClick={clearAudits}><Trash2 size={16} />{tr("Supprimer tous les audits")}</Button><Button variant="outline" onClick={deleteAccount}><UserRound size={16} />{tr("Supprimer le compte")}</Button></div></div><DialogFooter><DialogClose render={<Button />}>{tr("Fermer")}</DialogClose></DialogFooter></DialogContent></Dialog>
   </div>;

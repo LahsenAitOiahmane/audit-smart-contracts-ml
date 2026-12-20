@@ -8,6 +8,9 @@ l'historique SQLite, l'export JSON et le chat lié à une analyse. L'interface
 est disponible en français, anglais et arabe (RTL) ; les réponses du chat
 suivent la langue de chaque question. Le profil propose cinq avatars et
 une initiale, et les paramètres gèrent la langue et les suppressions. Le
+volet d'historique se redimensionne et se replie sur PC. L'assistant de
+l'interface reste limité au contrat de l'audit actif ; les demandes hors
+sujet ou portant sur d'autres audits sont refusées côté API. Le
 [guide de lancement](docs/plateforme_next_fastapi.md) donne les commandes
 pour démarrer les deux serveurs. Le [rapport final](docs/rapport_final_complet.md)
 distingue les modèles entraînés dans le projet du checkpoint SmartBERTv2

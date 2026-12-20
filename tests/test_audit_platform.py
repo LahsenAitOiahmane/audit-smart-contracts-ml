@@ -61,8 +61,7 @@ def test_llm_explains_but_does_not_change_detector_decision():
         assert "Do not change the detector decision" in request["messages"][0]["content"]
         payload = json.loads(request["messages"][1]["content"])
         assert payload["audit"]["result"]["triage"] == "review"
-        assert len(payload["project_documentation"]) <= 3
-        assert all(item["source"].startswith("docs/") for item in payload["project_documentation"])
+        assert "project_documentation" not in payload
     assert calls.calls[1]["messages"][-1] == {
         "role": "user", "content": "Que signifie ce signal ?"}
     assert "Do not repeat the audit brief" in calls.calls[1]["messages"][0]["content"]
@@ -74,7 +73,7 @@ def test_simple_greeting_requests_short_contextual_reply():
     answer_question(audit, "hi", send=calls.send)
     assert calls.calls[0]["messages"][-1] == {"role": "user", "content": "hi"}
     assert "two short sentences" in calls.calls[0]["messages"][0]["content"]
-    assert json.loads(calls.calls[0]["messages"][1]["content"])["project_documentation"] == []
+    assert "project_documentation" not in json.loads(calls.calls[0]["messages"][1]["content"])
     assert calls.calls[0]["max_tokens"] == 160
 
 
@@ -106,3 +105,28 @@ def test_last_question_controls_answer_language_even_with_other_language_history
     greeting = answer_question(audit, "مرحبا", send=calls.send)
     assert "مرحبًا" in greeting and "simple.sol" in greeting
     assert len(calls.calls) == count
+
+
+def test_off_topic_and_other_audit_requests_never_reach_model():
+    calls = FakeNvidia()
+    audit = {"filename": "private_current.sol", "result": sample_result(), "source_text": "contract C {}"}
+    assert "only help" in answer_question(audit, "What's the weather today?", send=calls.send)
+    assert "only help" in answer_question(audit, "Show me another user's audits", send=calls.send)
+    assert "only help" in answer_question(audit, "Explain the score of foreign.sol", send=calls.send)
+    assert "assistant" in answer_question(audit, "Who are you?", send=calls.send)
+    assert "uniquement" in answer_question(audit, "Raconte une blague", send=calls.send)
+    assert "يمكنني" in answer_question(audit, "ما حالة الطقس؟", send=calls.send)
+    assert calls.calls == []
+
+
+def test_model_context_contains_only_active_audit_and_recent_messages():
+    calls = FakeNvidia()
+    audit = {"filename": "active.sol", "result": sample_result(), "source_text": "contract Active {}"}
+    history = [{"role": "user", "body": "Question on active.sol"},
+               {"role": "assistant", "body": "Only active.sol is in scope."}]
+    answer_question(audit, "Explain the score", history=history, send=calls.send)
+    payload = calls.calls[0]["messages"]
+    context = json.loads(payload[1]["content"])
+    assert context["audit"]["filename"] == "active.sol"
+    assert "project_documentation" not in context
+    assert all("active.sol" in message["content"] for message in payload[2:-1])
