@@ -35,6 +35,19 @@ app = FastAPI(title="Smart Contract Audit API", version="1.0.0")
 class Credentials(BaseModel):
     username: str
     password: str
+    language: str = "fr"
+
+
+class ProfileInput(BaseModel):
+    username: str | None = None
+    avatar: str | None = None
+    language: str | None = None
+    current_password: str | None = None
+    new_password: str | None = None
+
+
+class ExplanationInput(BaseModel):
+    language: str = "fr"
 
 
 class AuditInput(BaseModel):
@@ -126,7 +139,9 @@ def register(body: Credentials, response: Response, db: AuditStore = Depends(sto
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
     set_session(response, user_id)
-    return {"id": user_id, "username": body.username.strip()}
+    if body.language in {"fr", "en", "ar"}:
+        db.update_user(user_id, language=body.language)
+    return db.get_user(user_id)
 
 
 @app.post("/api/auth/login")
@@ -147,6 +162,26 @@ def logout(response: Response):
 @app.get("/api/auth/me")
 def me(user: dict = Depends(current_user)):
     return user
+
+
+@app.patch("/api/auth/profile")
+def update_profile(body: ProfileInput, user: dict = Depends(current_user), db: AuditStore = Depends(store)):
+    try:
+        return db.update_user(user["id"], **body.model_dump(exclude_none=True))
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@app.delete("/api/auth/audits")
+def clear_history(user: dict = Depends(current_user), db: AuditStore = Depends(store)):
+    return {"deleted": db.delete_all_audits(user["id"])}
+
+
+@app.delete("/api/auth/account")
+def delete_account(response: Response, user: dict = Depends(current_user), db: AuditStore = Depends(store)):
+    db.delete_user(user["id"])
+    response.delete_cookie(COOKIE, path="/")
+    return {"status": "deleted"}
 
 
 @app.get("/api/models")
@@ -241,12 +276,12 @@ def delete_audit(audit_id: str, user: dict = Depends(current_user), db: AuditSto
 
 
 @app.post("/api/audits/{audit_id}/explain")
-def explain_audit(audit_id: str, user: dict = Depends(current_user), db: AuditStore = Depends(store)):
+def explain_audit(audit_id: str, body: ExplanationInput | None = None, user: dict = Depends(current_user), db: AuditStore = Depends(store)):
     audit = detail_or_404(db, user["id"], audit_id)
     if not api_key():
         raise HTTPException(status_code=503, detail="Configurez NVIDIA_API_KEY pour activer l'explication.")
     try:
-        text = explain(audit)
+        text = explain(audit, language=body.language if body else "fr")
     except (RuntimeError, OSError) as exc:
         raise HTTPException(status_code=502, detail=f"Explication indisponible : {exc}") from exc
     db.set_explanation(user["id"], audit_id, text)

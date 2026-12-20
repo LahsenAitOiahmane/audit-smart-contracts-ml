@@ -53,3 +53,33 @@ def test_api_auth_audit_ownership_and_model_provenance(tmp_path, monkeypatch):
             assert alice.get("/api/auth/me").status_code == 401
     finally:
         api_platform.app.dependency_overrides.clear()
+
+
+def test_profile_language_history_and_account_deletion(tmp_path):
+    database = AuditStore(tmp_path / "profile.sqlite")
+    api_platform.app.dependency_overrides[api_platform.store] = lambda: database
+    try:
+        with TestClient(api_platform.app) as client:
+            created = client.post("/api/auth/register", json={"username": "student", "password": "initial-password-123", "language": "ar"})
+            assert created.json()["language"] == "ar"
+            assert created.json()["avatar"] == "initial"
+            bad = client.patch("/api/auth/profile", json={"avatar": "../mine.png"})
+            assert bad.status_code == 400
+            bad = client.patch("/api/auth/profile", json={"new_password": "replacement-password-123", "current_password": "wrong"})
+            assert bad.status_code == 400
+            changed = client.patch("/api/auth/profile", json={"username": "updated", "avatar": "avatar3", "language": "en",
+                                                          "new_password": "replacement-password-123", "current_password": "initial-password-123"})
+            assert changed.status_code == 200
+            assert changed.json()["avatar"] == "avatar3"
+            assert changed.json()["language"] == "en"
+            assert database.authenticate("updated", "initial-password-123") is None
+            assert database.authenticate("updated", "replacement-password-123")
+            audit_id = database.add_audit(changed.json()["id"], "demo.sol", "contract C {}", {
+                "source_sha256": "x", "triage": "review"})
+            database.add_message(changed.json()["id"], audit_id, "user", "Hello")
+            assert client.delete("/api/auth/audits").json() == {"deleted": 1}
+            assert database.list_messages(changed.json()["id"], audit_id) == []
+            assert client.delete("/api/auth/account").status_code == 200
+            assert client.get("/api/auth/me").status_code == 401
+    finally:
+        api_platform.app.dependency_overrides.clear()

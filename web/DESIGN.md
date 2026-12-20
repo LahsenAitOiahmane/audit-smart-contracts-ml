@@ -42,7 +42,8 @@ jamais la signification.
 ## Composition — conversation d'audit
 
 PC : barre latérale de 280 px avec « Nouvel audit », recherche locale,
-historique des contrats, méthode, paramètres et profil en pied. Le centre
+historique des contrats et méthode. Le profil en pied ouvre un menu
+Profil, Paramètres et Déconnexion. Le centre
 est un fil unique de 760 px maximum, sans grille de cartes ni tableau de
 bord. Le compositeur reste en bas. Les messages de l'utilisateur sont à
 droite ; ceux de l'analyseur et de NVIDIA sont à gauche.
@@ -62,6 +63,18 @@ fil et compositeur occupent la largeur. Aucun défilement horizontal de la
 page ; code et longs messages défilent dans leurs propres conteneurs.
 
 ## Interaction et contenu
+
+L'interface est disponible en français, anglais et arabe. La langue du
+compte est enregistrée ; l'arabe utilise une direction RTL. Les messages
+du chat restent séparés entre utilisateur à droite et assistant à gauche.
+Le modèle NVIDIA répond dans la langue de la dernière question, même si
+la langue de l'interface est différente. L'explication initiale suit la
+langue choisie dans les paramètres.
+
+Le profil permet de changer l'identifiant, le mot de passe (avec mot de
+passe actuel) et l'avatar parmi cinq portraits intégrés ou l'initiale.
+Les paramètres permettent de changer la langue et de supprimer les audits
+ou le compte après confirmation. La méthode reste accessible par dialogue.
 
 1. « Nouvel audit » ouvre un fil vide qui tient dans la fenêtre, sans
    défilement. Le champ de message est désactivé ; l'importation d'un contrat

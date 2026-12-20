@@ -35,7 +35,8 @@ la session. L'API peut être consultée directement sur
 - **Nouvel audit** ouvre une conversation vide. Le champ de message reste
   désactivé ; déposer un `.sol` ou choisir un exemple lance l'analyse et affiche d'abord l'attente,
   puis le résultat dans ce même fil. L'historique des fils est à gauche sur
-  PC et dans un tiroir sur mobile. Le profil et les paramètres sont en bas.
+  PC et dans un tiroir sur mobile. Le pied de la barre latérale contient
+  **Méthode** et un menu de compte (Profil, Paramètres, Déconnexion).
 - Un PDF texte contenant du Solidity (2 Mo et 20 pages au maximum) est lu
   localement. L'application affiche le code extrait dans un dialogue éditable :
   l'utilisateur le vérifie avant de lancer l'analyse. Un PDF scanné sans texte
@@ -56,6 +57,14 @@ la session. L'API peut être consultée directement sur
   Random Forest, XGBoost, SVM et Bi-LSTM ont été entraînés dans le projet
   mais ne participent pas à cette inférence. Le détecteur actif traite
   uniquement les signaux de réentrance.
+- Français, anglais et arabe sont disponibles à la connexion et dans les
+  paramètres. L'arabe utilise une mise en page RTL. L'explication NVIDIA
+  suit la langue choisie ; chaque réponse du chat suit la langue de la
+  dernière question, même si l'interface utilise une autre langue.
+- Dans **Profil**, l'utilisateur peut changer son identifiant, son mot de
+  passe avec confirmation de l'ancien, et choisir une initiale ou l'un des
+  cinq avatars fournis. Aucun téléversement d'avatar n'est proposé. Les
+  **Paramètres** permettent de supprimer tous les audits ou le compte.
 - Le site utilise shadcn/ui et les jetons de `web/DESIGN.md`. Il adapte la
   conversation, l'historique et le compositeur aux écrans PC, tablette et mobile.
 - Les comptes, contrats, résultats et messages sont enregistrés dans

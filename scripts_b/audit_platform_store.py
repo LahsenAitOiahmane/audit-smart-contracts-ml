@@ -49,6 +49,11 @@ class AuditStore:
                     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
                 );
             """)
+            columns = {row["name"] for row in db.execute("PRAGMA table_info(users)")}
+            if "language" not in columns:
+                db.execute("ALTER TABLE users ADD COLUMN language TEXT NOT NULL DEFAULT 'fr'")
+            if "avatar" not in columns:
+                db.execute("ALTER TABLE users ADD COLUMN avatar TEXT NOT NULL DEFAULT 'initial'")
 
     @contextmanager
     def _connect(self):
@@ -97,14 +102,54 @@ class AuditStore:
         if row is None:
             return None
         digest = hashlib.pbkdf2_hmac("sha256", password.encode(), row["salt"], 310_000)
-        return {"id": row["id"], "username": row["username"]} if hmac.compare_digest(
+        return self.get_user(row["id"]) if hmac.compare_digest(
             digest, row["password_hash"]
         ) else None
 
     def get_user(self, user_id: int):
         with self._connect() as db:
-            row = db.execute("SELECT id, username FROM users WHERE id=?", (user_id,)).fetchone()
+            row = db.execute("SELECT id, username, language, avatar FROM users WHERE id=?", (user_id,)).fetchone()
         return dict(row) if row else None
+
+    def update_user(self, user_id: int, username=None, avatar=None, language=None,
+                    current_password=None, new_password=None):
+        with self._connect() as db:
+            row = db.execute("SELECT * FROM users WHERE id=?", (user_id,)).fetchone()
+            if row is None:
+                raise ValueError("Compte introuvable.")
+            if username is not None:
+                username = username.strip()
+                if not re.fullmatch(r"[A-Za-z0-9_-]{3,32}", username):
+                    raise ValueError("Identifiant : 3 à 32 lettres, chiffres, _ ou -.")
+            if avatar is not None and avatar not in {"initial", "avatar1", "avatar2", "avatar3", "avatar4", "avatar5"}:
+                raise ValueError("Avatar invalide.")
+            if language is not None and language not in {"fr", "en", "ar"}:
+                raise ValueError("Langue invalide.")
+            if new_password:
+                digest = hashlib.pbkdf2_hmac("sha256", (current_password or "").encode(), row["salt"], 310_000)
+                if not hmac.compare_digest(digest, row["password_hash"]):
+                    raise ValueError("Mot de passe actuel incorrect.")
+                if len(new_password) < 12:
+                    raise ValueError("Le nouveau mot de passe doit contenir au moins 12 caractères.")
+                salt = secrets.token_bytes(16)
+                password_hash = hashlib.pbkdf2_hmac("sha256", new_password.encode(), salt, 310_000)
+                db.execute("UPDATE users SET salt=?, password_hash=? WHERE id=?", (salt, password_hash, user_id))
+            try:
+                db.execute("UPDATE users SET username=?, avatar=?, language=? WHERE id=?",
+                           (username if username is not None else row["username"],
+                            avatar if avatar is not None else row["avatar"],
+                            language if language is not None else row["language"], user_id))
+            except sqlite3.IntegrityError as exc:
+                raise ValueError("Cet identifiant est déjà utilisé.") from exc
+        return self.get_user(user_id)
+
+    def delete_all_audits(self, user_id: int):
+        with self._connect() as db:
+            return db.execute("DELETE FROM audits WHERE user_id=?", (user_id,)).rowcount
+
+    def delete_user(self, user_id: int):
+        with self._connect() as db:
+            return db.execute("DELETE FROM users WHERE id=?", (user_id,)).rowcount == 1
 
     def add_audit(self, user_id: int, filename: str, source: str, result: dict):
         audit_id = uuid.uuid4().hex

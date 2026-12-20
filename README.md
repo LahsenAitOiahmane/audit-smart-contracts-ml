@@ -4,7 +4,10 @@
 
 Le [site Next.js](web/app/page.tsx) utilise l'[API FastAPI](api_platform.py)
 pour la connexion locale, l'analyse de code Solidity, le fil de conversation,
-l'historique SQLite, l'export JSON et le chat lié à une analyse. Le
+l'historique SQLite, l'export JSON et le chat lié à une analyse. L'interface
+est disponible en français, anglais et arabe (RTL) ; les réponses du chat
+suivent la langue de chaque question. Le profil propose cinq avatars et
+une initiale, et les paramètres gèrent la langue et les suppressions. Le
 [guide de lancement](docs/plateforme_next_fastapi.md) donne les commandes
 pour démarrer les deux serveurs. Le [rapport final](docs/rapport_final_complet.md)
 distingue les modèles entraînés dans le projet du checkpoint SmartBERTv2
@@ -18,8 +21,8 @@ expliquent le résultat, sans changer la classification.
 
 Le dossier [test_contracts](test_contracts/README.md) contient six contrats
 Solidity courts (positifs, négatifs et ambigus) et leurs résultats réellement
-observés. Dans **Nouvelle analyse**, leurs cartes chargent le code dans
-l'éditeur. L'interface utilise [shadcn/ui](web/DESIGN.md), avec un dialogue
+observés. Dans **Nouvel audit**, leurs cartes lancent l'analyse. L'interface
+utilise [shadcn/ui](web/DESIGN.md), avec un dialogue
 avant l'envoi d'extraits à NVIDIA et un chat Markdown contextualisé.
 Un PDF texte contenant du code Solidity peut aussi être importé : le code
 extrait est montré pour vérification avant le triage local.

@@ -58,14 +58,14 @@ def test_llm_explains_but_does_not_change_detector_decision():
     for request in calls.calls:
         assert request["model"] == "nvidia/nemotron-3.5-lightning-30b-a3b"
         assert request["max_tokens"] == 800
-        assert "Ne change pas la décision" in request["messages"][0]["content"]
+        assert "Do not change the detector decision" in request["messages"][0]["content"]
         payload = json.loads(request["messages"][1]["content"])
         assert payload["audit"]["result"]["triage"] == "review"
         assert len(payload["project_documentation"]) <= 3
         assert all(item["source"].startswith("docs/") for item in payload["project_documentation"])
     assert calls.calls[1]["messages"][-1] == {
         "role": "user", "content": "Que signifie ce signal ?"}
-    assert "Ne répète pas la fiche d'audit" in calls.calls[1]["messages"][0]["content"]
+    assert "Do not repeat the audit brief" in calls.calls[1]["messages"][0]["content"]
 
 
 def test_simple_greeting_requests_short_contextual_reply():
@@ -73,7 +73,7 @@ def test_simple_greeting_requests_short_contextual_reply():
     audit = {"filename": "simple.sol", "result": sample_result(), "source_text": "contract C {}"}
     answer_question(audit, "hi", send=calls.send)
     assert calls.calls[0]["messages"][-1] == {"role": "user", "content": "hi"}
-    assert "deux phrases courtes" in calls.calls[0]["messages"][0]["content"]
+    assert "two short sentences" in calls.calls[0]["messages"][0]["content"]
     assert json.loads(calls.calls[0]["messages"][1]["content"])["project_documentation"] == []
     assert calls.calls[0]["max_tokens"] == 160
 
@@ -89,3 +89,20 @@ def test_chat_history_is_sent_as_conversation():
         {"role": "assistant", "content": "C'est un score de classe."},
         {"role": "user", "content": "Et la fonction withdraw ?"},
     ]
+
+
+def test_last_question_controls_answer_language_even_with_other_language_history():
+    calls = FakeNvidia()
+    audit = {"filename": "simple.sol", "result": sample_result(), "source_text": "contract C {}"}
+    history = [{"role": "assistant", "body": "Voici le résultat en français."}]
+    for question, expected in [("What does the score mean?", "English"),
+                               ("ما معنى النتيجة؟", "Arabic"),
+                               ("Pourquoi ce résultat ?", "French")]:
+        answer_question(audit, question, history=history, send=calls.send)
+        assert f"Respond in {expected}" in calls.calls[-1]["messages"][0]["content"]
+    explain(audit, send=calls.send, language="ar")
+    assert "Respond in Arabic" in calls.calls[-1]["messages"][0]["content"]
+    count = len(calls.calls)
+    greeting = answer_question(audit, "مرحبا", send=calls.send)
+    assert "مرحبًا" in greeting and "simple.sol" in greeting
+    assert len(calls.calls) == count
