@@ -3,7 +3,7 @@
 **Projet universitaire** — effectif et noms à compléter par l'équipe ; A et B désignent des blocs de travail
 **Dataset** : v2, 11 497 contrats uniques, seed 42
 **Mise à jour** : 19 décembre 2026
-**Dépôt** : https://github.com/MAITO465/audit-smart-contracts-ml
+**Dépôt** : https://github.com/LahsenAitOiahmane/audit-smart-contracts-ml
 
 > Ce document assemble les deux parties du projet. Chaque chiffre provient d'un fichier versionné
 > (`baselines/`, `predictions/`, `data/`, `static/`). Les tableaux restent à rapprocher de ces fichiers lors de chaque révision.
