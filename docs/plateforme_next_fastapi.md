@@ -2,12 +2,13 @@
 
 ## Lancement sur Windows
 
-Depuis la racine du dépôt, installer les dépendances et le checkpoint
-SmartBERTv2 une fois :
+Depuis la racine du dépôt, installer les dépendances et les checkpoints
+des deux modèles préentraînés une fois :
 
 ```powershell
-python -m pip install -r requirements-api.txt
+python -m pip install -r requirements-multimode.txt
 python scripts/91_fetch_hf_specialists.py smartbert
+python scripts/91_fetch_hf_specialists.py trustchain
 ```
 
 Dans le premier terminal, démarrer l'API Python :
@@ -50,18 +51,19 @@ la session. L'API peut être consultée directement sur
   compositeur du fil accepte les questions. Le message de l'utilisateur
   apparaît immédiatement à droite ; l'attente et la réponse sont à gauche.
 - Le compositeur accepte un fichier `.sol`, limité à
-  1 Mo, ou le PDF décrit ci-dessus. L'API exécute SmartBERTv2 ONNX sur CPU et le filtre statique
-  d'interaction externe ; elle enregistre le résultat. Six exemples
+  1 Mo, ou le PDF décrit ci-dessus. L'API lance les modèles sélectionnés
+  l'un après l'autre, affiche leur progression réelle, puis applique le filtre
+  statique d'interaction externe et enregistre leurs sorties séparées. Six exemples
   chargent les fichiers de `test_contracts/` ; leurs étiquettes
   décrivent la lecture humaine et non une vérité garantie par le modèle.
 - Le fil affiche les fonctions examinées, les indices, le code conservé
   localement, l'export JSON et la suppression.
 - L'assistant répond sur l'analyse enregistrée. Les demandes hors sujet ou
   visant un autre compte, audit ou contrat sont refusées avant tout appel au
-  service externe. **Méthode** précise que
-  Random Forest, XGBoost, SVM et Bi-LSTM ont été entraînés dans le projet
-  mais ne participent pas à cette inférence. Le détecteur actif traite
-  uniquement les signaux de réentrance.
+  service externe. **Méthode** présente les modèles disponibles, la règle de
+  triage et ses limites. Le modèle source `mixed_source_v1` a été entraîné
+  dans le projet ; le Bi-LSTM historique prend des opcodes et n'est pas
+  exécuté sur le fichier `.sol`. L'analyse traite uniquement la réentrance.
 - Français, anglais et arabe sont disponibles à la connexion et dans les
   paramètres. L'arabe utilise une mise en page RTL. L'explication de l'assistant
   suit la langue choisie ; chaque réponse du chat suit la langue de la
@@ -69,7 +71,8 @@ la session. L'API peut être consultée directement sur
 - Dans **Profil**, l'utilisateur peut changer son identifiant, son mot de
   passe avec confirmation de l'ancien, et choisir une initiale ou l'un des
   cinq avatars fournis. Aucun téléversement d'avatar n'est proposé. Les
-  **Paramètres** permettent de supprimer tous les audits ou le compte.
+  **Paramètres** permettent de choisir les modèles pour les prochains audits,
+  de supprimer tous les audits ou de supprimer le compte.
 - Le site utilise shadcn/ui et les jetons de `web/DESIGN.md`. Il adapte la
   conversation, l'historique et le compositeur aux écrans PC, tablette et mobile.
 - Les comptes, contrats, résultats et messages sont enregistrés dans

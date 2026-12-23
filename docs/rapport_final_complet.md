@@ -2,7 +2,7 @@
 
 **Projet universitaire** — effectif et noms à compléter par l'équipe ; A et B désignent des blocs de travail
 **Dataset** : v2, 11 497 contrats uniques, seed 42
-**Mise à jour** : 19 décembre 2026
+**Mise à jour** : 23 décembre 2026
 **Dépôt** : https://github.com/LahsenAitOiahmane/audit-smart-contracts-ml
 
 > Ce document assemble les deux parties du projet. Chaque chiffre provient d'un fichier versionné
@@ -1385,10 +1385,11 @@ fonction reçoit la classe réentrance.
 
 Le checkpoint [TrustChainAI](https://huggingface.co/emekaphilians/trustchainai-codebert)
 a aussi été testé comme comparateur. Il lit le début du contrat dans une
-fenêtre de 512 tokens et n'a pas été retenu : sur trois grandes sources
-positives BlockBench, les fonctions annotées commencent bien après cette
-fenêtre. Le pilote NVIDIA Decision 8B est un autre comparateur archivé ;
-il n'est pas nécessaire à la plateforme locale.
+fenêtre de 512 tokens et n'a pas été retenu pour la décision principale :
+sur trois grandes sources positives BlockBench, les fonctions annotées
+commencent bien après cette fenêtre. Il peut désormais être sélectionné
+comme sortie comparative dans la plateforme. Le pilote NVIDIA Decision 8B
+reste un autre comparateur archivé ; il n'est pas nécessaire à la détection locale.
 
 ## 3. Analyse statique ajoutée à SmartBERTv2
 
@@ -1477,11 +1478,33 @@ et blocs de code. Le prompt d'explication impose quatre rubriques : résultat,
 indices, limites et vérifications humaines. Cette présentation aide à lire
 l'analyse, sans transformer le LLM en preuve de vulnérabilité.
 
+### Extension multi-modèles de la plateforme
+
+La version actuelle permet de sélectionner, pour les nouveaux audits, le
+modèle `mixed_source_v1` entraîné dans le projet, SmartBERTv2 et TrustChainAI.
+Ils sont exécutés successivement sur le code Solidity ; la progression compte
+les étapes terminées. L'interface affiche leurs décisions, scores et statuts
+séparément, ainsi que les désaccords. Le modèle du projet utilisé ici est une
+régression logistique sur caractéristiques source ; le Bi-LSTM historique
+attend des opcodes et n'est pas appliqué directement au fichier `.sol`.
+
+La règle principale est fixée avant l'inférence : SmartBERTv2 si sélectionné,
+sinon le modèle du projet, sinon TrustChainAI. L'alerte nécessite également
+une interaction externe détectée par le filtre statique. Un modèle principal
+indisponible rend l'analyse non évaluable, sans remplacement silencieux.
+Les scores de classe ne sont ni calibrés entre modèles ni additionnés. Le
+LLM reste réservé, après consentement, à l'explication de cet audit et au
+chat ; il n'attribue aucun vote à la décision finale. Les nouveaux modes
+de sélection n'ont **pas encore de benchmark externe indépendant**.
+Le protocole technique, les tâches asynchrones locales et l'option Celery
+pour Linux sont décrits dans `docs/plateforme_multimode.md`.
+
 ## 5. Reproduction de la plateforme
 
 ```powershell
-python -m pip install -r requirements-api.txt
+python -m pip install -r requirements-multimode.txt
 python scripts/91_fetch_hf_specialists.py smartbert
+python scripts/91_fetch_hf_specialists.py trustchain
 python -m uvicorn api_platform:app --host 127.0.0.1 --port 8000
 ```
 

@@ -22,7 +22,7 @@ HEAD = """# Rapport final — Audit intelligent des smart contracts par ML et an
 
 **Projet universitaire** — effectif et noms à compléter par l'équipe ; A et B désignent des blocs de travail
 **Dataset** : v2, 11 497 contrats uniques, seed 42
-**Mise à jour** : 17 décembre 2026
+**Mise à jour** : 23 décembre 2026
 **Dépôt** : https://github.com/LahsenAitOiahmane/audit-smart-contracts-ml
 
 > Ce document assemble les deux parties du projet. Chaque chiffre provient d'un fichier versionné
@@ -165,6 +165,9 @@ def main() -> None:
     manual_transfer = ROOT / "docs" / "salzano_amelioration_2026-12-17.md"
     if manual_transfer.exists():
         merged += "\n\n---\n\n" + manual_transfer.read_text(encoding="utf-8-sig")
+    platform_section = ROOT / "docs" / "rapport_partie_III.md"
+    if platform_section.exists():
+        merged += "\n\n---\n\n" + platform_section.read_text(encoding="utf-8-sig").strip() + "\n"
     OUT_PATH.write_text(merged, encoding="utf-8", newline="\n")
     print(f"Rapport assemblé : {OUT_PATH.relative_to(ROOT)} ({len(merged)} caractères)")
 
