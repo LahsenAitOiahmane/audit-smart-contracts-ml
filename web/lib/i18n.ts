@@ -14,12 +14,28 @@ export const translations: Record<Language, Record<string, string>> = {
   },
 };
 Object.assign(translations.en, {
+  "Modèles sélectionnés · interactions externes": "Selected models · external interactions",
+  "Modèles sélectionnables + filtre statique · Réentrance uniquement · .sol 1 Mo / PDF 2 Mo": "Selectable models + static filter · Reentrancy only · .sol 1 MB / PDF 2 MB",
   "Espace de travail": "Workspace",
   "Positif": "Positive", "Négatif": "Negative", "À revoir": "Review", "Fermer l’historique": "Close history", "Fermer l’erreur": "Dismiss error", "Importer un fichier Solidity ou PDF": "Import a Solidity or PDF file", "Copier la demande d’explication": "Copy explanation request", "Copier l’explication": "Copy explanation", "Copier votre message": "Copy your message", "Copier votre message en cours": "Copy pending message", "Copier la réponse": "Copy response", "Le PDF dépasse la limite de 2 Mo.": "PDF exceeds the 2 MB limit.", "Impossible de lire le PDF.": "Could not read PDF.", "Choisissez un fichier Solidity .sol ou un PDF contenant ce code.": "Choose a Solidity .sol file or a PDF containing Solidity code.", "Le fichier dépasse la limite de 1 Mo.": "File exceeds the 1 MB limit.", "La copie n’est pas disponible dans ce navigateur.": "Clipboard is unavailable in this browser.", "Connectez-vous pour accéder à cette page.": "Sign in to access this page.", "Analyse introuvable.": "Audit not found.", "Identifiant ou mot de passe incorrect.": "Incorrect username or password.", "Cet identifiant est déjà utilisé.": "This username is already taken.", "Le mot de passe doit contenir au moins 12 caractères.": "Password must contain at least 12 characters.", "Mot de passe actuel incorrect.": "Current password is incorrect.", "Avatar invalide.": "Invalid avatar.", "Langue invalide.": "Invalid language.", "API indisponible. Vérifiez que FastAPI fonctionne.": "API unavailable. Check that FastAPI is running."
 });
 Object.assign(translations.ar, {
+  "Modèles sélectionnés · interactions externes": "النماذج المختارة · التفاعلات الخارجية",
+  "Modèles sélectionnables + filtre statique · Réentrance uniquement · .sol 1 Mo / PDF 2 Mo": "نماذج قابلة للاختيار + فحص ثابت · إعادة الدخول فقط · ‎.sol 1 ميغابايت / PDF 2 ميغابايت",
   "Espace de travail": "مساحة العمل",
   "Positif": "إيجابي", "Négatif": "سلبي", "À revoir": "للمراجعة", "Fermer l’historique": "إغلاق السجل", "Fermer l’erreur": "إغلاق الخطأ", "Importer un fichier Solidity ou PDF": "استيراد ملف Solidity أو PDF", "Copier la demande d’explication": "نسخ طلب الشرح", "Copier l’explication": "نسخ الشرح", "Copier votre message": "نسخ رسالتك", "Copier votre message en cours": "نسخ الرسالة المعلقة", "Copier la réponse": "نسخ الرد", "Le PDF dépasse la limite de 2 Mo.": "يتجاوز PDF الحد البالغ 2 ميغابايت.", "Impossible de lire le PDF.": "تعذرت قراءة PDF.", "Choisissez un fichier Solidity .sol ou un PDF contenant ce code.": "اختر ملف Solidity بصيغة .sol أو PDF يحتوي هذه الشيفرة.", "Le fichier dépasse la limite de 1 Mo.": "يتجاوز الملف الحد البالغ 1 ميغابايت.", "La copie n’est pas disponible dans ce navigateur.": "النسخ غير متاح في هذا المتصفح.", "Connectez-vous pour accéder à cette page.": "سجل الدخول للوصول إلى هذه الصفحة.", "Analyse introuvable.": "التدقيق غير موجود.", "Identifiant ou mot de passe incorrect.": "اسم المستخدم أو كلمة المرور غير صحيحين.", "Cet identifiant est déjà utilisé.": "اسم المستخدم مستخدم بالفعل.", "Le mot de passe doit contenir au moins 12 caractères.": "يجب أن تتكون كلمة المرور من 12 حرفًا على الأقل.", "Mot de passe actuel incorrect.": "كلمة المرور الحالية غير صحيحة.", "Avatar invalide.": "الصورة الرمزية غير صالحة.", "Langue invalide.": "اللغة غير صالحة.", "API indisponible. Vérifiez que FastAPI fonctionne.": "واجهة API غير متاحة. تحقق من تشغيل FastAPI."
+});
+Object.assign(translations.fr, {
+  "methodStep2": "Les modèles sélectionnés donnent chacun un signal séparé : modèle du projet, SmartBERTv2 et TrustChainAI.",
+  "methodStep3": "Une règle fixe choisit le modèle principal et exige une interaction externe pour afficher une alerte. Les désaccords appellent une revue humaine.",
+});
+Object.assign(translations.en, {
+  "methodStep2": "Selected models each produce a separate signal: the project model, SmartBERTv2 and TrustChainAI.",
+  "methodStep3": "A fixed rule selects the primary model and requires an external interaction for an alert. Disagreements require human review.",
+});
+Object.assign(translations.ar, {
+  "methodStep2": "يعطي كل نموذج مختار إشارة مستقلة: نموذج المشروع وSmartBERTv2 وTrustChainAI.",
+  "methodStep3": "تختار قاعدة ثابتة النموذج الرئيسي وتتطلب تفاعلاً خارجياً للتنبيه. اختلاف النماذج يستدعي مراجعة بشرية.",
 });
 Object.assign(translations.en, {
   "Assistant d’audit": "Audit assistant", "Disponible": "Available", "Indisponible": "Unavailable",
@@ -30,3 +46,23 @@ Object.assign(translations.ar, {
   "Redimensionner l’historique": "تغيير عرض سجل التدقيق", "Afficher ou masquer l’historique": "إظهار سجل التدقيق أو إخفاؤه",
 });
 export function translate(language: Language, text: string): string { return translations[language][text] || text; }
+Object.assign(translations.en, {
+  "Modèle du projet": "Project model", "Résultats par modèle": "Results by model",
+  "Les scores des modèles ne sont pas directement comparables.": "Model scores are not directly comparable.",
+  "Décision principale": "Primary decision", "Signal": "Signal", "Aucun signal": "No signal",
+  "Fonction / classe": "Function / class", "Les modèles ne sont pas d’accord : revue humaine nécessaire.": "Models disagree: human review needed.",
+  "Règle : SmartBERTv2, sinon modèle du projet, sinon TrustChainAI ; alerte seulement avec interaction externe.": "Rule: SmartBERTv2, otherwise project model, otherwise TrustChainAI; alert only with external interaction.",
+  "Modèles pour les nouveaux audits": "Models for new audits", "Choisissez au moins un modèle. La décision reste expérimentale.": "Choose at least one model. The decision remains experimental.",
+  "Checkpoint absent": "Checkpoint missing", "En attente": "Queued", "Décision et sauvegarde": "Decision and saving",
+  "Étape actuelle": "Current stage", "étapes terminées": "stages completed", "Progression réelle de l’analyse": "Actual audit progress",
+});
+Object.assign(translations.ar, {
+  "Modèle du projet": "نموذج المشروع", "Résultats par modèle": "نتائج كل نموذج",
+  "Les scores des modèles ne sont pas directement comparables.": "درجات النماذج ليست قابلة للمقارنة مباشرة.",
+  "Décision principale": "القرار الرئيسي", "Signal": "إشارة", "Aucun signal": "لا توجد إشارة",
+  "Fonction / classe": "الدالة / الفئة", "Les modèles ne sont pas d’accord : revue humaine nécessaire.": "تختلف النماذج؛ تلزم مراجعة بشرية.",
+  "Règle : SmartBERTv2, sinon modèle du projet, sinon TrustChainAI ; alerte seulement avec interaction externe.": "القاعدة: SmartBERTv2 ثم نموذج المشروع ثم TrustChainAI؛ التنبيه يتطلب تفاعلاً خارجياً.",
+  "Modèles pour les nouveaux audits": "نماذج التدقيق الجديدة", "Choisissez au moins un modèle. La décision reste expérimentale.": "اختر نموذجاً واحداً على الأقل. القرار تجريبي.",
+  "Checkpoint absent": "ملف النموذج غير موجود", "En attente": "في الانتظار", "Décision et sauvegarde": "القرار والحفظ",
+  "Étape actuelle": "المرحلة الحالية", "étapes terminées": "مراحل مكتملة", "Progression réelle de l’analyse": "تقدم التحليل الفعلي",
+});

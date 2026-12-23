@@ -48,6 +48,20 @@ class AuditStore:
                     body TEXT NOT NULL,
                     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
                 );
+                CREATE TABLE IF NOT EXISTS audit_jobs (
+                    id TEXT PRIMARY KEY,
+                    user_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+                    filename TEXT NOT NULL,
+                    source_text TEXT NOT NULL,
+                    selected_json TEXT NOT NULL,
+                    stage TEXT NOT NULL DEFAULT 'queued',
+                    completed INTEGER NOT NULL DEFAULT 0,
+                    total INTEGER NOT NULL,
+                    audit_id TEXT,
+                    error TEXT,
+                    created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+                );
+                CREATE INDEX IF NOT EXISTS idx_audit_jobs_user ON audit_jobs(user_id);
             """)
             columns = {row["name"] for row in db.execute("PRAGMA table_info(users)")}
             if "language" not in columns:
@@ -145,7 +159,33 @@ class AuditStore:
 
     def delete_all_audits(self, user_id: int):
         with self._connect() as db:
+            db.execute("DELETE FROM audit_jobs WHERE user_id=?", (user_id,))
             return db.execute("DELETE FROM audits WHERE user_id=?", (user_id,)).rowcount
+
+    def create_job(self, user_id, filename, source, selected):
+        job_id = uuid.uuid4().hex
+        with self._connect() as db:
+            db.execute("INSERT INTO audit_jobs(id,user_id,filename,source_text,selected_json,total) "
+                       "VALUES (?,?,?,?,?,?)", (job_id, user_id, Path(filename).name[:120], source,
+                                               json.dumps(selected), len(selected) + 1))
+        return job_id
+
+    def job_payload(self, job_id):
+        with self._connect() as db:
+            row = db.execute("SELECT user_id,filename,source_text,selected_json FROM audit_jobs WHERE id=?", (job_id,)).fetchone()
+        return {**dict(row), "selected": json.loads(row["selected_json"])} if row else None
+
+    def update_job(self, job_id, stage, completed, audit_id=None, error=None):
+        with self._connect() as db:
+            db.execute("UPDATE audit_jobs SET stage=?,completed=?,audit_id=?,error=?, "
+                       "source_text=CASE WHEN ? IN ('done','failed') THEN '' ELSE source_text END WHERE id=?",
+                       (stage, completed, audit_id, error, stage, job_id))
+
+    def get_job(self, user_id, job_id):
+        with self._connect() as db:
+            row = db.execute("SELECT id,filename,stage,completed,total,audit_id,error,created_at "
+                             "FROM audit_jobs WHERE id=? AND user_id=?", (job_id, user_id)).fetchone()
+        return dict(row) if row else None
 
     def delete_user(self, user_id: int):
         with self._connect() as db:

@@ -20,6 +20,8 @@ type User = { id: number; username: string; language: Language; avatar: string }
 type Triage = "review" | "model_signal_without_static_exposure" | "no_alert" | "not_evaluable";
 type Result = {
   triage: Triage; named_functions?: number; reason?: string;
+  models?: Record<string, { status: string; decision?: boolean; score_reentrancy?: number; focus?: string; reason?: string; checkpoint_sha256?: string }>;
+  selected_models?: string[]; primary_model?: string; disagreement?: boolean; decision_rule?: string;
   smartbert?: { decision: boolean; score_reentrancy: number; highest_scoring_function: string };
   static?: { external_interaction_found: boolean; exposed_functions: { contract: string; function: string; line: number }[] };
 };
@@ -28,6 +30,10 @@ type Message = { role: "user" | "assistant"; body: string; created_at: string };
 type Audit = AuditSummary & { source_text: string; explanation: string | null; messages: Message[] };
 type Example = { filename: string; human_label: string; summary: string; observed_triage: Triage; source: string };
 type Phase = "idle" | "analyzing" | "explaining" | "answering";
+type ModelName = "own" | "smartbert" | "trustchain";
+type AuditJob = { id: string; stage: string; completed: number; total: number; audit_id: string | null; error: string | null };
+const modelNames: ModelName[] = ["own", "smartbert", "trustchain"];
+const modelLabels: Record<ModelName, string> = { own: "Modèle du projet", smartbert: "SmartBERTv2", trustchain: "TrustChainAI" };
 const labels: Record<Triage, string> = {
   review: "À examiner", model_signal_without_static_exposure: "Signal incertain",
   no_alert: "Aucune alerte", not_evaluable: "Non analysable",
@@ -46,7 +52,8 @@ async function api<T>(path: string, init?: RequestInit): Promise<T> {
   return data as T;
 }
 function score(result: Result) {
-  return result.smartbert?.score_reentrancy === undefined ? "—" : `${(result.smartbert.score_reentrancy * 100).toFixed(1)} %`;
+  const value = result.primary_model ? result.models?.[result.primary_model]?.score_reentrancy : result.smartbert?.score_reentrancy;
+  return value === undefined ? "—" : `${(value * 100).toFixed(1)} %`;
 }
 function stateText(result: Result, language: Language) {
   const tr = (value: string) => translate(language, value);
@@ -69,8 +76,24 @@ function Avatar({ avatar, name }: { avatar: string; name: string }) {
 function Waiting({ kind, language }: { kind: "pdf" | "analysis" | "explanation" | "answer"; language: Language }) {
   const tr = (value: string) => translate(language, value);
   const title = kind === "pdf" ? tr("Lecture du PDF") : kind === "analysis" ? tr("Examen du contrat") : kind === "explanation" ? tr("Rédaction de l’explication") : tr("L’assistant réfléchit");
-  const detail = kind === "pdf" ? tr("Extraction du texte Solidity avant vérification") : kind === "analysis" ? tr("Lecture des fonctions · SmartBERTv2 · interactions externes") : kind === "explanation" ? tr("L’assistant prépare l’explication") : tr("L’assistant prépare sa réponse");
+  const detail = kind === "pdf" ? tr("Extraction du texte Solidity avant vérification") : kind === "analysis" ? tr("Modèles sélectionnés · interactions externes") : kind === "explanation" ? tr("L’assistant prépare l’explication") : tr("L’assistant prépare sa réponse");
   return <div className="thread-entry assistant-entry" role="status" aria-live="polite"><div className="assistant-avatar"><LoaderCircle size={17} className="spin-icon" /></div><div className="thread-content"><div className="entry-author">SC Audit</div><div className="waiting-title">{title}<span className="thinking-dots"><i /><i /><i /></span></div><p className="waiting-detail">{detail}</p></div></div>;
+}
+
+function JobProgress({ job, language }: { job: AuditJob | null; language: Language }) {
+  const tr = (text: string) => translate(language, text);
+  if (!job) return null;
+  const stage = job.stage === "queued" ? tr("En attente") : job.stage === "saving" || job.stage === "fusion" ? tr("Décision et sauvegarde") : modelNames.includes(job.stage as ModelName) ? modelLabels[job.stage as ModelName] : job.stage;
+  return <div className="job-progress" role="status" aria-live="polite"><div><strong>{tr("Étape actuelle")}: {tr(stage)}</strong><span>{job.completed} / {job.total} {tr("étapes terminées")}</span></div><progress max={job.total} value={job.completed} aria-label={tr("Progression réelle de l’analyse")} /></div>;
+}
+
+function ModelResults({ result, language }: { result: Result; language: Language }) {
+  const tr = (text: string) => translate(language, text);
+  if (!result.models) return null;
+  return <div className="model-results"><h3>{tr("Résultats par modèle")}</h3><p>{tr("Les scores des modèles ne sont pas directement comparables.")}</p><div className="model-results-grid">{modelNames.filter((name) => result.models?.[name]).map((name) => {
+    const item = result.models?.[name];
+    return <div className="model-result" key={name}><div><strong>{tr(modelLabels[name])}</strong>{result.primary_model === name && <small>{tr("Décision principale")}</small>}</div><span>{item?.status === "ok" ? tr(item.decision ? "Signal" : "Aucun signal") : tr("Indisponible")}</span><b>{item?.score_reentrancy === undefined ? "—" : `${(item.score_reentrancy * 100).toFixed(1)} %`}</b>{item?.focus && <small>{tr("Fonction / classe")}: {item.focus}</small>}{item?.reason && <small>{item.reason}</small>}</div>;
+  })}</div><div className="model-rule">{result.disagreement && <p className="model-disagreement">{tr("Les modèles ne sont pas d’accord : revue humaine nécessaire.")}</p>}<p>{tr("Règle : SmartBERTv2, sinon modèle du projet, sinon TrustChainAI ; alerte seulement avec interaction externe.")}</p></div></div>;
 }
 
 export default function Home() {
@@ -89,6 +112,9 @@ export default function Home() {
   const [explainConsent, setExplainConsent] = useState(false);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [phase, setPhase] = useState<Phase>("idle");
+  const [selectedModels, setSelectedModels] = useState<ModelName[]>(["own", "smartbert", "trustchain"]);
+  const [modelAvailability, setModelAvailability] = useState<Record<ModelName, boolean>>({ own: true, smartbert: true, trustchain: true });
+  const [auditJob, setAuditJob] = useState<AuditJob | null>(null);
   const [pendingFile, setPendingFile] = useState("");
   const [pendingQuestion, setPendingQuestion] = useState("");
   const [error, setError] = useState("");
@@ -149,10 +175,22 @@ export default function Home() {
   }, [language, languageReady]);
   useEffect(() => {
     if (!user) return;
-    Promise.all([api<AuditSummary[]>("/audits"), api<Example[]>("/examples")])
-      .then(([items, samples]) => { setAudits(items); setExamples(samples); })
+    const saved = localStorage.getItem(`sc_audit_models_${user.id}`);
+    Promise.all([api<AuditSummary[]>("/audits"), api<Example[]>("/examples"), api<{ selectable: Record<ModelName, boolean> }>("/models")])
+      .then(([items, samples, models]) => {
+        setAudits(items); setExamples(samples); setModelAvailability(models.selectable);
+        const defaults = modelNames.filter((name) => models.selectable[name]);
+        setSelectedModels(defaults.length ? defaults : ["own"]);
+        if (saved) { try { const names = JSON.parse(saved); if (Array.isArray(names) && names.length && names.every((name) => modelNames.includes(name))) setSelectedModels(names); } catch { /* ignore invalid local setting */ } }
+      })
       .catch((err) => setError(err.message));
   }, [user]);
+  function toggleModel(name: ModelName) {
+    const next = selectedModels.includes(name) ? selectedModels.filter((item) => item !== name) : modelNames.filter((item) => item === name || selectedModels.includes(item));
+    if (!next.length) return;
+    setSelectedModels(next);
+    if (user) localStorage.setItem(`sc_audit_models_${user.id}`, JSON.stringify(next));
+  }
   useEffect(() => {
     if (selected || phase !== "idle") threadEnd.current?.scrollIntoView({ behavior: "smooth", block: "end" });
   }, [selected, phase, pendingQuestion]);
@@ -237,14 +275,22 @@ export default function Home() {
   }
   async function startAudit(name: string, source: string) {
     if (!source.trim() || phase !== "idle") return;
-    setPendingFile(name); setPhase("analyzing"); setError(""); setShowExamples(false); setSelected(null);
+    setPendingFile(name); setPhase("analyzing"); setError(""); setShowExamples(false); setSelected(null); setAuditJob(null);
     try {
-      const audit = await api<Audit>("/audits", { method: "POST", body: JSON.stringify({ filename: name, source }) });
-      setSelected(await api<Audit>(`/audits/${audit.id}`));
+      const created = await api<AuditJob>("/audit-jobs", { method: "POST", body: JSON.stringify({ filename: name, source, selected_models: selectedModels }) });
+      setAuditJob(created);
+      let job = created;
+      while (job.stage !== "done" && job.stage !== "failed") {
+        await new Promise((resolve) => window.setTimeout(resolve, 600));
+        job = await api<AuditJob>(`/audit-jobs/${created.id}`);
+        setAuditJob(job);
+      }
+      if (job.stage === "failed" || !job.audit_id) throw new Error(job.error || "Analyse impossible.");
+      setSelected(await api<Audit>(`/audits/${job.audit_id}`));
       setAudits(await api<AuditSummary[]>("/audits")); setPendingFile("");
     } catch (err) {
       setError((err as Error).message); setPendingFile("");
-    } finally { setPhase("idle"); }
+    } finally { setPhase("idle"); setAuditJob(null); }
   }
   async function pickFile(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0]; if (!file) return;
@@ -395,8 +441,9 @@ export default function Home() {
           {!selected && phase === "idle" && !pdfLoading && <div className="empty-conversation"><div className="empty-symbol"><span className="symbol-monogram">SC</span></div><h1>{tr("Quel contrat voulez-vous examiner ?")}</h1><p>{tr("Ajoutez un contrat Solidity en `.sol` ou dans un PDF. Le modèle et l’analyse statique travaillent localement ; l’assistant intervient seulement après votre accord.")}</p><Button variant="outline" onClick={() => fileInput.current?.click()}><Paperclip size={17} /> {tr("Choisir un fichier .sol ou PDF")}</Button><div className="starter-hint">{tr("Ou essayez un des contrats de démonstration ci-dessous.")}</div><div className="starter-examples">{examples.slice(0, 6).map((example) => <button key={example.filename} onClick={() => startAudit(example.filename, example.source)}><FileCode2 size={15} /><span>{example.filename}</span><small>{tr(example.human_label)}</small></button>)}</div></div>}
           {pdfLoading && <Waiting kind="pdf" language={language} />}
           {(selected || pendingFile) && <div className="thread-entry user-entry"><div className="thread-content"><div className="upload-bubble"><FileCode2 size={19} /><span><strong>{selected?.filename || pendingFile}</strong><small>{tr("Contrat Solidity envoyé pour analyse")}</small></span><Check size={16} /></div></div></div>}
-          {phase === "analyzing" && <Waiting kind="analysis" language={language} />}
+          {phase === "analyzing" && <><Waiting kind="analysis" language={language} /><JobProgress job={auditJob} language={language} /></>}
           {selected && <><div className="thread-entry assistant-entry"><div className="assistant-avatar"><span className="assistant-monogram">SC</span></div><div className="thread-content"><div className="entry-author">SC Audit <span>{tr("Analyse locale")}</span></div><div className="result-message"><div className="result-lead"><div className={`result-icon state-${selected.result.triage}`}>{selected.result.triage === "no_alert" ? <CircleCheck size={22} /> : <CircleAlert size={22} />}</div><div><small>{tr("Résultat de l’analyse")}</small><h2>{tr(labels[selected.result.triage])}</h2></div></div><p>{stateText(selected.result, language)}</p><div className="result-facts"><div><span>{tr("Score de classe")}</span><strong>{score(selected.result)}</strong></div><div><span>{tr("Fonctions lues")}</span><strong>{selected.result.named_functions ?? "—"}</strong></div><div><span>{tr("Interaction externe")}</span><strong>{selected.result.static?.external_interaction_found ? tr("Repérée") : tr("Non repérée")}</strong></div></div><div className="result-foot"><p>{tr("Ce score n’est pas une probabilité de sûreté. Le détecteur cherche uniquement la réentrance et une revue humaine reste nécessaire.")}</p><Button variant="ghost" size="sm" onClick={() => setSourceOpen(!sourceOpen)}><Code2 size={15} /> {sourceOpen ? tr("Masquer le code") : tr("Voir le code")} <ChevronDown size={14} /></Button>{sourceOpen && <pre className="result-code"><code>{selected.source_text}</code></pre>}</div></div>{!selected.explanation && <div className="explain-next"><p>{tr("Vous voulez comprendre ce résultat et poser des questions ?")}</p><Button onClick={openExplain} disabled={!llmAvailable || phase !== "idle"}><Sparkles size={16} /> {tr("Demander une explication")}</Button>{!llmAvailable && <small>{tr("L’assistant est indisponible pour le moment.")}</small>}</div>}</div></div>
+            {selected.result.models && <div className="thread-entry assistant-entry"><div className="assistant-avatar"><Code2 size={17} /></div><div className="thread-content"><ModelResults result={selected.result} language={language} /></div></div>}
             {(phase === "explaining" || selected.explanation) && <div className="thread-entry user-entry"><div className="thread-content"><div className="user-bubble" dir="auto">{tr("Explique ce contrat")}</div><button className="copy-message" aria-label={tr("Copier la demande d’explication")} onClick={() => copyMessage("explain-request", "Explique ce contrat")}><Copy size={13} />{copiedId === "explain-request" ? tr("Copié") : tr("Copier")}</button></div></div>}
             {phase === "explaining" && <Waiting kind="explanation" language={language} />}
             {selected.explanation && <div className="thread-entry assistant-entry"><div className="assistant-avatar llm-avatar"><Sparkles size={17} /></div><div className="thread-content"><div className="entry-author">{tr("Assistant d’audit")} <span>{tr("Explication")}</span></div><Markdown text={selected.explanation} /><button className="copy-message" aria-label={tr("Copier l’explication")} onClick={() => copyMessage("explanation", selected.explanation || "")}><Copy size={13} />{copiedId === "explanation" ? tr("Copié") : tr("Copier")}</button></div></div>}
@@ -411,14 +458,14 @@ export default function Home() {
         {selected && !selected.explanation && <div className="composer-gate"><Sparkles size={16} /><span>{tr("Demandez l’explication pour ouvrir la conversation avec l’assistant.")}</span><Button size="sm" variant="outline" onClick={openExplain} disabled={!llmAvailable || phase !== "idle"}>{tr("Expliquer")}</Button></div>}
         <form className="chat-composer" onSubmit={submitDraft}><Textarea dir="auto" aria-label={tr("Votre message")} placeholder={!selected ? tr("Ajoutez un contrat .sol ou PDF pour commencer…") : selected.explanation ? tr("Posez votre question sur ce résultat…") : tr("L’explication doit être demandée avant le chat.")} value={question} onChange={(event) => setQuestion(event.target.value)} disabled={phase !== "idle" || !selected?.explanation} maxLength={2000} rows={2} onKeyDown={(event) => { if (selected && event.key === "Enter" && !event.shiftKey) { event.preventDefault(); event.currentTarget.form?.requestSubmit(); } }} /><div className="composer-tools"><div className="composer-left"><Button type="button" variant="ghost" size="icon" aria-label={tr("Ajouter un contrat Solidity")} onClick={() => fileInput.current?.click()} disabled={phase !== "idle" || pdfLoading || Boolean(selected)}><Paperclip size={18} /></Button><input ref={fileInput} type="file" accept=".sol,.pdf,application/pdf" onChange={pickFile} className="sr-only" aria-label={tr("Importer un fichier Solidity ou PDF")} />{!selected && <Button type="button" variant="ghost" size="sm" onClick={() => setShowExamples(!showExamples)} disabled={pdfLoading}><FileCode2 size={16} /> {tr("Exemples")} <ChevronDown size={14} /></Button>}</div><Button type="submit" size="icon" className="send-button" aria-label={tr("Envoyer le message")} disabled={phase !== "idle" || !canChat || !question.trim()}><ArrowUp size={18} /></Button></div></form>
         {showExamples && !selected && <div className="composer-examples">{examples.map((example) => <button key={example.filename} onClick={() => startAudit(example.filename, example.source)}>{example.filename}<span>{tr(example.human_label)}</span></button>)}</div>}
-        <p className="composer-caption">{selected ? tr("Les réponses de l’assistant peuvent contenir des erreurs. La décision du détecteur reste inchangée.") : tr("SmartBERTv2 + filtre statique · Réentrance uniquement · .sol 1 Mo / PDF 2 Mo")}</p>
+        <p className="composer-caption">{selected ? tr("Les réponses de l’assistant peuvent contenir des erreurs. La décision du détecteur reste inchangée.") : tr("Modèles sélectionnables + filtre statique · Réentrance uniquement · .sol 1 Mo / PDF 2 Mo")}</p>
       </div></div>
     </section>
 
     <Dialog open={explainOpen} onOpenChange={(open) => { setExplainOpen(open); if (!open) setExplainConsent(false); }}><DialogContent className="explain-dialog"><DialogHeader><DialogTitle>{tr("Avant de demander l’explication")}</DialogTitle><DialogDescription>{tr("Un service externe recevra les éléments suivants pour")} {selected?.filename}.</DialogDescription></DialogHeader><div className="send-summary"><div><Check size={16} /><span>{tr("Le triage, le score et les indices statiques")}</span></div><div><Check size={16} /><span>{tr("Au plus quatre extraits pertinents, pas le fichier complet")}</span></div><div><Check size={16} /><span>{tr("Aucun autre audit ni donnée de compte")}</span></div></div><p className="dialog-warning">{tr("L’explication peut se tromper et ne modifie pas la classification.")}</p><label className="explain-consent"><Checkbox checked={explainConsent} onCheckedChange={(value) => setExplainConsent(value === true)} /><span>{tr("J’accepte l’envoi de ces données du contrat à un service externe pour cette explication et les questions suivantes.")}</span></label><DialogFooter><DialogClose render={<Button variant="outline" />}>{tr("Annuler")}</DialogClose><Button onClick={explainResult} disabled={phase !== "idle" || !explainConsent}><Sparkles size={16} /> {tr("Envoyer et expliquer")}</Button></DialogFooter></DialogContent></Dialog>
     <Dialog open={pdfOpen} onOpenChange={setPdfOpen}><DialogContent className="pdf-dialog"><DialogHeader><DialogTitle>{tr("Vérifier le code extrait du PDF")}</DialogTitle><DialogDescription>{pdfPages} {tr(pdfPages > 1 ? "pages lues" : "page lue")} · {tr("Le PDF reste local. Vérifiez et corrigez le code Solidity avant l’analyse.")}</DialogDescription></DialogHeader><div className="pdf-preview-meta"><FileCode2 size={16} />{pdfFilename}</div><Textarea aria-label={tr("Code Solidity extrait du PDF")} className="pdf-source-preview" value={pdfSource} onChange={(event) => setPdfSource(event.target.value)} maxLength={1_000_000} /><p className="dialog-warning">{tr("L’extraction de texte peut déplacer des lignes ou ajouter des en-têtes. Seul le code affiché ici sera analysé.")}</p><DialogFooter><DialogClose render={<Button variant="outline" />}>{tr("Annuler")}</DialogClose><Button onClick={() => { setPdfOpen(false); void startAudit(pdfFilename, pdfSource); }} disabled={!pdfSource.trim()}><Code2 size={16} /> {tr("Analyser ce code")}</Button></DialogFooter></DialogContent></Dialog>
-    <Dialog open={methodOpen} onOpenChange={setMethodOpen}><DialogContent className="settings-dialog"><DialogHeader><DialogTitle>{tr("Méthode d’analyse")}</DialogTitle><DialogDescription>{tr("Réentrance uniquement")}</DialogDescription></DialogHeader><div className="settings-section method-copy"><p>{tr("methodIntro")}</p><ol><li>{tr("methodStep1")}</li><li>{tr("methodStep2")}</li><li>{tr("methodStep3")}</li><li>{tr("methodStep4")}</li></ol><p>{tr("methodLimits")}</p><div className="settings-line"><span>{tr("Détection active")}</span><strong>SmartBERTv2 + {tr("analyse statique")}</strong></div><div className="settings-line"><span>{tr("Assistant")}</span><strong>{llmAvailable ? tr("Disponible") : tr("Indisponible")}</strong></div></div><DialogFooter><DialogClose render={<Button />}>{tr("Fermer")}</DialogClose></DialogFooter></DialogContent></Dialog>
+    <Dialog open={methodOpen} onOpenChange={setMethodOpen}><DialogContent className="settings-dialog"><DialogHeader><DialogTitle>{tr("Méthode d’analyse")}</DialogTitle><DialogDescription>{tr("Réentrance uniquement")}</DialogDescription></DialogHeader><div className="settings-section method-copy"><p>{tr("methodIntro")}</p><ol><li>{tr("methodStep1")}</li><li>{tr("methodStep2")}</li><li>{tr("methodStep3")}</li><li>{tr("methodStep4")}</li></ol><p>{tr("methodLimits")}</p><div className="settings-line"><span>{tr("Détection active")}</span><strong>{selectedModels.map((name) => tr(modelLabels[name])).join(" + ")} + {tr("analyse statique")}</strong></div><div className="settings-line"><span>{tr("Assistant")}</span><strong>{llmAvailable ? tr("Disponible") : tr("Indisponible")}</strong></div></div><DialogFooter><DialogClose render={<Button />}>{tr("Fermer")}</DialogClose></DialogFooter></DialogContent></Dialog>
     <Dialog open={profileOpen} onOpenChange={setProfileOpen}><DialogContent className="settings-dialog"><DialogHeader><DialogTitle>{tr("Profil")}</DialogTitle><DialogDescription>{tr("Choisissez un avatar prédéfini ou votre initiale.")}</DialogDescription></DialogHeader><form className="profile-form" onSubmit={saveProfile}><label>{tr("Nom d’utilisateur")}<Input value={profileName} onChange={(event) => setProfileName(event.target.value)} minLength={3} maxLength={32} required /></label><div><span className="field-label">{tr("Avatar")}</span><div className="avatar-options">{["initial", "avatar1", "avatar2", "avatar3", "avatar4", "avatar5"].map((choice) => <button key={choice} type="button" className={profileAvatar === choice ? "selected" : ""} aria-label={choice === "initial" ? tr("Initiale") : `${tr("Avatar")} ${choice.slice(-1)}`} aria-pressed={profileAvatar === choice} onClick={() => setProfileAvatar(choice)}><Avatar avatar={choice} name={profileName || user.username} /></button>)}</div></div><label>{tr("Mot de passe actuel")}<Input type="password" autoComplete="current-password" value={currentPassword} onChange={(event) => setCurrentPassword(event.target.value)} /></label><label>{tr("Nouveau mot de passe")}<Input type="password" autoComplete="new-password" minLength={newPassword ? 12 : undefined} value={newPassword} onChange={(event) => setNewPassword(event.target.value)} /></label>{profileError && <p className="profile-error" role="alert">{tr(profileError)}</p>}<DialogFooter><DialogClose render={<Button type="button" variant="outline" />}>{tr("Annuler")}</DialogClose><Button type="submit">{tr("Enregistrer")}</Button></DialogFooter></form></DialogContent></Dialog>
-    <Dialog open={settingsOpen} onOpenChange={setSettingsOpen}><DialogContent className="settings-dialog"><DialogHeader><DialogTitle>{tr("Paramètres")}</DialogTitle><DialogDescription>{tr("Compte local")}</DialogDescription></DialogHeader><div className="settings-section"><div className="settings-line"><span>{tr("Langue")}</span></div><div className="language-picker">{languages.map((item) => <button key={item.code} className={language === item.code ? "active" : ""} onClick={() => changeLanguage(item.code)}>{item.name}</button>)}</div><div className="settings-danger"><Button variant="outline" onClick={clearAudits}><Trash2 size={16} />{tr("Supprimer tous les audits")}</Button><Button variant="outline" onClick={deleteAccount}><UserRound size={16} />{tr("Supprimer le compte")}</Button></div></div><DialogFooter><DialogClose render={<Button />}>{tr("Fermer")}</DialogClose></DialogFooter></DialogContent></Dialog>
+    <Dialog open={settingsOpen} onOpenChange={setSettingsOpen}><DialogContent className="settings-dialog"><DialogHeader><DialogTitle>{tr("Paramètres")}</DialogTitle><DialogDescription>{tr("Compte local")}</DialogDescription></DialogHeader><div className="settings-section"><div className="settings-line"><span>{tr("Langue")}</span></div><div className="language-picker">{languages.map((item) => <button key={item.code} className={language === item.code ? "active" : ""} onClick={() => changeLanguage(item.code)}>{item.name}</button>)}</div><div className="model-settings"><strong>{tr("Modèles pour les nouveaux audits")}</strong><p>{tr("Choisissez au moins un modèle. La décision reste expérimentale.")}</p>{modelNames.map((name) => <label key={name} className="model-option"><Checkbox checked={selectedModels.includes(name)} onCheckedChange={() => toggleModel(name)} disabled={!modelAvailability[name] && !selectedModels.includes(name)} /><span>{tr(modelLabels[name])}</span><small>{modelAvailability[name] ? tr("Disponible") : tr("Checkpoint absent")}</small></label>)}</div><div className="settings-danger"><Button variant="outline" onClick={clearAudits}><Trash2 size={16} />{tr("Supprimer tous les audits")}</Button><Button variant="outline" onClick={deleteAccount}><UserRound size={16} />{tr("Supprimer le compte")}</Button></div></div><DialogFooter><DialogClose render={<Button />}>{tr("Fermer")}</DialogClose></DialogFooter></DialogContent></Dialog>
   </div>;
 }

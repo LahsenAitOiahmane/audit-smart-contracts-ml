@@ -1,0 +1,3 @@
+# Optional Linux Celery worker. The default Windows demo uses one local worker.
+-r requirements-multimode.txt
+celery[redis]>=5.5,<6

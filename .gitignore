@@ -79,3 +79,4 @@ experiments/**/*.keras
 !experiments/structure_diagnostic_v1/model.joblib
 !experiments/call_graph_v1/model.joblib
 web/.next_i18n*/
+web/.next_multimode*/

@@ -132,3 +132,7 @@ par verrou reçoit pourtant « À examiner » avec un score 0,998 : c'est une
 fausse alerte pour le chemin décrit. Les deux cas ambigus restent à analyser
 humainement. Le tableau détaillé figure dans `test_contracts/README.md` ;
 ce petit lot n'est pas une mesure de précision statistique.
+
+# Extension multi-modèles
+
+Le parcours avec sélection des modèles, tâches suivies et résultats séparés est décrit dans [plateforme_multimode.md](plateforme_multimode.md). La règle de triage reste expérimentale et l'assistant ne modifie pas sa décision.

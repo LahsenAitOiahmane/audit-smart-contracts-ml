@@ -193,7 +193,7 @@ def explain(audit, send=None, language="fr"):
         "en": "Write a concise audit brief in English with exactly four Markdown sections: ## Observed result, ## Code evidence, ## Limits and uncertainty, ## Suggested checks.",
         "ar": "اكتب شرح تدقيق موجزًا بالعربية بأربعة أقسام Markdown: ## النتيجة، ## الأدلة في الشيفرة، ## الحدود والشكوك، ## الفحوص المقترحة.",
     }.get(language, "Rédige une fiche d'audit en français avec exactement quatre sections Markdown : ## Résultat observé, ## Indices dans le code, ## Limites et incertitudes, ## Vérifications conseillées.")
-    return _request(audit, task + " Mention the class score and static filter. It is not a safety probability.",
+    return _request(audit, task + " Explain each available model result, any disagreement, the primary decision rule, and the static filter. Scores from different models are not calibrated or directly comparable. Do not treat a no-alert result as proof of safety.",
                     send=send, language=language)
 
 

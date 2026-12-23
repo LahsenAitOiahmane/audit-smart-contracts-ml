@@ -704,3 +704,25 @@ html[dir="rtl"] .history-search input { text-align:right; }
   html[dir="rtl"] .conversation-sidebar { border-right: 0; border-left: 1px solid #e5e9e3; }
 }
 @media (max-width: 850px) { .sidebar-resize-handle { display: none; } }
+.job-progress,.model-results,.model-settings { border:1px solid var(--line); background:var(--surface); border-radius:12px; padding:16px; }
+.job-progress { margin:8px 0 12px 42px; max-width:610px; }
+.job-progress > div { display:flex; justify-content:space-between; gap:12px; font-size:12px; }
+.job-progress span,.model-results p,.model-settings p { color:var(--muted-ink); }
+.job-progress progress { display:block; width:100%; height:8px; margin-top:12px; accent-color:var(--action); }
+.model-results h3 { margin:0 0 5px; font-size:14px; font-weight:750; }
+.model-results p,.model-settings p { font-size:11px; line-height:1.5; }
+.model-results-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(145px,1fr)); gap:9px; margin-top:12px; }
+.model-result { border:1px solid var(--line); background:#fbfcfa; border-radius:9px; padding:11px; display:grid; gap:6px; min-width:0; }
+.model-result div { display:flex; flex-wrap:wrap; justify-content:space-between; gap:5px; }
+.model-result strong,.model-result span { font-size:11px; }
+.model-result b { font-size:16px; }
+.model-result small { font-size:10px; color:var(--muted-ink); overflow-wrap:anywhere; }
+.model-rule { margin-top:12px; border-top:1px solid var(--line); padding-top:6px; }
+.model-rule .model-disagreement { color:var(--caution); font-weight:700; }
+.model-settings { margin:16px 0; }
+.model-settings > strong { font-size:12px; }
+.model-option { display:flex; align-items:center; gap:9px; padding:7px 0; font-size:12px; }
+.model-option [data-slot="checkbox"] { flex:0 0 16px; width:16px; height:16px; }
+.model-option > span:not([data-slot="checkbox"]) { flex:1; }
+.model-option small { color:var(--muted-ink); font-size:10px; }
+@media (max-width:600px) { .job-progress { margin-left:0; } .model-results-grid { grid-template-columns:1fr; } }

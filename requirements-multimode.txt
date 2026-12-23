@@ -1,0 +1,4 @@
+# API and three-detector local audit, CPU inference.
+-r requirements-api.txt
+torch>=2.2
+transformers==4.57.6

@@ -20,6 +20,8 @@ from pydantic import BaseModel, Field
 
 from scripts_b.audit_explainer import answer_question, api_key, explain
 from scripts_b.audit_platform_store import AuditStore
+from scripts_b.audit_jobs import dispatch
+from scripts_b.multi_audit import ALLOWED, available
 
 
 ROOT = Path(__file__).resolve().parent
@@ -52,6 +54,10 @@ class ExplanationInput(BaseModel):
 class AuditInput(BaseModel):
     filename: str = "code_colle.sol"
     source: str = Field(min_length=1, max_length=1_000_000)
+
+
+class AuditJobInput(AuditInput):
+    selected_models: list[str] = Field(default_factory=lambda: list(ALLOWED), min_length=1, max_length=3)
 
 
 class PdfInput(BaseModel):
@@ -185,11 +191,37 @@ def delete_account(response: Response, user: dict = Depends(current_user), db: A
 @app.get("/api/models")
 def models(user: dict = Depends(current_user)):
     return {
-        "active": ["SmartBERTv2 (préentraîné par des tiers)", "Filtre statique d'interaction externe"],
+        "active": ["SmartBERTv2 (préentraîné par des tiers)", "Modèle du projet mixed_source_v1",
+                   "TrustChainAI (préentraîné par des tiers)", "Filtre statique d'interaction externe"],
         "scope": "Réentrance uniquement",
         "trained_in_project": ["Random Forest", "XGBoost", "SVM", "Bi-LSTM"],
-        "note": "Les modèles entraînés dans le projet sont évalués dans le rapport, mais ne participent pas à cette prédiction.",
+        "selectable": available(),
+        "note": "L'analyse multi-modèles est expérimentale. Le modèle local est le candidat mixed_source_v1 ; les scores ne sont pas calibrés entre eux.",
     }
+
+
+@app.post("/api/audit-jobs", status_code=202)
+def create_audit_job(body: AuditJobInput, user: dict = Depends(current_user), db: AuditStore = Depends(store)):
+    selected = body.selected_models
+    if len(selected) != len(set(selected)) or any(name not in ALLOWED for name in selected):
+        raise HTTPException(status_code=400, detail="Sélection de modèles invalide.")
+    if not body.source.strip() or len(body.source.encode("utf-8")) > 1_000_000:
+        raise HTTPException(status_code=400, detail="Code Solidity vide ou trop long.")
+    job_id = db.create_job(user["id"], body.filename, body.source, selected)
+    try:
+        dispatch(job_id, str(db.path))
+    except Exception as exc:
+        db.update_job(job_id, "failed", 0, error=str(exc))
+        raise HTTPException(status_code=503, detail="Service d'analyse indisponible.") from exc
+    return db.get_job(user["id"], job_id)
+
+
+@app.get("/api/audit-jobs/{job_id}")
+def get_audit_job(job_id: str, user: dict = Depends(current_user), db: AuditStore = Depends(store)):
+    job = db.get_job(user["id"], job_id)
+    if not job:
+        raise HTTPException(status_code=404, detail="Analyse en cours introuvable.")
+    return job
 
 
 @app.get("/api/examples")
