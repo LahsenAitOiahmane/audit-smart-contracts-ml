@@ -41,6 +41,15 @@ jamais la signification.
 
 ## Composition — conversation d'audit
 
+La progression de l'audit devient une séquence lisible de vrais jalons, avec
+un rail `#E3E9E2`, les étapes terminées en vert forêt `#2D7458` et l'étape
+présentée en ambre `#A16B16`. Un panneau de preuves s'ouvre à droite sur PC
+et couvre l'écran sur mobile. Le code utilise IBM Plex Mono, des numéros de
+ligne et des repères corail `#B34E42` pour les interactions externes. La
+fonction mise en avant par le modèle reçoit un repère ambre distinct. Le
+panneau nomme ces repères « indices » : aucune ligne n'est présentée comme
+une vulnérabilité démontrée.
+
 PC : barre latérale de 280 px avec « Nouvel audit », recherche locale,
 historique des contrats et méthode. Le profil en pied ouvre un menu
 Profil, Paramètres et Déconnexion. Le centre

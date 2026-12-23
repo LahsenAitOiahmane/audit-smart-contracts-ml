@@ -152,7 +152,9 @@ l'analyse, sans transformer le LLM en preuve de vulnérabilité.
 La version actuelle permet de sélectionner, pour les nouveaux audits, le
 modèle `mixed_source_v1` entraîné dans le projet, SmartBERTv2 et TrustChainAI.
 Ils sont exécutés successivement sur le code Solidity ; la progression compte
-les étapes terminées. L'interface affiche leurs décisions, scores et statuts
+les étapes terminées, y compris le filtre statique et la décision. L'interface
+maintient chaque étape visible au moins 3,5 secondes pour la démonstration,
+sans retarder le worker ni inventer une étape terminée. Elle affiche leurs décisions, scores et statuts
 séparément, ainsi que les désaccords. Le modèle du projet utilisé ici est une
 régression logistique sur caractéristiques source ; le Bi-LSTM historique
 attend des opcodes et n'est pas appliqué directement au fichier `.sol`.
@@ -161,6 +163,11 @@ La règle principale est fixée avant l'inférence : SmartBERTv2 si sélectionn�
 sinon le modèle du projet, sinon TrustChainAI. L'alerte nécessite également
 une interaction externe détectée par le filtre statique. Un modèle principal
 indisponible rend l'analyse non évaluable, sans remplacement silencieux.
+Un panneau de code montre les lignes candidates du filtre et la fonction
+classée par SmartBERT. Ces positions facilitent la revue humaine, sans
+constituer une localisation prouvée de la vulnérabilité ; un appel indirect
+est indiqué à l'entrée de sa fonction auxiliaire. Le code extrait d'un PDF
+est examiné après confirmation par l'utilisateur, avec sa propre numérotation.
 Les scores de classe ne sont ni calibrés entre modèles ni additionnés. Le
 LLM reste réservé, après consentement, à l'explication de cet audit et au
 chat ; il n'attribue aucun vote à la décision finale. Les nouveaux modes

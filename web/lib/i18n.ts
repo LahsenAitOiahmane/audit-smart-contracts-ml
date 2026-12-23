@@ -66,3 +66,31 @@ Object.assign(translations.ar, {
   "Checkpoint absent": "ملف النموذج غير موجود", "En attente": "في الانتظار", "Décision et sauvegarde": "القرار والحفظ",
   "Étape actuelle": "المرحلة الحالية", "étapes terminées": "مراحل مكتملة", "Progression réelle de l’analyse": "تقدم التحليل الفعلي",
 });
+Object.assign(translations.en, {
+  "Étape de l’audit": "Audit stage", "Filtre statique": "Static filter",
+  "Filtre statique : interaction externe": "Static filter: external interaction",
+  "Voir les lignes repérées": "Inspect flagged lines", "Ouvrir les preuves du code": "Open code evidence",
+  "Fermer les preuves du code": "Close code evidence", "Preuves dans le code": "Code evidence",
+  "Contrat examiné": "Contract under review", "Indices à vérifier": "Evidence to review",
+  "Ces lignes signalent une interaction ou une fonction examinée. Elles ne prouvent pas une vulnérabilité.": "These lines mark an interaction or a model focus. They do not prove a vulnerability.",
+  "Fonction signalée par SmartBERTv2": "Function flagged by SmartBERTv2", "ligne": "line",
+  "Appel externe": "External call", "Création de contrat": "Contract creation",
+  "Callback typé": "Typed callback", "Chemin via une fonction auxiliaire": "Path through a helper function",
+  "Aucune ligne d’interaction externe repérée dans ce fichier.": "No external interaction line was found in this file.",
+  "Cet ancien audit ne contient pas les positions des interactions. Relancez l’analyse pour les voir.": "This older audit has no saved interaction line positions. Run the audit again to see them.",
+  "Code source numéroté": "Numbered source code", "L’analyse prend trop de temps.": "The audit is taking too long.",
+});
+Object.assign(translations.ar, {
+  "Étape de l’audit": "مرحلة التدقيق", "Filtre statique": "المرشح الثابت",
+  "Filtre statique : interaction externe": "المرشح الثابت: تفاعل خارجي",
+  "Voir les lignes repérées": "عرض الأسطر المحددة", "Ouvrir les preuves du code": "فتح أدلة الشيفرة",
+  "Fermer les preuves du code": "إغلاق أدلة الشيفرة", "Preuves dans le code": "أدلة الشيفرة",
+  "Contrat examiné": "العقد قيد الفحص", "Indices à vérifier": "مؤشرات تحتاج مراجعة",
+  "Ces lignes signalent une interaction ou une fonction examinée. Elles ne prouvent pas une vulnérabilité.": "تحدد هذه الأسطر تفاعلاً أو دالة فحصها النموذج، ولا تثبت وجود ثغرة.",
+  "Fonction signalée par SmartBERTv2": "الدالة التي أشار إليها SmartBERTv2", "ligne": "السطر",
+  "Appel externe": "استدعاء خارجي", "Création de contrat": "إنشاء عقد",
+  "Callback typé": "استدعاء عكسي محدد النوع", "Chemin via une fonction auxiliaire": "مسار عبر دالة مساعدة",
+  "Aucune ligne d’interaction externe repérée dans ce fichier.": "لم يُحدد سطر تفاعل خارجي في هذا الملف.",
+  "Cet ancien audit ne contient pas les positions des interactions. Relancez l’analyse pour les voir.": "هذا التدقيق القديم لا يحتوي على مواقع أسطر التفاعل. أعد التدقيق لرؤيتها.",
+  "Code source numéroté": "الشيفرة مع أرقام الأسطر", "L’analyse prend trop de temps.": "يستغرق التدقيق وقتاً أطول من المتوقع.",
+});

@@ -21,9 +21,9 @@ def process(job_id: str, database_path: str):
             db.update_job(job_id, stage, completed)
 
         result = analyze(payload["source_text"].encode("utf-8"), payload["selected"], progress)
-        db.update_job(job_id, "saving", len(payload["selected"]))
+        db.update_job(job_id, "saving", len(payload["selected"]) + 1)
         audit_id = db.add_audit(payload["user_id"], payload["filename"], payload["source_text"], result)
-        db.update_job(job_id, "done", len(payload["selected"]) + 1, audit_id=audit_id)
+        db.update_job(job_id, "done", len(payload["selected"]) + 2, audit_id=audit_id)
     except Exception as exc:
         db.update_job(job_id, "failed", 0, error=f"Analyse impossible : {str(exc)[:180]}")
 

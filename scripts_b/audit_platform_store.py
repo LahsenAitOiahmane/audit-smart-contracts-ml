@@ -167,7 +167,7 @@ class AuditStore:
         with self._connect() as db:
             db.execute("INSERT INTO audit_jobs(id,user_id,filename,source_text,selected_json,total) "
                        "VALUES (?,?,?,?,?,?)", (job_id, user_id, Path(filename).name[:120], source,
-                                               json.dumps(selected), len(selected) + 1))
+                                               json.dumps(selected), len(selected) + 2))
         return job_id
 
     def job_payload(self, job_id):

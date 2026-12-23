@@ -3,13 +3,14 @@
 import gc
 import hashlib
 import importlib.util
+import re
 from functools import lru_cache
 from pathlib import Path
 
 import joblib
 
-from scripts_b.call_graph_features import feature_rows
-from scripts_b.source_structure import FEATURE_NAMES, features
+from scripts_b.call_graph_features import NEW, TYPED, feature_rows
+from scripts_b.source_structure import CALL, FEATURE_NAMES, features
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -17,6 +18,25 @@ OWN_BUNDLE = ROOT / "experiments/mixed_source_v1/model.joblib"
 SMARTBERT_FILE = ROOT / ".tools/hf_specialists/smartbert/best_model.onnx"
 TRUSTCHAIN_FILE = ROOT / ".tools/hf_specialists/trustchain/model.safetensors"
 ALLOWED = ("own", "smartbert", "trustchain")
+
+
+def interaction_lines(rows):
+    """Candidate source lines, not a claim that an exploit exists at that line."""
+    found = []
+    for fn, vector in rows:
+        if vector[16] <= 0:
+            continue
+        masked = re.sub(r"/\*.*?\*/|//[^\n]*", lambda match: re.sub(r"[^\n]", " ", match.group()),
+                        fn.code, flags=re.S)
+        direct = []
+        for kind, pattern in (("external_call", CALL), ("contract_creation", NEW), ("typed_callback", TYPED)):
+            for match in pattern.finditer(masked):
+                direct.append({"contract": fn.contract, "function": fn.name,
+                               "line": fn.start_line + masked.count("\n", 0, match.start()), "kind": kind})
+        found.extend(direct or [{"contract": fn.contract, "function": fn.name,
+                                 "line": fn.start_line, "kind": "indirect_helper"}])
+    return sorted({(row["contract"], row["function"], row["line"], row["kind"]): row
+                   for row in found}.values(), key=lambda row: (row["line"], row["function"]))[:40]
 
 
 @lru_cache(maxsize=1)
@@ -51,18 +71,12 @@ def analyze(raw: bytes, selected=("own", "smartbert", "trustchain"), progress=No
     if len(raw) > 1_000_000:
         raise ValueError("Le code dépasse la limite de 1 Mo.")
     source = raw.decode("utf-8-sig")
-    rows = feature_rows(raw)
-    exposed = [{"contract": fn.contract, "function": fn.name, "line": fn.start_line}
-               for fn, vector in rows if vector[16] > 0]
-    gate = bool(exposed)
     result = {"status": "experimental", "scope": "reentrancy_only",
-              "source_sha256": hashlib.sha256(raw).hexdigest(), "named_functions": len(rows),
+              "source_sha256": hashlib.sha256(raw).hexdigest(),
               "selected_models": list(selected), "models": {},
-              "static": {"external_interaction_found": gate, "exposed_functions": exposed[:20],
-                         "exposed_function_count": len(exposed)},
               "decision_rule": "priority: smartbert > own > trustchain; positive requires static exposure",
               "interpretation": "Signals require manual review; no alert does not establish safety."}
-    total = len(selected) + 1
+    total = len(selected) + 2
     for index, name in enumerate(selected):
         if progress:
             progress(name, index, total)
@@ -91,7 +105,17 @@ def analyze(raw: bytes, selected=("own", "smartbert", "trustchain"), progress=No
         except (ValueError, RuntimeError, OSError, ImportError, KeyError) as exc:
             result["models"][name] = {"status": "error", "reason": str(exc)[:240]}
     if progress:
-        progress("fusion", len(selected), total)
+        progress("static", len(selected), total)
+    rows = feature_rows(raw)
+    exposed = [{"contract": fn.contract, "function": fn.name, "line": fn.start_line}
+               for fn, vector in rows if vector[16] > 0]
+    evidence = interaction_lines(rows)
+    gate = bool(exposed)
+    result["named_functions"] = len(rows)
+    result["static"] = {"external_interaction_found": gate, "exposed_functions": exposed[:20],
+                        "interaction_lines": evidence, "exposed_function_count": len(exposed)}
+    if progress:
+        progress("fusion", len(selected) + 1, total)
     successful = {name: item for name, item in result["models"].items() if item["status"] == "ok"}
     votes = {item["decision"] for item in successful.values()}
     result["disagreement"] = len(votes) > 1
